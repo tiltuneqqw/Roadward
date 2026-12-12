@@ -1,0 +1,46 @@
+{
+  "rarityModifiers": {
+    "Normal": { "chanceMultiplier": 1.0, "quantityMultiplier": 1.0, "bonusRolls": 0 },
+    "Magic": { "chanceMultiplier": 1.25, "quantityMultiplier": 1.25, "bonusRolls": 0 },
+    "Rare": { "chanceMultiplier": 1.6, "quantityMultiplier": 1.6, "bonusRolls": 1 },
+    "Boss": { "chanceMultiplier": 2.2, "quantityMultiplier": 2.2, "bonusRolls": 2 }
+  },
+  "items": [
+    {
+      "id": "copper",
+      "displayName": "Copper",
+      "colorHex": "#D9824B",
+      "minLevel": 1,
+      "maxLevel": 0,
+      "minRarity": "Normal",
+      "baseDropChance": 0.35,
+      "minQuantity": 0,
+      "maxQuantity": 0,
+      "dynamicQuantityBase": 0.65
+    },
+    {
+      "id": "silver",
+      "displayName": "Silver",
+      "colorHex": "#D2DCE6",
+      "minLevel": 2,
+      "maxLevel": 0,
+      "minRarity": "Magic",
+      "baseDropChance": 0.18,
+      "minQuantity": 0,
+      "maxQuantity": 0,
+      "dynamicQuantityBase": 0.45
+    },
+    {
+      "id": "gold",
+      "displayName": "Gold",
+      "colorHex": "#FFD24C",
+      "minLevel": 3,
+      "maxLevel": 0,
+      "minRarity": "Rare",
+      "baseDropChance": 0.08,
+      "minQuantity": 0,
+      "maxQuantity": 0,
+      "dynamicQuantityBase": 0.25
+    }
+  ]
+}

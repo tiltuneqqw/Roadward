@@ -1,0 +1,93 @@
+{
+  "mobTemplates": [
+    {
+      "id": "grunt_normal",
+      "displayName": "Hollow Grunt",
+      "rarity": "Normal",
+      "baseHp": 100,
+      "scale": 1.0,
+      "colorHex": "#E8ECEF"
+    },
+    {
+      "id": "raider_magic",
+      "displayName": "Arcane Raider",
+      "rarity": "Magic",
+      "baseHp": 180,
+      "scale": 1.12,
+      "colorHex": "#4B8DF8"
+    },
+    {
+      "id": "champion_rare",
+      "displayName": "Gilded Champion",
+      "rarity": "Rare",
+      "baseHp": 360,
+      "scale": 1.28,
+      "colorHex": "#F5C542"
+    },
+    {
+      "id": "warden_boss",
+      "displayName": "Ridge Warden",
+      "rarity": "Boss",
+      "baseHp": 1200,
+      "scale": 1.65,
+      "colorHex": "#C83E7D"
+    }
+  ],
+  "packTemplates": [
+    {
+      "id": "rare_with_two_magic",
+      "displayName": "Rare + 2 Magic",
+      "entries": [
+        { "mobTemplateId": "champion_rare", "count": 1 },
+        { "mobTemplateId": "raider_magic", "count": 2 }
+      ]
+    },
+    {
+      "id": "solo_rare",
+      "displayName": "1 Rare",
+      "entries": [
+        { "mobTemplateId": "champion_rare", "count": 1 }
+      ]
+    },
+    {
+      "id": "three_magic",
+      "displayName": "3 Magic",
+      "entries": [
+        { "mobTemplateId": "raider_magic", "count": 3 }
+      ]
+    },
+    {
+      "id": "two_magic_three_normal",
+      "displayName": "2 Magic + 3 Normal",
+      "entries": [
+        { "mobTemplateId": "raider_magic", "count": 2 },
+        { "mobTemplateId": "grunt_normal", "count": 3 }
+      ]
+    },
+    {
+      "id": "five_normal",
+      "displayName": "5 Normal",
+      "entries": [
+        { "mobTemplateId": "grunt_normal", "count": 5 }
+      ]
+    }
+  ],
+  "bossPackTemplate": {
+    "id": "boss_encounter",
+    "displayName": "Map Boss",
+    "entries": [
+      { "mobTemplateId": "warden_boss", "count": 1 }
+    ]
+  },
+  "defaultMap": {
+    "id": "whispering_ridge",
+    "displayName": "Whispering Ridge",
+    "mapLevel": 3,
+    "difficulty": 1.5,
+    "packCount": 10,
+    "minPackSpacing": 10.5,
+    "maxPackSpacing": 15.0,
+    "corridorWidth": 11.0,
+    "bossArenaRadius": 9.5
+  }
+}

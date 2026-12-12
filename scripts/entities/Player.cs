@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 using LetTheDeadManTalk.Core;
+using LetTheDeadManTalk.UI;
 
 namespace LetTheDeadManTalk.Entities;
 
@@ -8,55 +10,107 @@ public partial class Player : CharacterBody3D
 {
     private PlayerBalanceConfig _config = new();
     private NavigationAgent3D _navAgent = null!;
-    private Node3D? _visualRoot;
+
+    private IReadOnlyList<MobPack> _packs = Array.Empty<MobPack>();
+    private MapRunHud? _hud;
+    private int _currentPackIndex;
+    private bool _runCompleted;
 
     private Enemy? _currentTarget;
     private float _attackTimer;
     private float _retargetTimer;
-    private float _attackPulseTimer;
 
     public override void _Ready()
     {
         _config = BalanceLoader.Get().Player;
         _navAgent = GetNode<NavigationAgent3D>("NavigationAgent3D");
-        _visualRoot = GetNodeOrNull<Node3D>("VisualRoot");
 
-        _navAgent.PathDesiredDistance = 0.45f;
+        _navAgent.PathDesiredDistance = 0.55f;
         _navAgent.TargetDesiredDistance = Mathf.Max(0.5f, _config.AttackRange * 0.85f);
+    }
+
+    public void StartMapRun(IReadOnlyList<MobPack> packs, MapRunHud? hud)
+    {
+        _packs = packs;
+        _hud = hud;
+        _currentPackIndex = 0;
+        _runCompleted = packs.Count == 0;
+        _currentTarget = null;
+
+        NotifyCurrentPack();
     }
 
     public override void _PhysicsProcess(double delta)
     {
         float dt = (float)delta;
         UpdateTimers(dt);
-        UpdateAttackPulse(dt);
 
-        // Wait until NavigationServer3D has synced the baked arena NavMesh.
+        if (_runCompleted || _packs.Count == 0)
+        {
+            StopMovement();
+            return;
+        }
+
+        // Wait until NavigationServer3D has synced the baked map NavMesh.
         if (NavigationServer3D.MapGetIterationId(_navAgent.GetNavigationMap()) == 0)
         {
             return;
         }
 
-        RefreshTargetIfNeeded();
+        AdvancePackIfCleared();
+        if (_runCompleted)
+        {
+            StopMovement();
+            return;
+        }
+
+        MobPack activePack = _packs[_currentPackIndex];
+        RefreshTargetInPack(activePack);
 
         if (!IsValidTarget(_currentTarget))
         {
-            Velocity = Vector3.Zero;
-            MoveAndSlide();
+            StopMovement();
             return;
         }
 
         float distanceToTarget = HorizontalDistance(GlobalPosition, _currentTarget!.GlobalPosition);
         if (distanceToTarget <= _config.AttackRange)
         {
-            Velocity = Vector3.Zero;
-            MoveAndSlide();
+            StopMovement();
             FacePoint(_currentTarget.GlobalPosition, dt);
             TryAttack(_currentTarget);
             return;
         }
 
-        MoveTowardTarget(_currentTarget, dt);
+        MoveTowardPoint(_currentTarget.GlobalPosition, dt);
+    }
+
+    private void AdvancePackIfCleared()
+    {
+        while (_currentPackIndex < _packs.Count && _packs[_currentPackIndex].IsCleared)
+        {
+            _currentPackIndex++;
+            _currentTarget = null;
+
+            if (_currentPackIndex >= _packs.Count)
+            {
+                _runCompleted = true;
+                _hud?.SetMapCleared();
+                return;
+            }
+
+            NotifyCurrentPack();
+        }
+    }
+
+    private void NotifyCurrentPack()
+    {
+        if (_hud == null || _currentPackIndex >= _packs.Count)
+        {
+            return;
+        }
+
+        _hud.SetActivePack(_packs[_currentPackIndex]);
     }
 
     private void UpdateTimers(float dt)
@@ -72,43 +126,20 @@ public partial class Player : CharacterBody3D
         }
     }
 
-    private void RefreshTargetIfNeeded()
+    private void RefreshTargetInPack(MobPack pack)
     {
         if (IsValidTarget(_currentTarget) && _retargetTimer > 0.0f)
         {
             return;
         }
 
-        _currentTarget = FindNearestEnemy();
+        _currentTarget = pack.FindNearestAliveMember(GlobalPosition);
         _retargetTimer = _config.RetargetInterval;
     }
 
-    private Enemy? FindNearestEnemy()
+    private void MoveTowardPoint(Vector3 destination, float dt)
     {
-        Enemy? nearest = null;
-        float nearestDistSq = float.MaxValue;
-
-        foreach (Node node in GetTree().GetNodesInGroup(Enemy.GroupName))
-        {
-            if (node is not Enemy enemy || !IsValidTarget(enemy))
-            {
-                continue;
-            }
-
-            float distSq = GlobalPosition.DistanceSquaredTo(enemy.GlobalPosition);
-            if (distSq < nearestDistSq)
-            {
-                nearestDistSq = distSq;
-                nearest = enemy;
-            }
-        }
-
-        return nearest;
-    }
-
-    private void MoveTowardTarget(Enemy target, float dt)
-    {
-        _navAgent.TargetPosition = target.GlobalPosition;
+        _navAgent.TargetPosition = destination;
         Vector3 nextPoint = _navAgent.GetNextPathPosition();
 
         Vector3 direction = nextPoint - GlobalPosition;
@@ -116,8 +147,7 @@ public partial class Player : CharacterBody3D
 
         if (direction.LengthSquared() < 0.001f)
         {
-            Velocity = Vector3.Zero;
-            MoveAndSlide();
+            StopMovement();
             return;
         }
 
@@ -127,6 +157,12 @@ public partial class Player : CharacterBody3D
         FacePoint(GlobalPosition + direction, dt);
     }
 
+    private void StopMovement()
+    {
+        Velocity = Vector3.Zero;
+        MoveAndSlide();
+    }
+
     private void TryAttack(Enemy target)
     {
         if (_attackTimer > 0.0f)
@@ -134,29 +170,8 @@ public partial class Player : CharacterBody3D
             return;
         }
 
-        target.TakeDamage(_config.AttackDamage);
+        target.TakeDamage(_config.AttackDamage, _config.OneShotStub);
         _attackTimer = _config.AttackCooldown;
-        _attackPulseTimer = 0.14f;
-    }
-
-    private void UpdateAttackPulse(float dt)
-    {
-        if (_visualRoot == null)
-        {
-            return;
-        }
-
-        if (_attackPulseTimer > 0.0f)
-        {
-            _attackPulseTimer = Mathf.Max(0.0f, _attackPulseTimer - dt);
-            float t = _attackPulseTimer / 0.14f;
-            float lungeZ = -0.22f * Mathf.Sin(t * Mathf.Pi);
-            _visualRoot.Position = new Vector3(0.0f, 0.0f, lungeZ);
-        }
-        else if (_visualRoot.Position != Vector3.Zero)
-        {
-            _visualRoot.Position = Vector3.Zero;
-        }
     }
 
     private void FacePoint(Vector3 worldPoint, float dt)

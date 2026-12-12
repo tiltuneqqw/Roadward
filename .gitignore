@@ -10,4 +10,5 @@ obj/
 *.tmp
 *.suo
 *.cache
+*.csproj.old
 .idea/

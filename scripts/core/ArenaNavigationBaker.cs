@@ -10,7 +10,18 @@ public partial class ArenaNavigationBaker : NavigationRegion3D
     [Export]
     public float AgentHeight { get; set; } = 2.0f;
 
+    [Export]
+    public bool BakeOnReady { get; set; }
+
     public override void _Ready()
+    {
+        if (BakeOnReady)
+        {
+            BakeNow();
+        }
+    }
+
+    public void BakeNow()
     {
         if (NavigationMesh == null)
         {
@@ -25,7 +36,7 @@ public partial class ArenaNavigationBaker : NavigationRegion3D
         NavigationMesh.GeometryParsedGeometryType = NavigationMesh.ParsedGeometryType.StaticColliders;
         NavigationMesh.GeometrySourceGeometryMode = NavigationMesh.SourceGeometryMode.RootNodeChildren;
 
-        // Bake synchronously at startup so pathfinding is ready on the first physics tick.
+        // Bake synchronously so pathfinding is ready on the first physics tick.
         BakeNavigationMesh(false);
     }
 }

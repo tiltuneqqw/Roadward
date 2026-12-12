@@ -35,6 +35,9 @@ public sealed class PlayerBalanceConfig
 
     [JsonPropertyName("retargetInterval")]
     public float RetargetInterval { get; set; } = 0.25f;
+
+    [JsonPropertyName("oneShotStub")]
+    public bool OneShotStub { get; set; } = true;
 }
 
 public sealed class EnemyBalanceConfig
