@@ -1,0 +1,16 @@
+{
+  "player": {
+    "moveSpeed": 5.8,
+    "turnSpeed": 12.0,
+    "attackRange": 2.2,
+    "attackDamage": 25,
+    "attackCooldown": 0.85,
+    "retargetInterval": 0.25
+  },
+  "enemy": {
+    "maxHp": 100
+  },
+  "camera": {
+    "followSmoothness": 7.5
+  }
+}
