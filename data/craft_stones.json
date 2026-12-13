@@ -1,0 +1,56 @@
+{
+  "stones": [
+	{
+	  "id": "common_reroll_stone",
+	  "displayName": "Common Reroll Stone",
+	  "rarity": "Common",
+	  "colorHex": "#C8D2DC",
+	  "description": "Rerolls item affixes across all tiers unlocked by the item's material.",
+	  "topTiersOnly": 0,
+	  "maxStack": 99,
+	  "minLevel": 1,
+	  "maxLevel": 0,
+	  "minMobRarity": "Normal",
+	  "baseDropChance": 0.08
+	},
+	{
+	  "id": "magic_reroll_stone",
+	  "displayName": "Magic Reroll Stone",
+	  "rarity": "Magic",
+	  "colorHex": "#529BFF",
+	  "description": "Rerolls item affixes within the top 4 available tiers.",
+	  "topTiersOnly": 4,
+	  "maxStack": 99,
+	  "minLevel": 1,
+	  "maxLevel": 0,
+	  "minMobRarity": "Magic",
+	  "baseDropChance": 0.11
+	},
+	{
+	  "id": "rare_reroll_stone",
+	  "displayName": "Rare Reroll Stone",
+	  "rarity": "Rare",
+	  "colorHex": "#F5C542",
+	  "description": "Rerolls item affixes within the top 3 available tiers.",
+	  "topTiersOnly": 3,
+	  "maxStack": 99,
+	  "minLevel": 2,
+	  "maxLevel": 0,
+	  "minMobRarity": "Rare",
+	  "baseDropChance": 0.15
+	},
+	{
+	  "id": "mythic_reroll_stone",
+	  "displayName": "Mythic Reroll Stone",
+	  "rarity": "Mythic",
+	  "colorHex": "#D966FF",
+	  "description": "Rerolls item affixes STRICTLY within the top 2 highest available tiers.",
+	  "topTiersOnly": 2,
+	  "maxStack": 99,
+	  "minLevel": 3,
+	  "maxLevel": 0,
+	  "minMobRarity": "Boss",
+	  "baseDropChance": 0.25
+	}
+  ]
+}

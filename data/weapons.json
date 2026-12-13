@@ -1,0 +1,141 @@
+{
+  "startingEquipment": {
+	"mainHandId": "shortsword",
+	"offHandId": "buckler"
+  },
+  "weapons": [
+	{
+	  "id": "shortsword",
+	  "displayName": "Shortsword",
+	  "craftableInForge": true,
+	  "type": "OneHandSword",
+	  "baseMinDamage": 7,
+	  "baseMaxDamage": 12,
+	  "attackSpeedBase": 1.2,
+	  "baseCritChance": 6.0,
+	  "baseCritDamage": 150.0,
+	  "backAttackDamageMultiplier": 1.1
+	},
+	{
+	  "id": "buckler",
+	  "displayName": "Buckler",
+	  "craftableInForge": true,
+	  "type": "Shield",
+	  "baseMinDamage": 0,
+	  "baseMaxDamage": 0,
+	  "attackSpeedBase": 0.0,
+	  "baseCritChance": 0.0,
+	  "baseCritDamage": 0.0,
+	  "blockChancePercent": 16.0,
+	  "backAttackDamageMultiplier": 0.0
+	},
+	{
+	  "id": "greatsword",
+	  "displayName": "Greatsword",
+	  "craftableInForge": false,
+	  "type": "TwoHandSword",
+	  "baseMinDamage": 11,
+	  "baseMaxDamage": 18,
+	  "attackSpeedBase": 0.78,
+	  "baseCritChance": 5.0,
+	  "baseCritDamage": 165.0,
+	  "backAttackDamageMultiplier": 1.1
+	},
+	{
+	  "id": "handaxe",
+	  "displayName": "Handaxe",
+	  "craftableInForge": false,
+	  "type": "OneHandAxe",
+	  "baseMinDamage": 8,
+	  "baseMaxDamage": 13,
+	  "attackSpeedBase": 1.1,
+	  "baseCritChance": 6.5,
+	  "baseCritDamage": 155.0,
+	  "backAttackDamageMultiplier": 1.1
+	},
+	{
+	  "id": "greataxe",
+	  "displayName": "Greataxe",
+	  "craftableInForge": false,
+	  "type": "TwoHandAxe",
+	  "baseMinDamage": 13,
+	  "baseMaxDamage": 20,
+	  "attackSpeedBase": 0.74,
+	  "baseCritChance": 6.0,
+	  "baseCritDamage": 170.0,
+	  "backAttackDamageMultiplier": 1.1
+	},
+	{
+	  "id": "shortbow",
+	  "displayName": "Shortbow",
+	  "craftableInForge": false,
+	  "type": "Bow",
+	  "baseMinDamage": 6,
+	  "baseMaxDamage": 11,
+	  "attackSpeedBase": 1.25,
+	  "baseCritChance": 8.0,
+	  "baseCritDamage": 160.0,
+	  "backAttackDamageMultiplier": 1.1
+	},
+	{
+	  "id": "quiver",
+	  "displayName": "Quiver",
+	  "craftableInForge": false,
+	  "type": "Quiver",
+	  "baseMinDamage": 1,
+	  "baseMaxDamage": 2,
+	  "attackSpeedBase": 0.05,
+	  "baseCritChance": 2.0,
+	  "baseCritDamage": 10.0,
+	  "backAttackDamageMultiplier": 0.0
+	},
+	{
+	  "id": "scepter",
+	  "displayName": "Scepter",
+	  "craftableInForge": false,
+	  "type": "OneHandStaff",
+	  "baseMinDamage": 5,
+	  "baseMaxDamage": 10,
+	  "attackSpeedBase": 1.1,
+	  "baseCritChance": 7.5,
+	  "baseCritDamage": 155.0,
+	  "backAttackDamageMultiplier": 1.1
+	},
+	{
+	  "id": "greatstaff",
+	  "displayName": "Greatstaff",
+	  "craftableInForge": false,
+	  "type": "TwoHandStaff",
+	  "baseMinDamage": 11,
+	  "baseMaxDamage": 19,
+	  "attackSpeedBase": 0.85,
+	  "baseCritChance": 8.5,
+	  "baseCritDamage": 170.0,
+	  "backAttackDamageMultiplier": 1.1
+	},
+	{
+	  "id": "quarterstaff",
+	  "displayName": "Quarterstaff",
+	  "craftableInForge": false,
+	  "type": "TwoHandQuarterstaff",
+	  "baseMinDamage": 9,
+	  "baseMaxDamage": 15,
+	  "attackSpeedBase": 1.05,
+	  "baseCritChance": 9.0,
+	  "baseCritDamage": 160.0,
+	  "backAttackDamageMultiplier": 1.1
+	},
+	{
+	  "id": "dagger",
+	  "displayName": "Dagger",
+	  "craftableInForge": false,
+	  "type": "OneHandDagger",
+	  "baseMinDamage": 4,
+	  "baseMaxDamage": 8,
+	  "attackSpeedBase": 1.45,
+	  "baseCritChance": 11.0,
+	  "baseCritDamage": 165.0,
+	  "backAttackDamageMultiplier": 1.2
+	}
+  ]
+}

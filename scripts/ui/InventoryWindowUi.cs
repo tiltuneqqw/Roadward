@@ -1,0 +1,387 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+using LetTheDeadManTalk.Core;
+using LetTheDeadManTalk.Inventory;
+
+namespace LetTheDeadManTalk.UI;
+
+public partial class InventoryWindowUi : CanvasLayer
+{
+    public bool IsOpen => _root != null && _root.Visible;
+    public event Action? Closed;
+
+    private readonly Dictionary<EquipmentSlotType, Button> _equipButtons = new();
+    private readonly List<Button> _bagButtons = new();
+
+    private Control _root = null!;
+    private Label _currencyLabel = null!;
+    private Label _statsLabel = null!;
+    private Label _inspectorLabel = null!;
+
+    private int? _selectedBagIndex;
+    private EquipmentSlotType? _selectedEquipSlot;
+
+    public override void _Ready()
+    {
+        Layer = 30;
+        BuildUi();
+        PlayerProfileService.ProfileChanged += Refresh;
+        Refresh();
+    }
+
+    public override void _ExitTree()
+    {
+        PlayerProfileService.ProfileChanged -= Refresh;
+    }
+
+    public void Toggle()
+    {
+        if (IsOpen) Close();
+        else Open();
+    }
+
+    public void Open()
+    {
+        ClearSelection();
+        _root.Visible = true;
+        Refresh();
+    }
+
+    public void Close()
+    {
+        if (!_root.Visible) return;
+        ClearSelection();
+        _root.Visible = false;
+        Closed?.Invoke();
+    }
+
+    private void ClearSelection()
+    {
+        _selectedBagIndex = null;
+        _selectedEquipSlot = null;
+    }
+
+    private void BuildUi()
+    {
+        _root = new Control { Name = "InventoryWindowRoot", Visible = false, MouseFilter = Control.MouseFilterEnum.Stop };
+        _root.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        AddChild(_root);
+
+        var backdrop = new ColorRect { Color = new Color(0.02f, 0.03f, 0.05f, 0.45f), MouseFilter = Control.MouseFilterEnum.Stop };
+        backdrop.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _root.AddChild(backdrop);
+
+        var window = new PanelContainer
+        {
+            AnchorLeft = 0.5f,
+            AnchorRight = 0.5f,
+            AnchorTop = 0.5f,
+            AnchorBottom = 0.5f,
+            OffsetLeft = -270.0f,
+            OffsetRight = 270.0f,
+            OffsetTop = -315.0f,
+            OffsetBottom = 315.0f
+        };
+        window.AddThemeStyleboxOverride("panel", InventoryUiTheme.MakePanel(margin: 14));
+        _root.AddChild(window);
+
+        var mainBox = new VBoxContainer();
+        mainBox.AddThemeConstantOverride("separation", 8);
+        window.AddChild(mainBox);
+
+        BuildHeader(mainBox);
+        BuildEquipmentAndStatsSection(mainBox);
+
+        _currencyLabel = new Label { HorizontalAlignment = HorizontalAlignment.Center };
+        _currencyLabel.AddThemeFontSizeOverride("font_size", 13);
+        _currencyLabel.AddThemeColorOverride("font_color", InventoryUiTheme.GoldText);
+        mainBox.AddChild(_currencyLabel);
+        mainBox.AddChild(new HSeparator());
+
+        BuildBackpackGrid(mainBox);
+
+        _inspectorLabel = new Label
+        {
+            Text = "LMB: Select / Move / Swap   |   RMB: Quick Equip / Unequip",
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            CustomMinimumSize = new Vector2(0.0f, 54.0f)
+        };
+        _inspectorLabel.AddThemeFontSizeOverride("font_size", 12);
+        _inspectorLabel.AddThemeColorOverride("font_color", InventoryUiTheme.MutedText);
+        mainBox.AddChild(_inspectorLabel);
+    }
+
+    private void BuildHeader(VBoxContainer parent)
+    {
+        var header = new HBoxContainer();
+        var title = new Label { Text = "CHARACTER & BACKPACK (I)", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        title.AddThemeFontSizeOverride("font_size", 18);
+        title.AddThemeColorOverride("font_color", Color.FromHtml("#F5DFB0"));
+
+        var closeBtn = new Button { Text = "X", CustomMinimumSize = new Vector2(30, 28), FocusMode = Control.FocusModeEnum.None };
+        closeBtn.Pressed += Close;
+
+        header.AddChild(title);
+        header.AddChild(closeBtn);
+        parent.AddChild(header);
+    }
+
+    private void BuildEquipmentAndStatsSection(VBoxContainer parent)
+    {
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 12);
+        parent.AddChild(row);
+
+        var equipGrid = new GridContainer { Columns = 3 };
+        equipGrid.AddThemeConstantOverride("h_separation", 6);
+        equipGrid.AddThemeConstantOverride("v_separation", 6);
+        row.AddChild(equipGrid);
+
+        EquipmentSlotType[] order =
+        {
+            EquipmentSlotType.Helmet, EquipmentSlotType.Chest, EquipmentSlotType.Gloves,
+            EquipmentSlotType.MainHand, EquipmentSlotType.OffHand, EquipmentSlotType.Boots
+        };
+
+        for (int i = 0; i < order.Length; i++)
+        {
+            EquipmentSlotType slot = order[i];
+            Button btn = CreateSlotButton(new Vector2(88, 56));
+            btn.GuiInput += ev => OnEquipSlotInput(slot, ev);
+            btn.MouseEntered += () => UpdateInspectorForEquip(slot);
+            _equipButtons[slot] = btn;
+            equipGrid.AddChild(btn);
+        }
+
+        _statsLabel = new Label
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        _statsLabel.AddThemeFontSizeOverride("font_size", 12);
+        row.AddChild(_statsLabel);
+    }
+
+    private void BuildBackpackGrid(VBoxContainer parent)
+    {
+        var grid = new GridContainer { Columns = BackpackGrid.DefaultColumns };
+        grid.AddThemeConstantOverride("h_separation", 5);
+        grid.AddThemeConstantOverride("v_separation", 5);
+        parent.AddChild(grid);
+
+        int capacity = BackpackGrid.DefaultColumns * BackpackGrid.DefaultRows;
+        for (int i = 0; i < capacity; i++)
+        {
+            int idx = i;
+            Button btn = CreateSlotButton(new Vector2(78, 54));
+            btn.GuiInput += ev => OnBagSlotInput(idx, ev);
+            btn.MouseEntered += () => UpdateInspectorForBag(idx);
+            _bagButtons.Add(btn);
+            grid.AddChild(btn);
+        }
+    }
+
+    private static Button CreateSlotButton(Vector2 minSize)
+    {
+        var btn = new Button
+        {
+            CustomMinimumSize = minSize,
+            FocusMode = Control.FocusModeEnum.None,
+            ClipText = true,
+            MouseDefaultCursorShape = Control.CursorShape.PointingHand
+        };
+        btn.AddThemeFontSizeOverride("font_size", 11);
+        return btn;
+    }
+
+    private void OnEquipSlotInput(EquipmentSlotType slot, InputEvent ev)
+    {
+        if (ev is not InputEventMouseButton mb || !mb.Pressed) return;
+        PlayerProfile profile = PlayerProfileService.Profile;
+
+        if (mb.ButtonIndex == MouseButton.Right)
+        {
+            if (profile.TryUnequipToBackpack(slot))
+            {
+                ClearSelection();
+                PlayerProfileService.SaveAndNotify();
+            }
+            return;
+        }
+
+        if (mb.ButtonIndex != MouseButton.Left) return;
+
+        if (_selectedBagIndex.HasValue)
+        {
+            if (profile.TryEquipFromBackpack(_selectedBagIndex.Value, slot))
+            {
+                ClearSelection();
+                PlayerProfileService.SaveAndNotify();
+                return;
+            }
+        }
+
+        if (_selectedEquipSlot == slot)
+        {
+            ClearSelection();
+        }
+        else if (profile.GetEquipped(slot) != null)
+        {
+            _selectedBagIndex = null;
+            _selectedEquipSlot = slot;
+        }
+        Refresh();
+    }
+
+    private void OnBagSlotInput(int index, InputEvent ev)
+    {
+        if (ev is not InputEventMouseButton mb || !mb.Pressed) return;
+        PlayerProfile profile = PlayerProfileService.Profile;
+
+        if (mb.ButtonIndex == MouseButton.Right)
+        {
+            if (profile.TryEquipFromBackpack(index))
+            {
+                ClearSelection();
+                PlayerProfileService.SaveAndNotify();
+            }
+            return;
+        }
+
+        if (mb.ButtonIndex != MouseButton.Left) return;
+
+        if (_selectedEquipSlot.HasValue)
+        {
+            if (profile.TryUnequipToBackpack(_selectedEquipSlot.Value, index))
+            {
+                ClearSelection();
+                PlayerProfileService.SaveAndNotify();
+                return;
+            }
+        }
+
+        if (_selectedBagIndex.HasValue)
+        {
+            if (_selectedBagIndex.Value == index)
+            {
+                ClearSelection();
+                Refresh();
+                return;
+            }
+
+            if (profile.Backpack.TryMoveOrSwap(_selectedBagIndex.Value, index))
+            {
+                ClearSelection();
+                PlayerProfileService.SaveAndNotify();
+                return;
+            }
+        }
+
+        if (profile.Backpack.GetSlot(index) != null)
+        {
+            _selectedEquipSlot = null;
+            _selectedBagIndex = index;
+        }
+        Refresh();
+    }
+
+    public void Refresh()
+    {
+        if (_root == null) return;
+        PlayerProfile profile = PlayerProfileService.Profile;
+        profile.EnsureInitialized();
+
+        _currencyLabel.Text = InventoryUiTheme.FormatCurrency(profile.Currency);
+
+        AggregatedPlayerStats stats = PlayerStatsAggregator.Compute(profile, BalanceLoader.Get().Player);
+        _statsLabel.Text =
+            $"HP: {stats.MaxHp}\n" +
+            $"DMG: {stats.Weapon.MinDamage}-{stats.Weapon.MaxDamage}\n" +
+            $"AS: {stats.Weapon.AttackSpeed:0.00} | Crit: {stats.Weapon.CritChancePercent:0.#}%\n" +
+            $"Block: {stats.Weapon.BlockChancePercent:0.#}%\n" +
+            $"ARM: {stats.Defense.TotalArmor} ({stats.Defense.ArmorReductionPercent:0.#}%)\n" +
+            $"EVA: {stats.Defense.TotalEvasion} | Veil: {stats.Defense.MaxPhantomVeil}";
+
+        foreach (var (slot, btn) in _equipButtons)
+        {
+            EquipmentInstance? eq = profile.GetEquipped(slot);
+            bool sel = _selectedEquipSlot == slot;
+            if (eq == null)
+            {
+                btn.Text = $"{slot}\n—";
+                btn.TooltipText = $"Empty {slot} slot";
+                ApplySlotStyle(btn, InventoryUiTheme.SlotEmptyBorder, sel);
+                btn.AddThemeColorOverride("font_color", InventoryUiTheme.MutedText);
+            }
+            else
+            {
+                MaterialTierDefinition tier = eq.GetMaterialTier();
+                btn.Text = $"{slot}\n{tier.DisplayName}\n{eq.GetShortTag()}";
+                btn.TooltipText = InventoryUiTheme.BuildEquipmentTooltip(eq);
+                ApplySlotStyle(btn, tier.GetColor(), sel);
+                btn.AddThemeColorOverride("font_color", tier.GetColor());
+            }
+        }
+
+        for (int i = 0; i < _bagButtons.Count; i++)
+        {
+            Button btn = _bagButtons[i];
+            BackpackSlotItem? item = profile.Backpack.GetSlot(i);
+            bool sel = _selectedBagIndex == i;
+
+            if (item == null)
+            {
+                btn.Text = string.Empty;
+                btn.TooltipText = "Empty slot";
+                ApplySlotStyle(btn, InventoryUiTheme.SlotEmptyBorder, sel);
+            }
+            else if (item.ItemType == BackpackItemType.Equipment && item.Equipment != null)
+            {
+                MaterialTierDefinition tier = item.Equipment.GetMaterialTier();
+                btn.Text = $"{tier.DisplayName}\n{item.Equipment.GetShortTag()}";
+                btn.TooltipText = InventoryUiTheme.BuildEquipmentTooltip(item.Equipment);
+                ApplySlotStyle(btn, tier.GetColor(), sel);
+                btn.AddThemeColorOverride("font_color", tier.GetColor());
+            }
+            else
+            {
+                CraftStoneDefinition? stone = CraftStoneDataLoader.Get().FindById(item.StackItemId);
+                Color col = stone?.GetColor() ?? Colors.White;
+                btn.Text = $"{stone?.Rarity.ToString() ?? "Stone"}\nx{item.Quantity}";
+                btn.TooltipText = InventoryUiTheme.BuildCraftStoneTooltip(stone, item.Quantity);
+                ApplySlotStyle(btn, col, sel);
+                btn.AddThemeColorOverride("font_color", col);
+            }
+        }
+    }
+
+    private void UpdateInspectorForEquip(EquipmentSlotType slot)
+    {
+        EquipmentInstance? eq = PlayerProfileService.Profile.GetEquipped(slot);
+        _inspectorLabel.Text = eq != null
+            ? InventoryUiTheme.BuildEquipmentTooltip(eq).Replace('\n', ' ')
+            : $"Empty {slot} slot. LMB select item or RMB in bag to equip.";
+    }
+
+    private void UpdateInspectorForBag(int index)
+    {
+        BackpackSlotItem? slot = PlayerProfileService.Profile.Backpack.GetSlot(index);
+        if (slot == null)
+        {
+            _inspectorLabel.Text = "LMB: Select / Move / Swap   |   RMB: Quick Equip / Unequip";
+            return;
+        }
+
+        _inspectorLabel.Text = slot.ItemType == BackpackItemType.Equipment && slot.Equipment != null
+            ? InventoryUiTheme.BuildEquipmentTooltip(slot.Equipment).Replace('\n', ' ')
+            : InventoryUiTheme.BuildCraftStoneTooltip(CraftStoneDataLoader.Get().FindById(slot.StackItemId), slot.Quantity).Replace('\n', ' ');
+    }
+
+    private static void ApplySlotStyle(Button btn, Color borderColor, bool selected)
+    {
+        btn.AddThemeStyleboxOverride("normal", InventoryUiTheme.MakeSlot(borderColor, selected, hovered: false));
+        btn.AddThemeStyleboxOverride("hover", InventoryUiTheme.MakeSlot(borderColor, selected, hovered: true));
+        btn.AddThemeStyleboxOverride("pressed", InventoryUiTheme.MakeSlot(borderColor, selected: true, hovered: true));
+    }
+}

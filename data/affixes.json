@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "rollingEnabled": false,
+  "affixes": [
+    {
+      "id": "placeholder_flat_damage",
+      "displayName": "Sharpness (Placeholder)",
+      "statType": "PhysicalDamageFlat",
+      "modifierOp": "Flat",
+      "eligibleCategories": ["Weapon"],
+      "tiers": [
+        { "tier": 1, "minValue": 1.0, "maxValue": 2.0 },
+        { "tier": 2, "minValue": 2.0, "maxValue": 4.0 },
+        { "tier": 3, "minValue": 4.0, "maxValue": 7.0 },
+        { "tier": 4, "minValue": 7.0, "maxValue": 11.0 }
+      ]
+    },
+    {
+      "id": "placeholder_attack_speed",
+      "displayName": "Alacrity (Placeholder)",
+      "statType": "AttackSpeedPercent",
+      "modifierOp": "PercentAdd",
+      "eligibleCategories": ["Weapon"],
+      "tiers": [
+        { "tier": 1, "minValue": 3.0, "maxValue": 5.0 },
+        { "tier": 2, "minValue": 6.0, "maxValue": 9.0 },
+        { "tier": 3, "minValue": 10.0, "maxValue": 14.0 },
+        { "tier": 4, "minValue": 15.0, "maxValue": 20.0 }
+      ]
+    },
+    {
+      "id": "placeholder_flat_armor",
+      "displayName": "Reinforced (Placeholder)",
+      "statType": "ArmorFlat",
+      "modifierOp": "Flat",
+      "eligibleCategories": ["Armor", "Shield"],
+      "tiers": [
+        { "tier": 1, "minValue": 6.0, "maxValue": 12.0 },
+        { "tier": 2, "minValue": 13.0, "maxValue": 22.0 },
+        { "tier": 3, "minValue": 23.0, "maxValue": 36.0 },
+        { "tier": 4, "minValue": 37.0, "maxValue": 55.0 }
+      ]
+    },
+    {
+      "id": "placeholder_max_hp",
+      "displayName": "Vitality (Placeholder)",
+      "statType": "MaxHpFlat",
+      "modifierOp": "Flat",
+      "eligibleCategories": ["Armor", "Shield"],
+      "tiers": [
+        { "tier": 1, "minValue": 8.0, "maxValue": 15.0 },
+        { "tier": 2, "minValue": 16.0, "maxValue": 26.0 },
+        { "tier": 3, "minValue": 27.0, "maxValue": 40.0 },
+        { "tier": 4, "minValue": 41.0, "maxValue": 60.0 }
+      ]
+    }
+  ]
+}

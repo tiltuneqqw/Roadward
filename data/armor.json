@@ -1,0 +1,146 @@
+{
+  "formulas": {
+	"armorConstant": 450.0,
+	"evasionConstant": 500.0,
+	"armorExponent": 1.0,
+	"evasionExponent": 1.0,
+	"maxArmorReduction": 0.90,
+	"maxEvasionChance": 0.90,
+	"veilRechargeDelaySeconds": 2.0,
+	"veilRechargeFlatPerSecond": 5.0
+  },
+  "startingArmor": {
+	"chestId": "",
+	"helmetId": "",
+	"glovesId": "",
+	"bootsId": ""
+  },
+  "armors": [
+	{
+	  "id": "plate_helmet",
+	  "displayName": "Helm",
+	  "craftableInForge": true,
+	  "slot": "Helmet",
+	  "defenseType": "Armor",
+	  "flatArmor": 16,
+	  "flatEvasion": 0,
+	  "flatPhantomVeil": 0
+	},
+	{
+	  "id": "plate_chest",
+	  "displayName": "Cuirass",
+	  "craftableInForge": true,
+	  "slot": "Chest",
+	  "defenseType": "Armor",
+	  "flatArmor": 28,
+	  "flatEvasion": 0,
+	  "flatPhantomVeil": 0
+	},
+	{
+	  "id": "plate_gloves",
+	  "displayName": "Gauntlets",
+	  "craftableInForge": true,
+	  "slot": "Gloves",
+	  "defenseType": "Armor",
+	  "flatArmor": 11,
+	  "flatEvasion": 0,
+	  "flatPhantomVeil": 0
+	},
+	{
+	  "id": "plate_boots",
+	  "displayName": "Greaves",
+	  "craftableInForge": true,
+	  "slot": "Boots",
+	  "defenseType": "Armor",
+	  "flatArmor": 13,
+	  "flatEvasion": 0,
+	  "flatPhantomVeil": 0,
+	  "moveSpeedBonus": 1.0,
+	  "turnSpeedBonus": 1.0
+	},
+	{
+	  "id": "leather_helmet",
+	  "displayName": "Hood",
+	  "craftableInForge": false,
+	  "slot": "Helmet",
+	  "defenseType": "Evasion",
+	  "flatArmor": 0,
+	  "flatEvasion": 18,
+	  "flatPhantomVeil": 0
+	},
+	{
+	  "id": "leather_chest",
+	  "displayName": "Jerkin",
+	  "craftableInForge": false,
+	  "slot": "Chest",
+	  "defenseType": "Evasion",
+	  "flatArmor": 0,
+	  "flatEvasion": 32,
+	  "flatPhantomVeil": 0
+	},
+	{
+	  "id": "leather_gloves",
+	  "displayName": "Gloves",
+	  "craftableInForge": false,
+	  "slot": "Gloves",
+	  "defenseType": "Evasion",
+	  "flatArmor": 0,
+	  "flatEvasion": 13,
+	  "flatPhantomVeil": 0
+	},
+	{
+	  "id": "leather_boots",
+	  "displayName": "Boots",
+	  "craftableInForge": false,
+	  "slot": "Boots",
+	  "defenseType": "Evasion",
+	  "flatArmor": 0,
+	  "flatEvasion": 15,
+	  "flatPhantomVeil": 0,
+	  "moveSpeedBonus": 1.15,
+	  "turnSpeedBonus": 1.15
+	},
+	{
+	  "id": "phantom_helmet",
+	  "displayName": "Circlet",
+	  "craftableInForge": false,
+	  "slot": "Helmet",
+	  "defenseType": "PhantomVeil",
+	  "flatArmor": 0,
+	  "flatEvasion": 0,
+	  "flatPhantomVeil": 12
+	},
+	{
+	  "id": "phantom_chest",
+	  "displayName": "Mantle",
+	  "craftableInForge": false,
+	  "slot": "Chest",
+	  "defenseType": "PhantomVeil",
+	  "flatArmor": 0,
+	  "flatEvasion": 0,
+	  "flatPhantomVeil": 22
+	},
+	{
+	  "id": "phantom_gloves",
+	  "displayName": "Wraps",
+	  "craftableInForge": false,
+	  "slot": "Gloves",
+	  "defenseType": "PhantomVeil",
+	  "flatArmor": 0,
+	  "flatEvasion": 0,
+	  "flatPhantomVeil": 8
+	},
+	{
+	  "id": "phantom_boots",
+	  "displayName": "Slippers",
+	  "craftableInForge": false,
+	  "slot": "Boots",
+	  "defenseType": "PhantomVeil",
+	  "flatArmor": 0,
+	  "flatEvasion": 0,
+	  "flatPhantomVeil": 10,
+	  "moveSpeedBonus": 1.08,
+	  "turnSpeedBonus": 1.08
+	}
+  ]
+}
