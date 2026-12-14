@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using LetTheDeadManTalk.Passives;
 
 namespace LetTheDeadManTalk.Inventory;
 
@@ -9,7 +10,8 @@ public enum BackpackItemType
 {
     Equipment,
     CraftStone,
-    UpgradeCurrency
+    UpgradeCurrency,
+    PassiveOrb
 }
 
 public sealed class BackpackSlotItem
@@ -26,7 +28,7 @@ public sealed class BackpackSlotItem
     [JsonPropertyName("quantity")]
     public int Quantity { get; set; } = 1;
 
-    public bool IsStackable => ItemType is BackpackItemType.CraftStone or BackpackItemType.UpgradeCurrency;
+    public bool IsStackable => ItemType is BackpackItemType.CraftStone or BackpackItemType.UpgradeCurrency or BackpackItemType.PassiveOrb;
 
     public static BackpackSlotItem FromEquipment(EquipmentInstance eq) => new()
     {
@@ -105,13 +107,45 @@ public sealed class BackpackGrid
         return AddStackItem(BackpackItemType.UpgradeCurrency, currencyId, quantity, maxStack);
     }
 
+    public int AddPassiveOrb(string orbId, int quantity)
+    {
+        int maxStack = Math.Max(1, PassiveTreeDataLoader.Get().Config.OrbItem.MaxStack);
+        return AddStackItem(BackpackItemType.PassiveOrb, orbId, quantity, maxStack);
+    }
+
+    public bool CanAddPassiveOrb(string orbId, int quantity)
+    {
+        EnsureInitialized();
+        if (quantity <= 0) return true;
+        int cap = Math.Max(1, PassiveTreeDataLoader.Get().Config.OrbItem.MaxStack);
+        int space = 0;
+        for (int i = 0; i < Slots.Count; i++)
+        {
+            BackpackSlotItem? slot = Slots[i];
+            if (slot == null)
+            {
+                space += cap;
+            }
+            else if (slot.ItemType == BackpackItemType.PassiveOrb && string.Equals(slot.StackItemId, orbId, StringComparison.Ordinal))
+            {
+                space += Math.Max(0, cap - slot.Quantity);
+            }
+            if (space >= quantity) return true;
+        }
+        return false;
+    }
+
     public int GetCraftStoneCount(string stoneId) => GetStackItemCount(BackpackItemType.CraftStone, stoneId);
 
     public int GetUpgradeCurrencyCount(string currencyId) => GetStackItemCount(BackpackItemType.UpgradeCurrency, currencyId);
 
+    public int GetPassiveOrbCount(string orbId) => GetStackItemCount(BackpackItemType.PassiveOrb, orbId);
+
     public bool TryConsumeCraftStone(string stoneId, int quantity) => TryConsumeStackItem(BackpackItemType.CraftStone, stoneId, quantity);
 
     public bool TryConsumeUpgradeCurrency(string currencyId, int quantity) => TryConsumeStackItem(BackpackItemType.UpgradeCurrency, currencyId, quantity);
+
+    public bool TryConsumePassiveOrb(string orbId, int quantity) => TryConsumeStackItem(BackpackItemType.PassiveOrb, orbId, quantity);
 
     public int AddStackItem(BackpackItemType type, string itemId, int quantity, int maxStack)
     {
@@ -206,9 +240,12 @@ public sealed class BackpackGrid
         if (from.IsStackable && to != null && to.ItemType == from.ItemType &&
             string.Equals(from.StackItemId, to.StackItemId, StringComparison.Ordinal))
         {
-            int maxStack = from.ItemType == BackpackItemType.UpgradeCurrency
-                ? Math.Max(1, UpgradeCurrencyDataLoader.Get().FindById(from.StackItemId)?.MaxStack ?? 999)
-                : Math.Max(1, CraftStoneDataLoader.Get().FindById(from.StackItemId)?.MaxStack ?? 99);
+            int maxStack = from.ItemType switch
+            {
+                BackpackItemType.UpgradeCurrency => Math.Max(1, UpgradeCurrencyDataLoader.Get().FindById(from.StackItemId)?.MaxStack ?? 999),
+                BackpackItemType.PassiveOrb => Math.Max(1, PassiveTreeDataLoader.Get().Config.OrbItem.MaxStack),
+                _ => Math.Max(1, CraftStoneDataLoader.Get().FindById(from.StackItemId)?.MaxStack ?? 99)
+            };
 
             int space = maxStack - to.Quantity;
             if (space > 0)

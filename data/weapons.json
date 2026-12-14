@@ -28,7 +28,7 @@
 	  "attackSpeedBase": 0.0,
 	  "baseCritChance": 0.0,
 	  "baseCritDamage": 0.0,
-	  "blockChancePercent": 16.0,
+	  "blockChancePercent": 20.0,
 	  "backAttackDamageMultiplier": 0.0
 	},
 	{

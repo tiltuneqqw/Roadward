@@ -19,7 +19,7 @@
 	  "moveSpeed": 3.6,
 	  "attackRange": 0.9,
 	  "attackDamage": 3,
-	  "attackSpeed": 0.85,
+	  "attackSpeed": 0.60,
 	  "attackWindupSeconds": 0.42,
 	  "isRanged": false
 	},
@@ -46,7 +46,7 @@
 	  "moveSpeed": 4.0,
 	  "attackRange": 1.0,
 	  "attackDamage": 5,
-	  "attackSpeed": 0.95,
+	  "attackSpeed": 0.67,
 	  "attackWindupSeconds": 0.40,
 	  "isRanged": false
 	},
@@ -68,7 +68,7 @@
 	  "moveSpeed": 3.2,
 	  "attackRange": 9.0,
 	  "attackDamage": 7,
-	  "attackSpeed": 0.75,
+	  "attackSpeed": 0.53,
 	  "attackWindupSeconds": 0.45,
 	  "isRanged": true,
 	  "projectileModelPath": "res://assets/weapons/arrow_crossbow.gltf",
@@ -93,7 +93,7 @@
 	  "moveSpeed": 3.0,
 	  "attackRange": 9.5,
 	  "attackDamage": 12,
-	  "attackSpeed": 0.70,
+	  "attackSpeed": 0.49,
 	  "attackWindupSeconds": 0.55,
 	  "isRanged": true,
 	  "damageType": "Magical",
@@ -157,7 +157,7 @@
 	"maxPackSpacing": 15.0,
 	"corridorWidth": 11.0,
 	"bossArenaRadius": 12.5,
-	"levelHpGrowthFactor": 1.26,
-	"levelDamageGrowthFactor": 1.20
+	"levelHpGrowthFactor": 1.189,
+	"levelDamageGrowthFactor": 1.107
   }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Godot;
 using LetTheDeadManTalk.Core;
+using LetTheDeadManTalk.Passives;
 
 namespace LetTheDeadManTalk.Inventory;
 
@@ -14,11 +15,17 @@ public readonly record struct StatModifier(
 
 public readonly record struct AggregatedPlayerStats(
     int MaxHp,
+    float HpRegenPerSecond,
     float MoveSpeed,
     float TurnSpeed,
     float VeilRegenPerSecond,
     EffectiveWeaponStats Weapon,
-    EffectiveDefenseStats Defense
+    EffectiveDefenseStats Defense,
+    float CooldownRecoveryPercent = 0.0f,
+    float AreaOfEffectPercent = 0.0f,
+    float ElementalDamagePercent = 0.0f,
+    float StatusEffectPotencyPercent = 0.0f,
+    float StatusEffectDurationPercent = 0.0f
 );
 
 // Single point of truth for computing final player stats from Base + Equipment + Affixes + future Passives/Buffs/Magic.
@@ -33,6 +40,7 @@ public static class PlayerStatsAggregator
 
         var modifiers = new List<StatModifier>();
         CollectEquipmentAffixModifiers(profile, modifiers);
+        PassiveTreeService.CollectStaticModifiers(profile, modifiers);
         if (externalModifiers != null)
         {
             modifiers.AddRange(externalModifiers);
@@ -60,13 +68,35 @@ public static class PlayerStatsAggregator
         float flatHpPool = baseConfig.MaxHp + armorFlatHp + Sum(modifiers, StatType.MaxHpFlat, ModifierOp.Flat);
         float maxHpPct = Sum(modifiers, StatType.MaxHpPercent, ModifierOp.PercentAdd);
         int maxHp = Math.Max(1, Mathf.RoundToInt(flatHpPool * (1.0f + maxHpPct / 100.0f)));
+        float hpRegenPerSec = MathF.Max(0.0f, baseConfig.HpRegenPerSecond + Sum(modifiers, StatType.HpRegenFlat, ModifierOp.Flat));
 
+        float moveFlat = Sum(modifiers, StatType.MoveSpeedFlat, ModifierOp.Flat);
         float movePct = Sum(modifiers, StatType.MoveSpeedPercent, ModifierOp.PercentAdd);
-        float moveSpeed = MathF.Max(1.0f, (baseConfig.MoveSpeed + armorFlatMove) * (1.0f + movePct / 100.0f));
+        float moveSpeed = MathF.Max(1.0f, (baseConfig.MoveSpeed + armorFlatMove + moveFlat) * (1.0f + movePct / 100.0f));
         float turnSpeed = MathF.Max(1.0f, baseConfig.TurnSpeed + armorFlatTurn);
-        float veilRegenPerSec = MathF.Max(0.0f, ArmorDataLoader.Get().Formulas.VeilRechargeFlatPerSecond + armorVeilRegen);
 
-        return new AggregatedPlayerStats(maxHp, moveSpeed, turnSpeed, veilRegenPerSec, weapon, defense);
+        float veilRegenPct = Sum(modifiers, StatType.VeilRegenPercent, ModifierOp.PercentAdd);
+        float veilRegenPerSec = MathF.Max(0.0f, (ArmorDataLoader.Get().Formulas.VeilRechargeFlatPerSecond + armorVeilRegen) * (1.0f + veilRegenPct / 100.0f));
+
+        float cdrPct = MathF.Max(-50.0f, Sum(modifiers, StatType.CooldownRecoveryPercent, ModifierOp.PercentAdd));
+        float aoePct = MathF.Max(-50.0f, Sum(modifiers, StatType.AreaOfEffectPercent, ModifierOp.PercentAdd));
+        float elemPct = Sum(modifiers, StatType.ElementalDamagePercent, ModifierOp.PercentAdd);
+        float statusPotencyPct = Sum(modifiers, StatType.StatusEffectPotencyPercent, ModifierOp.PercentAdd);
+        float statusDurationPct = Sum(modifiers, StatType.StatusEffectDurationPercent, ModifierOp.PercentAdd);
+
+        return new AggregatedPlayerStats(
+            maxHp,
+            hpRegenPerSec,
+            moveSpeed,
+            turnSpeed,
+            veilRegenPerSec,
+            weapon,
+            defense,
+            cdrPct,
+            aoePct,
+            elemPct,
+            statusPotencyPct,
+            statusDurationPct);
     }
 
     private static EffectiveWeaponStats ComputeWeaponStats(
@@ -165,8 +195,13 @@ public static class PlayerStatsAggregator
         float pctArmor = Sum(modifiers, StatType.ArmorPercent, ModifierOp.PercentAdd);
         int finalArmor = Math.Max(0, Mathf.RoundToInt((totalArmor + flatArmor) * (1.0f + pctArmor / 100.0f)));
 
-        int finalEvasion = Math.Max(0, Mathf.RoundToInt(totalEvasion + Sum(modifiers, StatType.EvasionFlat, ModifierOp.Flat)));
-        int finalVeil = Math.Max(0, Mathf.RoundToInt(totalVeil + Sum(modifiers, StatType.PhantomVeilFlat, ModifierOp.Flat)));
+        float flatEvasion = Sum(modifiers, StatType.EvasionFlat, ModifierOp.Flat);
+        float pctEvasion = Sum(modifiers, StatType.EvasionPercent, ModifierOp.PercentAdd);
+        int finalEvasion = Math.Max(0, Mathf.RoundToInt((totalEvasion + flatEvasion) * (1.0f + pctEvasion / 100.0f)));
+
+        float flatVeil = Sum(modifiers, StatType.PhantomVeilFlat, ModifierOp.Flat);
+        float pctVeil = Sum(modifiers, StatType.PhantomVeilPercent, ModifierOp.PercentAdd);
+        int finalVeil = Math.Max(0, Mathf.RoundToInt((totalVeil + flatVeil) * (1.0f + pctVeil / 100.0f)));
 
         return DefenseCalculator.BuildStats(finalArmor, finalEvasion, finalVeil);
     }

@@ -2,6 +2,7 @@ using System.Text;
 using Godot;
 using LetTheDeadManTalk.Core;
 using LetTheDeadManTalk.Inventory;
+using LetTheDeadManTalk.Passives;
 
 namespace LetTheDeadManTalk.UI;
 
@@ -130,5 +131,10 @@ public static class InventoryUiTheme
         }
 
         return $"{def.DisplayName} x{quantity}\n{def.Description}";
+    }
+
+    public static string BuildPassiveOrbTooltip(PassiveOrbConfig orb, int quantity)
+    {
+        return $"{orb.DisplayName} x{quantity}\n{orb.Description}";
     }
 }

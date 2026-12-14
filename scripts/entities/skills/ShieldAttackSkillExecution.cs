@@ -88,9 +88,9 @@ public sealed class ShieldAttackSkillExecution : ISkillExecution
         if (targetValid)
         {
             bool isBackAttack = _target.IsBackAttackFrom(player.GlobalPosition);
-            int directDmg = player.Inventory.RollPhysicalDamage(balanceConfig, _def.DamageMultiplier, out bool isCrit, isBackAttack);
+            int directDmg = player.Inventory.RollPhysicalDamage(balanceConfig, _def.DamageMultiplier, out bool isCrit, isBackAttack, dmgType);
             string source = isBackAttack ? $"{_def.DisplayName} Back" : _def.DisplayName;
-            _target.TakeDamage(directDmg, balanceConfig.OneShotStub, isCrit, source, dmgType);
+            player.DealDamageToEnemy(_target, directDmg, isCrit, source, dmgType);
         }
 
         SkillAreaHelper.ApplyAreaDamage(
@@ -104,7 +104,7 @@ public sealed class ShieldAttackSkillExecution : ISkillExecution
             damageMultiplierOverride: _def.SplashDamageMultiplier);
 
         Node scene = player.GetTree().CurrentScene ?? player.GetParent();
-        PhysicalSkillVfx.SpawnShieldBash(scene, impactOrigin, _chargeDir, _def.Radius);
+        PhysicalSkillVfx.SpawnShieldBash(scene, impactOrigin, _chargeDir, player.GetEffectiveSkillRadius(_def.Radius));
 
         controller.TriggerGlobalDelay(attackSpeed);
         player.TriggerAttackRecovery(attackSpeed);

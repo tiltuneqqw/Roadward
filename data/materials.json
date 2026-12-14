@@ -36,7 +36,7 @@
 		"attackSpeed": 1.0,
 		"critChance": 1.0,
 		"critDamage": 1.0,
-		"blockChance": 1.12,
+		"blockChance": 1.2,
 		"backAttack": 1.0,
 		"armor": 1,
 		"evasion": 1,

@@ -30,6 +30,7 @@ public partial class LootDropVisual : Node3D
     private LootDropResult _drop;
     private Node3D? _player;
     private Action<LootDropResult>? _onPickedUp;
+    private bool _pickedUp;
 
     private Node3D _mesh = null!;
     private Label3D _label = null!;
@@ -69,6 +70,7 @@ public partial class LootDropVisual : Node3D
         {
             LootDropKind.CraftStone => CreateStoneVisual(itemMat),
             LootDropKind.UpgradeCurrency => CreateIngotVisual(itemMat),
+            LootDropKind.PassiveOrb => CreateOrbVisual(itemMat),
             _ => CreateCoinVisual(itemMat)
         };
         root._mesh.Position = new Vector3(0.0f, 0.30f, 0.0f);
@@ -202,9 +204,24 @@ public partial class LootDropVisual : Node3D
 
         if (t >= 1.0f)
         {
-            _onPickedUp?.Invoke(_drop);
+            CompletePickup();
             QueueFree();
         }
+    }
+
+    public override void _ExitTree()
+    {
+        if (!_pickedUp && _drop.Kind == LootDropKind.PassiveOrb)
+        {
+            CompletePickup();
+        }
+    }
+
+    private void CompletePickup()
+    {
+        if (_pickedUp) return;
+        _pickedUp = true;
+        _onPickedUp?.Invoke(_drop);
     }
 
     private void UpdateTrail(Vector3 headPoint)
@@ -262,6 +279,17 @@ public partial class LootDropVisual : Node3D
             RotationDegrees = new Vector3(18.0f, 25.0f, 0.0f)
         };
         pivot.AddChild(bar);
+        return pivot;
+    }
+
+    private static Node3D CreateOrbVisual(Material orbMaterial)
+    {
+        var pivot = new Node3D { Name = "PassiveOrbPivot" };
+        var sphere = new MeshInstance3D
+        {
+            Mesh = new SphereMesh { Radius = 0.22f, Height = 0.44f, RadialSegments = 16, Rings = 10, Material = orbMaterial }
+        };
+        pivot.AddChild(sphere);
         return pivot;
     }
 

@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Godot;
 using LetTheDeadManTalk.Inventory;
+using LetTheDeadManTalk.Passives;
 
 namespace LetTheDeadManTalk.Core;
 
@@ -11,7 +12,8 @@ public enum LootDropKind
 {
     Currency,
     CraftStone,
-    UpgradeCurrency
+    UpgradeCurrency,
+    PassiveOrb
 }
 
 public sealed class LootFormulaConfig
@@ -181,7 +183,19 @@ public static class LootResolver
 
         RollUpgradeCurrencyDrops(results, areaLevel, mobRarity, chanceMult);
         RollCraftStoneDrops(results, areaLevel, mobRarity, chanceMult);
+        RollBossPassiveOrbDrop(results, areaLevel, mobRarity);
         return results;
+    }
+
+    private static void RollBossPassiveOrbDrop(List<LootDropResult> results, int areaLevel, MobRarity mobRarity)
+    {
+        if (mobRarity != MobRarity.Boss) return;
+
+        int rewardQty = PassiveTreeService.ComputeBossFirstKillOrbReward(areaLevel, PlayerProfileService.Profile);
+        if (rewardQty <= 0) return;
+
+        PassiveOrbConfig orb = PassiveTreeDataLoader.Get().Config.OrbItem;
+        results.Add(new LootDropResult(orb.Id, orb.DisplayName, rewardQty, orb.GetColor(), LootDropKind.PassiveOrb));
     }
 
     private static void RollUpgradeCurrencyDrops(

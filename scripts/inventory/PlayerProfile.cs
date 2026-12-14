@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using LetTheDeadManTalk.Core;
+using LetTheDeadManTalk.Passives;
 
 namespace LetTheDeadManTalk.Inventory;
 
@@ -53,6 +54,9 @@ public sealed class PlayerProfile
     [JsonPropertyName("backpack")]
     public BackpackGrid Backpack { get; set; } = new();
 
+    [JsonPropertyName("passiveTree")]
+    public PassiveTreeState PassiveTree { get; set; } = new();
+
     public void EnsureInitialized()
     {
         if (MaxUnlockedLevel < 1) MaxUnlockedLevel = 1;
@@ -65,6 +69,9 @@ public sealed class PlayerProfile
 
         Backpack ??= new BackpackGrid();
         Backpack.EnsureInitialized();
+
+        PassiveTree ??= new PassiveTreeState();
+        PassiveTree.EnsureInitialized(PassiveTreeDataLoader.Get().Config.OriginNodeId);
     }
 
     public EquipmentInstance? GetEquipped(EquipmentSlotType slot)

@@ -128,6 +128,10 @@ public partial class MapGenerator : Node3D
             {
                 PlayerProfileService.GrantUpgradeCurrency(drop.ItemId, drop.Quantity);
             }
+            else if (drop.Kind == LootDropKind.PassiveOrb)
+            {
+                PlayerProfileService.ClaimBossPassiveReward(RunContext.MapLevel, drop.Quantity);
+            }
             else
             {
                 PlayerProfileService.GrantCurrency(drop.ItemId, drop.Quantity);

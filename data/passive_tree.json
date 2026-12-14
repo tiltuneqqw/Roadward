@@ -1,0 +1,537 @@
+﻿{
+  "schemaVersion": 2,
+  "config": {
+    "originNodeId": "origin",
+    "orbItem": {
+      "id": "passive_orb",
+      "displayName": "Talent Orb",
+      "shortLabel": "ORB",
+      "description": "Unlocks a connected node on the Passive Skill Tree (P). Dropped once per Boss level starting at Lv.5.",
+      "colorHex": "#C77DFF",
+      "maxStack": 999
+    },
+    "bossRewards": {
+      "firstBossLevel": 5,
+      "firstBossAmount": 3,
+      "milestoneEveryLevels": 5,
+      "milestoneAmount": 2,
+      "normalAmount": 1
+    },
+    "respecGoldCostByTier": {
+      "Minor": 25,
+      "Major": 50,
+      "Crucial": 100,
+      "Core": 200
+    }
+  },
+  "branchTemplate": {
+    "originName": "Awakened Core",
+    "originDescription": "The center of your passive atlas. All 12 disciplines radiate from here.",
+    "nodes": [
+      { "slot": "minor_1",  "tier": "Minor",   "angleOffset": 0,    "radius": 95,  "connectTo": ["origin"], "nameSuffix": "I" },
+      { "slot": "minor_2",  "tier": "Minor",   "angleOffset": 0,    "radius": 155, "connectTo": ["minor_1"], "nameSuffix": "II" },
+      { "slot": "major_1",  "tier": "Major",   "angleOffset": 0,    "radius": 225, "connectTo": ["minor_2"], "nameSuffix": "I" },
+      { "slot": "minor_3l", "tier": "Minor",   "angleOffset": -5.0, "radius": 295, "connectTo": ["major_1"], "nameSuffix": "III-L" },
+      { "slot": "minor_3r", "tier": "Minor",   "angleOffset": 5.0,  "radius": 295, "connectTo": ["major_1"], "nameSuffix": "III-R" },
+      { "slot": "minor_4l", "tier": "Minor",   "angleOffset": -6.0, "radius": 360, "connectTo": ["minor_3l"], "nameSuffix": "IV-L" },
+      { "slot": "minor_4r", "tier": "Minor",   "angleOffset": 6.0,  "radius": 360, "connectTo": ["minor_3r"], "nameSuffix": "IV-R" },
+      { "slot": "crucial",  "tier": "Crucial", "angleOffset": 0,    "radius": 430, "connectTo": ["minor_4l", "minor_4r"] },
+      { "slot": "major_c",  "tier": "Major",   "angleOffset": 0,    "radius": 515, "connectTo": ["crucial"], "nameSuffix": "Center" },
+      { "slot": "major_l",  "tier": "Major",   "angleOffset": -8.5, "radius": 510, "connectTo": ["crucial"], "nameSuffix": "Left" },
+      { "slot": "major_r",  "tier": "Major",   "angleOffset": 8.5,  "radius": 510, "connectTo": ["crucial"], "nameSuffix": "Right" },
+      { "slot": "core",     "tier": "Core",    "angleOffset": 0,    "radius": 605, "connectTo": ["major_c"] }
+    ],
+    "bridge": {
+      "radius": 595,
+      "leftSlot": "major_r",
+      "rightSlot": "major_l"
+    }
+  },
+  "branches": [
+    {
+      "id": "movement_speed",
+      "displayName": "Movement Speed",
+      "shortName": "MOVE",
+      "angleDeg": 0,
+      "colorHex": "#5BE3B6",
+      "description": "Mobility, traversal speed, and kill-chaining momentum.",
+      "minor": {
+        "name": "Fleet Foot",
+        "description": "+2% Movement Speed.",
+        "effects": [{ "kind": "StaticStat", "stat": "MoveSpeedPercent", "op": "PercentAdd", "value": 2 }]
+      },
+      "major": {
+        "name": "Windstride",
+        "description": "+5% Movement Speed.",
+        "effects": [{ "kind": "StaticStat", "stat": "MoveSpeedPercent", "op": "PercentAdd", "value": 5 }]
+      },
+      "crucial": {
+        "name": "Hunter's Rush",
+        "description": "+10% Movement Speed for 3s on kill.",
+        "effects": [{ "kind": "TimedStatBuff", "trigger": "OnKill", "stat": "MoveSpeedPercent", "op": "PercentAdd", "value": 10, "durationSeconds": 3.0, "maxStacks": 1, "buffLabel": "Rush MS" }]
+      },
+      "core": {
+        "name": "Unstoppable Trail",
+        "description": "+5% Movement Speed on kill. Stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "MoveSpeedPercent", "op": "PercentAdd", "value": 5, "maxStacks": 0, "buffLabel": "Trail MS" }]
+      }
+    },
+    {
+      "id": "physical_damage",
+      "displayName": "Physical Damage",
+      "shortName": "PHYS",
+      "angleDeg": 30,
+      "colorHex": "#E85D4A",
+      "description": "Raw weapon and physical skill damage scaling.",
+      "minor": {
+        "name": "Sharpened Edge",
+        "description": "+4% Physical Damage.",
+        "effects": [{ "kind": "StaticStat", "stat": "PhysicalDamagePercent", "op": "PercentAdd", "value": 4 }]
+      },
+      "major": {
+        "name": "Brutal Force",
+        "description": "+10% Physical Damage.",
+        "effects": [{ "kind": "StaticStat", "stat": "PhysicalDamagePercent", "op": "PercentAdd", "value": 10 }]
+      },
+      "crucial": {
+        "name": "Bloodlust Surge",
+        "description": "+15% Physical Damage for 4s on kill.",
+        "effects": [{ "kind": "TimedStatBuff", "trigger": "OnKill", "stat": "PhysicalDamagePercent", "op": "PercentAdd", "value": 15, "durationSeconds": 4.0, "maxStacks": 1, "buffLabel": "Bloodlust" }]
+      },
+      "core": {
+        "name": "Endless Carnage",
+        "description": "+4% Physical Damage on kill. Stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "PhysicalDamagePercent", "op": "PercentAdd", "value": 4, "maxStacks": 0, "buffLabel": "Carnage" }]
+      }
+    },
+    {
+      "id": "attack_speed",
+      "displayName": "Attack / Cast Speed",
+      "shortName": "SPEED",
+      "angleDeg": 60,
+      "colorHex": "#F4A261",
+      "description": "Faster attack swings, skill windups, and casting cadence.",
+      "minor": {
+        "name": "Quick Hands",
+        "description": "+3% Attack & Cast Speed.",
+        "effects": [{ "kind": "StaticStat", "stat": "AttackSpeedPercent", "op": "PercentAdd", "value": 3 }]
+      },
+      "major": {
+        "name": "Relentless Tempo",
+        "description": "+7% Attack & Cast Speed.",
+        "effects": [{ "kind": "StaticStat", "stat": "AttackSpeedPercent", "op": "PercentAdd", "value": 7 }]
+      },
+      "crucial": {
+        "name": "Frenzy Rhythm",
+        "description": "+12% Attack & Cast Speed for 3s on kill.",
+        "effects": [{ "kind": "TimedStatBuff", "trigger": "OnKill", "stat": "AttackSpeedPercent", "op": "PercentAdd", "value": 12, "durationSeconds": 3.0, "maxStacks": 1, "buffLabel": "Frenzy AS" }]
+      },
+      "core": {
+        "name": "Accelerating Onslaught",
+        "description": "+3% Attack & Cast Speed on kill. Stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "AttackSpeedPercent", "op": "PercentAdd", "value": 3, "maxStacks": 0, "buffLabel": "Onslaught AS" }]
+      }
+    },
+    {
+      "id": "cooldown_recovery",
+      "displayName": "Cooldown Recovery",
+      "shortName": "CDR",
+      "angleDeg": 90,
+      "colorHex": "#4EA8DE",
+      "description": "Faster skill recharge rate and active cooldown resets.",
+      "minor": {
+        "name": "Tactical Focus",
+        "description": "+4% Cooldown Recovery Rate.",
+        "effects": [{ "kind": "StaticStat", "stat": "CooldownRecoveryPercent", "op": "PercentAdd", "value": 4 }]
+      },
+      "major": {
+        "name": "Flow State",
+        "description": "+10% Cooldown Recovery Rate.",
+        "effects": [{ "kind": "StaticStat", "stat": "CooldownRecoveryPercent", "op": "PercentAdd", "value": 10 }]
+      },
+      "crucial": {
+        "name": "Second Wind",
+        "description": "Reduce all active skill cooldowns by 0.5s on kill.",
+        "effects": [{ "kind": "ReduceCooldownSeconds", "trigger": "OnKill", "value": 0.5 }]
+      },
+      "core": {
+        "name": "Temporal Momentum",
+        "description": "+4% Cooldown Recovery Rate on kill. Stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "CooldownRecoveryPercent", "op": "PercentAdd", "value": 4, "maxStacks": 0, "buffLabel": "Temporal CDR" }]
+      }
+    },
+    {
+      "id": "critical_hit",
+      "displayName": "Critical Hit",
+      "shortName": "CRIT",
+      "angleDeg": 120,
+      "colorHex": "#FFD166",
+      "description": "Critical strike chance, multiplier, and crit-driven spikes.",
+      "minor": {
+        "name": "Keen Eye",
+        "description": "+2% Critical Strike Chance.",
+        "effects": [{ "kind": "StaticStat", "stat": "CritChanceFlat", "op": "Flat", "value": 2 }]
+      },
+      "major": {
+        "name": "Heartseeker",
+        "description": "+5% Critical Strike Chance.",
+        "effects": [{ "kind": "StaticStat", "stat": "CritChanceFlat", "op": "Flat", "value": 5 }]
+      },
+      "crucial": {
+        "name": "Executioner's Focus",
+        "description": "+12% Critical Strike Chance for 4s on kill.",
+        "effects": [{ "kind": "TimedStatBuff", "trigger": "OnKill", "stat": "CritChanceFlat", "op": "Flat", "value": 12, "durationSeconds": 4.0, "maxStacks": 1, "buffLabel": "Exec Crit" }]
+      },
+      "core": {
+        "name": "Merciless Escalation",
+        "description": "+5% Critical Strike Damage on kill. Stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "CritDamageFlat", "op": "Flat", "value": 5, "maxStacks": 0, "buffLabel": "Merciless CD" }]
+      }
+    },
+    {
+      "id": "elemental_damage",
+      "displayName": "Elemental Damage",
+      "shortName": "ELEM",
+      "angleDeg": 150,
+      "colorHex": "#FF6B9D",
+      "description": "Elemental & magical power scaling (ready for elemental skills).",
+      "minor": {
+        "name": "Arcane Spark",
+        "description": "+5% Elemental Damage.",
+        "effects": [{ "kind": "StaticStat", "stat": "ElementalDamagePercent", "op": "PercentAdd", "value": 5 }]
+      },
+      "major": {
+        "name": "Primal Conduit",
+        "description": "+12% Elemental Damage.",
+        "effects": [{ "kind": "StaticStat", "stat": "ElementalDamagePercent", "op": "PercentAdd", "value": 12 }]
+      },
+      "crucial": {
+        "name": "Elemental Surge",
+        "description": "+18% Elemental Damage for 4s on kill.",
+        "effects": [{ "kind": "TimedStatBuff", "trigger": "OnKill", "stat": "ElementalDamagePercent", "op": "PercentAdd", "value": 18, "durationSeconds": 4.0, "maxStacks": 1, "buffLabel": "Elem Surge" }]
+      },
+      "core": {
+        "name": "Primordial Resonance",
+        "description": "+6% Elemental Damage on kill. Stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "ElementalDamagePercent", "op": "PercentAdd", "value": 6, "maxStacks": 0, "buffLabel": "Resonance" }]
+      }
+    },
+    {
+      "id": "area_coverage",
+      "displayName": "Area & Coverage",
+      "shortName": "AOE",
+      "angleDeg": 180,
+      "colorHex": "#C77DFF",
+      "description": "Area of effect radius, plus planned multishot and chain coverage.",
+      "minor": {
+        "name": "Wide Arc",
+        "description": "+5% Area of Effect radius.",
+        "effects": [{ "kind": "StaticStat", "stat": "AreaOfEffectPercent", "op": "PercentAdd", "value": 5 }]
+      },
+      "major": {
+        "name": "Sweeping Reach",
+        "description": "+12% Area of Effect radius.",
+        "effects": [{ "kind": "StaticStat", "stat": "AreaOfEffectPercent", "op": "PercentAdd", "value": 12 }]
+      },
+      "crucial": {
+        "name": "Expanding Shockwave",
+        "description": "+15% Area of Effect for 4s on kill.",
+        "effects": [{ "kind": "TimedStatBuff", "trigger": "OnKill", "stat": "AreaOfEffectPercent", "op": "PercentAdd", "value": 15, "durationSeconds": 4.0, "maxStacks": 1, "buffLabel": "Shockwave AoE" }]
+      },
+      "core": {
+        "name": "Worldbreaker Reach",
+        "description": "+3% Area of Effect on kill. Stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "AreaOfEffectPercent", "op": "PercentAdd", "value": 3, "maxStacks": 0, "buffLabel": "Reach AoE" }]
+      }
+    },
+    {
+      "id": "defense_hp",
+      "displayName": "Vitality (HP)",
+      "shortName": "HP",
+      "angleDeg": 210,
+      "colorHex": "#52B788",
+      "description": "Maximum health pool, regeneration, and sustain on kill.",
+      "minor": {
+        "name": "Stout Heart",
+        "description": "+5% Max HP.",
+        "effects": [{ "kind": "StaticStat", "stat": "MaxHpPercent", "op": "PercentAdd", "value": 5 }]
+      },
+      "major": {
+        "name": "Iron Vitality",
+        "description": "+12% Max HP.",
+        "effects": [{ "kind": "StaticStat", "stat": "MaxHpPercent", "op": "PercentAdd", "value": 12 }]
+      },
+      "crucial": {
+        "name": "Siphon Life",
+        "description": "Restore 5% of Max HP on kill.",
+        "effects": [{ "kind": "RestoreHpPercent", "trigger": "OnKill", "value": 5 }]
+      },
+      "core": {
+        "name": "Undying Vigor",
+        "description": "+2% Max HP on kill. Stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "MaxHpPercent", "op": "PercentAdd", "value": 2, "maxStacks": 0, "buffLabel": "Vigor HP" }]
+      }
+    },
+    {
+      "id": "defense_armor",
+      "displayName": "Armor",
+      "shortName": "ARMOR",
+      "angleDeg": 240,
+      "colorHex": "#9CA3AF",
+      "description": "Physical mitigation, shield block, and fortified defenses.",
+      "minor": {
+        "name": "Tempered Plate",
+        "description": "+6% Armor.",
+        "effects": [{ "kind": "StaticStat", "stat": "ArmorPercent", "op": "PercentAdd", "value": 6 }]
+      },
+      "major": {
+        "name": "Fortress Plating",
+        "description": "+15% Armor.",
+        "effects": [{ "kind": "StaticStat", "stat": "ArmorPercent", "op": "PercentAdd", "value": 15 }]
+      },
+      "crucial": {
+        "name": "Bulwark Stance",
+        "description": "+20% Armor for 4s when you block or take a hit.",
+        "effects": [
+          { "kind": "TimedStatBuff", "trigger": "OnHitTaken", "stat": "ArmorPercent", "op": "PercentAdd", "value": 20, "durationSeconds": 4.0, "maxStacks": 1, "buffLabel": "Bulwark ARM" },
+          { "kind": "TimedStatBuff", "trigger": "OnBlock", "stat": "ArmorPercent", "op": "PercentAdd", "value": 20, "durationSeconds": 4.0, "maxStacks": 1, "buffLabel": "Bulwark ARM" }
+        ]
+      },
+      "core": {
+        "name": "Living Bastion",
+        "description": "+4% Armor on kill. Stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "ArmorPercent", "op": "PercentAdd", "value": 4, "maxStacks": 0, "buffLabel": "Bastion ARM" }]
+      }
+    },
+    {
+      "id": "defense_evasion",
+      "displayName": "Evasion",
+      "shortName": "EVA",
+      "angleDeg": 270,
+      "colorHex": "#72EFDD",
+      "description": "Avoidance rating and agile evade triggers.",
+      "minor": {
+        "name": "Nimble Reflex",
+        "description": "+6% Evasion.",
+        "effects": [{ "kind": "StaticStat", "stat": "EvasionPercent", "op": "PercentAdd", "value": 6 }]
+      },
+      "major": {
+        "name": "Ghostly Step",
+        "description": "+15% Evasion.",
+        "effects": [{ "kind": "StaticStat", "stat": "EvasionPercent", "op": "PercentAdd", "value": 15 }]
+      },
+      "crucial": {
+        "name": "Blur Afterimage",
+        "description": "+20% Evasion & +10% Move Speed for 3s when you evade an attack.",
+        "effects": [
+          { "kind": "TimedStatBuff", "trigger": "OnEvade", "stat": "EvasionPercent", "op": "PercentAdd", "value": 20, "durationSeconds": 3.0, "maxStacks": 1, "buffLabel": "Blur EVA" },
+          { "kind": "TimedStatBuff", "trigger": "OnEvade", "stat": "MoveSpeedPercent", "op": "PercentAdd", "value": 10, "durationSeconds": 3.0, "maxStacks": 1, "buffLabel": "Blur MS" }
+        ]
+      },
+      "core": {
+        "name": "Untouchable Flow",
+        "description": "+4% Evasion on kill. Stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "EvasionPercent", "op": "PercentAdd", "value": 4, "maxStacks": 0, "buffLabel": "Flow EVA" }]
+      }
+    },
+    {
+      "id": "defense_veil",
+      "displayName": "Phantom Veil",
+      "shortName": "VEIL",
+      "angleDeg": 300,
+      "colorHex": "#90E0EF",
+      "description": "Energy barrier capacity, recharge rate, and veil recovery.",
+      "minor": {
+        "name": "Woven Mist",
+        "description": "+8% Phantom Veil.",
+        "effects": [{ "kind": "StaticStat", "stat": "PhantomVeilPercent", "op": "PercentAdd", "value": 8 }]
+      },
+      "major": {
+        "name": "Aether Shroud",
+        "description": "+18% Phantom Veil.",
+        "effects": [{ "kind": "StaticStat", "stat": "PhantomVeilPercent", "op": "PercentAdd", "value": 18 }]
+      },
+      "crucial": {
+        "name": "Soul Aegis",
+        "description": "Restore 8% of Max Phantom Veil on kill.",
+        "effects": [{ "kind": "RestoreVeilPercent", "trigger": "OnKill", "value": 8 }]
+      },
+      "core": {
+        "name": "Spectral Reservoir",
+        "description": "+4% Phantom Veil on kill. Stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "PhantomVeilPercent", "op": "PercentAdd", "value": 4, "maxStacks": 0, "buffLabel": "Spectral Veil" }]
+      }
+    },
+    {
+      "id": "status_effects",
+      "displayName": "Status Effects",
+      "shortName": "STATUS",
+      "angleDeg": 330,
+      "colorHex": "#A3E635",
+      "isPlaceholder": true,
+      "description": "[Placeholder] Poison, Ignite, and Bleed boss-fight specialization.",
+      "minor": {
+        "name": "Blight Touch",
+        "description": "[Placeholder] +8% Status Potency (Poison / Ignite / Bleed).",
+        "effects": [{ "kind": "StaticStat", "stat": "StatusEffectPotencyPercent", "op": "PercentAdd", "value": 8 }]
+      },
+      "major": {
+        "name": "Virulent Mastery",
+        "description": "[Placeholder] +18% Status Potency (Poison / Ignite / Bleed).",
+        "effects": [{ "kind": "StaticStat", "stat": "StatusEffectPotencyPercent", "op": "PercentAdd", "value": 18 }]
+      },
+      "crucial": {
+        "name": "Boss Bane",
+        "description": "[Placeholder] +20% Status Potency for 5s on Critical Hit.",
+        "effects": [{ "kind": "TimedStatBuff", "trigger": "OnCrit", "stat": "StatusEffectPotencyPercent", "op": "PercentAdd", "value": 20, "durationSeconds": 5.0, "maxStacks": 1, "buffLabel": "Boss Bane" }]
+      },
+      "core": {
+        "name": "Plague Sovereign",
+        "description": "[Placeholder] +10% Status Potency on Critical Hit, stackable until zone reset.",
+        "effects": [{ "kind": "ZoneStackStatBuff", "trigger": "OnCrit", "stat": "StatusEffectPotencyPercent", "op": "PercentAdd", "value": 10, "maxStacks": 0, "buffLabel": "Plague" }]
+      }
+    }
+  ],
+  "bridges": [
+    {
+      "id": "bridge_ms_phys",
+      "branchA": "movement_speed",
+      "branchB": "physical_damage",
+      "name": "Momentum Cleaver",
+      "description": "Shared Core (Move Speed / Physical): +3% Physical Damage & +2% Move Speed on kill, stackable until zone reset.",
+      "effects": [
+        { "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "PhysicalDamagePercent", "op": "PercentAdd", "value": 3, "maxStacks": 0, "buffLabel": "Momentum DMG" },
+        { "kind": "ZoneStackStatBuff", "trigger": "OnKill", "stat": "MoveSpeedPercent", "op": "PercentAdd", "value": 2, "maxStacks": 0, "buffLabel": "Momentum MS" }
+      ]
+    },
+    {
+      "id": "bridge_phys_as",
+      "branchA": "physical_damage",
+      "branchB": "attack_speed",
+      "name": "Bladestorm Tempo",
+      "description": "Shared Core (Physical / Attack Speed): +5% Physical Damage & +4% Attack Speed for 3s on basic attack (up to 5 stacks).",
+      "effects": [
+        { "kind": "TimedStatBuff", "trigger": "OnAttack", "stat": "PhysicalDamagePercent", "op": "PercentAdd", "value": 5, "durationSeconds": 3.0, "maxStacks": 5, "buffLabel": "Tempo DMG" },
+        { "kind": "TimedStatBuff", "trigger": "OnAttack", "stat": "AttackSpeedPercent", "op": "PercentAdd", "value": 4, "durationSeconds": 3.0, "maxStacks": 5, "buffLabel": "Tempo AS" }
+      ]
+    },
+    {
+      "id": "bridge_as_cdr",
+      "branchA": "attack_speed",
+      "branchB": "cooldown_recovery",
+      "name": "Rapid Cadence",
+      "description": "Shared Core (Attack Speed / Cooldown): Reduce all active skill cooldowns by 0.15s on every basic attack.",
+      "effects": [
+        { "kind": "ReduceCooldownSeconds", "trigger": "OnAttack", "value": 0.15 }
+      ]
+    },
+    {
+      "id": "bridge_cdr_crit",
+      "branchA": "cooldown_recovery",
+      "branchB": "critical_hit",
+      "name": "Precision Reset",
+      "description": "Shared Core (Cooldown / Crit): Reduce all active skill cooldowns by 0.35s on Critical Hit.",
+      "effects": [
+        { "kind": "ReduceCooldownSeconds", "trigger": "OnCrit", "value": 0.35 }
+      ]
+    },
+    {
+      "id": "bridge_crit_elem",
+      "branchA": "critical_hit",
+      "branchB": "elemental_damage",
+      "name": "Arcane Criticality",
+      "description": "Shared Core (Crit / Elemental): +20% Critical Damage & +15% Elemental Damage.",
+      "effects": [
+        { "kind": "StaticStat", "stat": "CritDamageFlat", "op": "Flat", "value": 20 },
+        { "kind": "StaticStat", "stat": "ElementalDamagePercent", "op": "PercentAdd", "value": 15 }
+      ]
+    },
+    {
+      "id": "bridge_elem_aoe",
+      "branchA": "elemental_damage",
+      "branchB": "area_coverage",
+      "name": "Cataclysmic Reach",
+      "description": "Shared Core (Elemental / Area): +12% Area of Effect & +15% Elemental Damage.",
+      "effects": [
+        { "kind": "StaticStat", "stat": "AreaOfEffectPercent", "op": "PercentAdd", "value": 12 },
+        { "kind": "StaticStat", "stat": "ElementalDamagePercent", "op": "PercentAdd", "value": 15 }
+      ]
+    },
+    {
+      "id": "bridge_aoe_hp",
+      "branchA": "area_coverage",
+      "branchB": "defense_hp",
+      "name": "Titan's Presence",
+      "description": "Shared Core (Area / Vitality): +10% Area of Effect & +10% Max HP.",
+      "effects": [
+        { "kind": "StaticStat", "stat": "AreaOfEffectPercent", "op": "PercentAdd", "value": 10 },
+        { "kind": "StaticStat", "stat": "MaxHpPercent", "op": "PercentAdd", "value": 10 }
+      ]
+    },
+    {
+      "id": "bridge_hp_armor",
+      "branchA": "defense_hp",
+      "branchB": "defense_armor",
+      "name": "Juggernaut Bastion",
+      "description": "Shared Core (Vitality / Armor): +12% Max HP & +15% Armor.",
+      "effects": [
+        { "kind": "StaticStat", "stat": "MaxHpPercent", "op": "PercentAdd", "value": 12 },
+        { "kind": "StaticStat", "stat": "ArmorPercent", "op": "PercentAdd", "value": 15 }
+      ]
+    },
+    {
+      "id": "bridge_armor_eva",
+      "branchA": "defense_armor",
+      "branchB": "defense_evasion",
+      "name": "Agile Guard",
+      "description": "Shared Core (Armor / Evasion): +12% Armor & +12% Evasion.",
+      "effects": [
+        { "kind": "StaticStat", "stat": "ArmorPercent", "op": "PercentAdd", "value": 12 },
+        { "kind": "StaticStat", "stat": "EvasionPercent", "op": "PercentAdd", "value": 12 }
+      ]
+    },
+    {
+      "id": "bridge_eva_veil",
+      "branchA": "defense_evasion",
+      "branchB": "defense_veil",
+      "name": "Phased Mirage",
+      "description": "Shared Core (Evasion / Veil): +10% Evasion & restore 10% Max Phantom Veil on evade.",
+      "effects": [
+        { "kind": "StaticStat", "stat": "EvasionPercent", "op": "PercentAdd", "value": 10 },
+        { "kind": "RestoreVeilPercent", "trigger": "OnEvade", "value": 10 }
+      ]
+    },
+    {
+      "id": "bridge_veil_status",
+      "branchA": "defense_veil",
+      "branchB": "status_effects",
+      "name": "Blighted Shroud",
+      "description": "[Placeholder] Shared Core (Veil / Status): +15% Phantom Veil & +15% Status Potency.",
+      "isPlaceholder": true,
+      "effects": [
+        { "kind": "StaticStat", "stat": "PhantomVeilPercent", "op": "PercentAdd", "value": 15 },
+        { "kind": "StaticStat", "stat": "StatusEffectPotencyPercent", "op": "PercentAdd", "value": 15 }
+      ]
+    },
+    {
+      "id": "bridge_status_ms",
+      "branchA": "status_effects",
+      "branchB": "movement_speed",
+      "name": "Venomous Stride",
+      "description": "[Placeholder] Shared Core (Status / Move Speed): +6% Move Speed & +15% Status Duration.",
+      "isPlaceholder": true,
+      "effects": [
+        { "kind": "StaticStat", "stat": "MoveSpeedPercent", "op": "PercentAdd", "value": 6 },
+        { "kind": "StaticStat", "stat": "StatusEffectDurationPercent", "op": "PercentAdd", "value": 15 }
+      ]
+    }
+  ],
+  "nodeOverrides": {
+    "area_coverage:minor_4r": {
+      "name": "Splintering Volley",
+      "description": "[Planned: +1 Multishot / Chain] Currently grants +5% Area of Effect.",
+      "isPlaceholder": true
+    }
+  },
+  "customNodes": []
+}

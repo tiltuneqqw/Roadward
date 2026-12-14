@@ -164,6 +164,14 @@ public partial class DebugTestPanel : PanelContainer
         };
         _togglesBox.AddChild(grantForgeItemsBtn);
 
+        var grantOrbsBtn = new Button
+        {
+            Text = "+5 Talent Orbs",
+            FocusMode = Control.FocusModeEnum.None
+        };
+        grantOrbsBtn.Pressed += () => PlayerProfileService.GrantPassiveOrb(5);
+        _togglesBox.AddChild(grantOrbsBtn);
+
         var unlockLevelBtn = new Button
         {
             Text = "+1 Unlocked Map Level",

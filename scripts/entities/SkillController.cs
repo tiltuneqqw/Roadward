@@ -56,6 +56,9 @@ public sealed class SkillController
             _globalDelayRemaining = Mathf.Max(0.0f, _globalDelayRemaining - dt);
         }
 
+        float cdrPct = player.Inventory.GetAggregatedStats(balanceConfig).CooldownRecoveryPercent;
+        float cdStep = dt * MathF.Max(0.25f, 1.0f + cdrPct / 100.0f);
+
         for (int i = 0; i < _slots.Count; i++)
         {
             if (DebugTestState.NoCooldown)
@@ -64,13 +67,25 @@ public sealed class SkillController
             }
             else if (_slots[i].CooldownRemaining > 0.0f)
             {
-                _slots[i].CooldownRemaining = Mathf.Max(0.0f, _slots[i].CooldownRemaining - dt);
+                _slots[i].CooldownRemaining = Mathf.Max(0.0f, _slots[i].CooldownRemaining - cdStep);
             }
         }
 
         if (_activeExecution != null && !_activeExecution.Tick(dt, player, balanceConfig, this))
         {
             _activeExecution = null;
+        }
+    }
+
+    public void ReduceAllCooldowns(float seconds)
+    {
+        if (seconds <= 0.0f) return;
+        for (int i = 0; i < _slots.Count; i++)
+        {
+            if (_slots[i].CooldownRemaining > 0.0f)
+            {
+                _slots[i].CooldownRemaining = Mathf.Max(0.0f, _slots[i].CooldownRemaining - seconds);
+            }
         }
     }
 

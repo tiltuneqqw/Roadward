@@ -86,6 +86,6 @@ public sealed class SpinSkillExecution : ISkillExecution
         player.PlayActionAnimation("Melee_1H_Attack_Slice_Horizontal", _animSpeedScale, restart: true);
 
         Node scene = player.GetTree().CurrentScene ?? player.GetParent();
-        PhysicalSkillVfx.SpawnSpinSlash(scene, player.GlobalPosition, player.Rotation.Y, _def.Radius, _singleSpinDuration);
+        PhysicalSkillVfx.SpawnSpinSlash(scene, player.GlobalPosition, player.Rotation.Y, player.GetEffectiveSkillRadius(_def.Radius), _singleSpinDuration);
     }
 }

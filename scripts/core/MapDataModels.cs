@@ -152,10 +152,10 @@ public sealed class MapDefinition
     public float BossArenaRadius { get; set; } = 12.5f;
 
     [JsonPropertyName("levelHpGrowthFactor")]
-    public float LevelHpGrowthFactor { get; set; } = 1.26f;
+    public float LevelHpGrowthFactor { get; set; } = 1.189f;
 
     [JsonPropertyName("levelDamageGrowthFactor")]
-    public float LevelDamageGrowthFactor { get; set; } = 1.20f;
+    public float LevelDamageGrowthFactor { get; set; } = 1.107f;
 }
 
 public sealed class MapRunContext
@@ -166,8 +166,8 @@ public sealed class MapRunContext
     public bool HasRiver { get; init; }
     public int MapLevel { get; init; }
     public float Difficulty { get; init; }
-    public float LevelHpGrowthFactor { get; init; } = 1.26f;
-    public float LevelDamageGrowthFactor { get; init; } = 1.20f;
+    public float LevelHpGrowthFactor { get; init; } = 1.189f;
+    public float LevelDamageGrowthFactor { get; init; } = 1.107f;
     public int TotalNormalPacks { get; init; }
     public ulong Seed { get; init; }
     public string TimeOfDay { get; set; } = "Day";

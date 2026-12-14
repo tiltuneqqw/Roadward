@@ -68,6 +68,6 @@ public sealed class ShieldBashSkillExecution : ISkillExecution
         SkillAreaHelper.ApplyAreaDamage(player, balanceConfig, _def, player.GlobalPosition, _facing, _def.ConeAngleDeg);
 
         Node scene = player.GetTree().CurrentScene ?? player.GetParent();
-        PhysicalSkillVfx.SpawnShieldBash(scene, player.GlobalPosition, _facing, _def.Radius, _def.ConeAngleDeg);
+        PhysicalSkillVfx.SpawnShieldBash(scene, player.GlobalPosition, _facing, player.GetEffectiveSkillRadius(_def.Radius), _def.ConeAngleDeg);
     }
 }

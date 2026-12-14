@@ -5,6 +5,7 @@ using LetTheDeadManTalk.Core;
 using LetTheDeadManTalk.Entities;
 using LetTheDeadManTalk.Hideout;
 using LetTheDeadManTalk.Inventory;
+using LetTheDeadManTalk.Passives;
 
 namespace LetTheDeadManTalk.UI;
 
@@ -19,13 +20,16 @@ public partial class MapRunHud : CanvasLayer
     private Label _progressLabel = null!;
     private Label _equipmentLabel = null!;
     private Label _skillsLabel = null!;
+    private Label _passiveBuffsLabel = null!;
     private Label _lootLabel = null!;
     private Button _forfeitButton = null!;
     private InventoryWindowUi _inventoryWindow = null!;
+    private PassiveTreeWindowUi _passiveTreeWindow = null!;
 
     private MapRunContext? _context;
     private SkillController? _skills;
     private PlayerInventory? _inventory;
+    private PassiveCombatRuntime? _passiveRuntime;
     private float _restartTimer = -1.0f;
     private string _restartReason = "MAP CLEARED!";
     private bool _isForfeiting;
@@ -73,7 +77,21 @@ public partial class MapRunHud : CanvasLayer
             Text = "Bag (I)",
             FocusMode = Control.FocusModeEnum.None
         };
-        bagButton.Pressed += () => _inventoryWindow.Toggle();
+        bagButton.Pressed += () =>
+        {
+            _passiveTreeWindow.Close();
+            _inventoryWindow.Toggle();
+        };
+        var passiveButton = new Button
+        {
+            Text = "Tree (P)",
+            FocusMode = Control.FocusModeEnum.None
+        };
+        passiveButton.Pressed += () =>
+        {
+            _inventoryWindow.Close();
+            _passiveTreeWindow.Toggle();
+        };
         var resetButton = new Button
         {
             Text = "Next Map",
@@ -82,12 +100,19 @@ public partial class MapRunHud : CanvasLayer
         resetButton.Pressed += OnResetPressed;
         topRow.AddChild(debugBadge);
         topRow.AddChild(bagButton);
+        topRow.AddChild(passiveButton);
         topRow.AddChild(resetButton);
 
         _headerLabel = new Label { Text = "Loading map..." };
         _progressLabel = new Label { Text = "Pack: -" };
         _equipmentLabel = new Label { Text = "Gear: -" };
         _skillsLabel = new Label { Text = "Skills: -" };
+        _passiveBuffsLabel = new Label
+        {
+            Visible = false,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            Modulate = Color.FromHtml("#D8A6FF")
+        };
         _lootLabel = new Label();
 
         vbox.AddChild(topRow);
@@ -97,6 +122,7 @@ public partial class MapRunHud : CanvasLayer
         vbox.AddChild(_equipmentLabel);
         vbox.AddChild(new HSeparator());
         vbox.AddChild(_skillsLabel);
+        vbox.AddChild(_passiveBuffsLabel);
         vbox.AddChild(new HSeparator());
         vbox.AddChild(_lootLabel);
 
@@ -109,6 +135,9 @@ public partial class MapRunHud : CanvasLayer
 
         _inventoryWindow = new InventoryWindowUi { Name = "RunInventoryWindow" };
         AddChild(_inventoryWindow);
+
+        _passiveTreeWindow = new PassiveTreeWindowUi { Name = "RunPassiveTreeWindow" };
+        AddChild(_passiveTreeWindow);
 
         RefreshLootTotals();
     }
@@ -173,11 +202,18 @@ public partial class MapRunHud : CanvasLayer
 
         if (key.Keycode == Key.I)
         {
+            _passiveTreeWindow.Close();
             _inventoryWindow.Toggle();
         }
-        else if (key.Keycode == Key.Escape && _inventoryWindow.IsOpen)
+        else if (key.Keycode == Key.P)
         {
             _inventoryWindow.Close();
+            _passiveTreeWindow.Toggle();
+        }
+        else if (key.Keycode == Key.Escape)
+        {
+            if (_passiveTreeWindow.IsOpen) _passiveTreeWindow.Close();
+            else if (_inventoryWindow.IsOpen) _inventoryWindow.Close();
         }
     }
 
@@ -255,13 +291,19 @@ public partial class MapRunHud : CanvasLayer
             $"Main: {mainName} | Off: {offName}\n" +
             $"DMG {stats.MinDamage}-{stats.MaxDamage} | AS {stats.AttackSpeed:0.00} | Crit {stats.CritChancePercent:0.#}% | Back x{stats.BackAttackDamageMultiplier:0.#}\n" +
             $"Blk {stats.BlockChancePercent:0.#}% | ARM {def.TotalArmor} ({def.ArmorReductionPercent:0.#}%) | EVA {def.TotalEvasion} ({def.EvasionChancePercent:0.#}%) | Veil {def.MaxPhantomVeil}\n" +
-            $"MS {agg.MoveSpeed:0.00}";
+            $"MS {agg.MoveSpeed:0.00} | CDR +{agg.CooldownRecoveryPercent:0.#}% | AoE +{agg.AreaOfEffectPercent:0.#}%";
     }
 
     public void BindSkills(SkillController skills)
     {
         _skills = skills;
         RefreshSkills();
+    }
+
+    public void BindPassiveRuntime(PassiveCombatRuntime runtime)
+    {
+        _passiveRuntime = runtime;
+        RefreshPassiveBuffs();
     }
 
     public void SetActivePack(MobPack pack)
@@ -320,6 +362,11 @@ public partial class MapRunHud : CanvasLayer
             RefreshSkills();
         }
 
+        if (_passiveRuntime != null)
+        {
+            RefreshPassiveBuffs();
+        }
+
         if (_isForfeiting || _restartTimer < 0.0f)
         {
             return;
@@ -338,7 +385,7 @@ public partial class MapRunHud : CanvasLayer
 
     public void RecordLootPickedUp(LootDropResult drop)
     {
-        if (drop.Kind is LootDropKind.CraftStone or LootDropKind.UpgradeCurrency)
+        if (drop.Kind is LootDropKind.CraftStone or LootDropKind.UpgradeCurrency or LootDropKind.PassiveOrb)
         {
             int prev = _stoneTotals.TryGetValue(drop.ItemId, out var existing) ? existing.Qty : 0;
             _stoneTotals[drop.ItemId] = (drop.DisplayName, prev + drop.Quantity);
@@ -381,6 +428,16 @@ public partial class MapRunHud : CanvasLayer
         }
 
         _skillsLabel.Text = _skillTextBuilder.ToString();
+    }
+
+    private void RefreshPassiveBuffs()
+    {
+        string summary = _passiveRuntime?.FormatHudSummary() ?? string.Empty;
+        _passiveBuffsLabel.Visible = !string.IsNullOrEmpty(summary);
+        if (_passiveBuffsLabel.Visible)
+        {
+            _passiveBuffsLabel.Text = $"Passives: {summary}";
+        }
     }
 
     private void UpdateRestartLabel()

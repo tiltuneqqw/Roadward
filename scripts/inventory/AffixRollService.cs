@@ -232,7 +232,7 @@ public static class AffixRollService
             ? allowedTiers[Random.Shared.Next(allowedTiers.Count)]
             : def.Tiers[0];
 
-        float scale = def.ScaleByArmorSlot ? db.GetArmorSlotMultiplier(item) : 1.0f;
+        float scale = def.GetSlotScaleForItem(item, db);
         float r = Random.Shared.NextSingle();
         float raw = tierRange.MinValue + (tierRange.MaxValue - tierRange.MinValue) * r;
         float finalValue = def.FormatRounded(raw * scale);

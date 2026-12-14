@@ -11,6 +11,7 @@ public partial class HideoutHud : CanvasLayer
 	public event Action<HideoutStation?>? StationBadgeHovered;
 	public event Action? ReturnToCampfireRequested;
 	public event Action? InventoryRequested;
+	public event Action? PassiveTreeRequested;
 
 	private readonly List<StationBadgeEntry> _badges = new();
 	private Camera3D? _camera;
@@ -262,6 +263,21 @@ public partial class HideoutHud : CanvasLayer
 		inventoryButton.AddThemeStyleboxOverride("hover", BuildBadgeStyle(new Color(0.16f, 0.13f, 0.10f, 0.90f), Color.FromHtml("#F5C96B"), 2));
 		inventoryButton.Pressed += () => InventoryRequested?.Invoke();
 		_root.AddChild(inventoryButton);
+
+		var passiveButton = new Button
+		{
+			Text = "Passives (P)",
+			Position = new Vector2(302.0f, 18.0f),
+			CustomMinimumSize = new Vector2(126.0f, 36.0f),
+			FocusMode = Control.FocusModeEnum.None,
+			MouseDefaultCursorShape = Control.CursorShape.PointingHand
+		};
+		passiveButton.AddThemeFontSizeOverride("font_size", 14);
+		passiveButton.AddThemeColorOverride("font_color", Color.FromHtml("#EFE2C4"));
+		passiveButton.AddThemeStyleboxOverride("normal", BuildBadgeStyle(new Color(0.08f, 0.09f, 0.11f, 0.76f), new Color(0.78f, 0.49f, 1.00f, 0.70f), 1));
+		passiveButton.AddThemeStyleboxOverride("hover", BuildBadgeStyle(new Color(0.16f, 0.12f, 0.20f, 0.90f), Color.FromHtml("#C77DFF"), 2));
+		passiveButton.Pressed += () => PassiveTreeRequested?.Invoke();
+		_root.AddChild(passiveButton);
 	}
 
 	private void BuildStationPopup()

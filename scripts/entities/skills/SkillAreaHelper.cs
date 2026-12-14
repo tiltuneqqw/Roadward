@@ -33,6 +33,7 @@ public static class SkillAreaHelper
         bool isFullCircle = skill.ActivationConeAngleDeg >= 359.0f;
         float minDot = isFullCircle ? -1.0f : MathF.Cos(Mathf.DegToRad(skill.ActivationConeAngleDeg * 0.5f));
 
+        float effectiveRadius = player.GetEffectiveSkillRadius(skill.Radius);
         float weightedScore = 0.0f;
         foreach (Node node in player.GetTree().GetNodesInGroup(Enemy.GroupName))
         {
@@ -44,7 +45,7 @@ public static class SkillAreaHelper
             Vector3 toEnemy = enemy.GlobalPosition - origin;
             toEnemy.Y = 0.0f;
             float distSq = toEnemy.LengthSquared();
-            float hitRadius = skill.Radius + enemy.CollisionRadius;
+            float hitRadius = effectiveRadius + enemy.CollisionRadius;
             if (distSq > hitRadius * hitRadius)
             {
                 continue;
@@ -85,12 +86,13 @@ public static class SkillAreaHelper
         bool isFullCircle = coneAngleDeg >= 359.0f;
         float minDot = isFullCircle ? -1.0f : MathF.Cos(Mathf.DegToRad(coneAngleDeg * 0.5f));
         float dmgMult = damageMultiplierOverride ?? skill.DamageMultiplier;
+        float effectiveRadius = player.GetEffectiveSkillRadius(skill.Radius);
 
         if (DebugTestState.IsHitboxObservedForSkill(skill.Id))
         {
             Node scene = player.GetTree().CurrentScene ?? player.GetParent();
             Color debugColor = ActiveSkillScanDebug.PickSkillColor(skill);
-            SkillHitboxDebugVisual.SpawnSector(scene, origin, forward, skill.Radius, coneAngleDeg, debugColor);
+            SkillHitboxDebugVisual.SpawnSector(scene, origin, forward, effectiveRadius, coneAngleDeg, debugColor);
         }
 
         foreach (Node node in player.GetTree().GetNodesInGroup(Enemy.GroupName))
@@ -103,7 +105,7 @@ public static class SkillAreaHelper
             Vector3 toEnemy = enemy.GlobalPosition - origin;
             toEnemy.Y = 0.0f;
             float distSq = toEnemy.LengthSquared();
-            float hitRadius = skill.Radius + enemy.CollisionRadius;
+            float hitRadius = effectiveRadius + enemy.CollisionRadius;
             if (distSq > hitRadius * hitRadius)
             {
                 continue;
@@ -120,9 +122,9 @@ public static class SkillAreaHelper
 
             DamageType dmgType = (skill.CombinedType & SkillType.Magical) != 0 ? DamageType.Magical : DamageType.Physical;
             bool isBackAttack = enemy.IsBackAttackFrom(player.GlobalPosition);
-            int damage = player.Inventory.RollPhysicalDamage(balanceConfig, dmgMult, out bool isCrit, isBackAttack);
+            int damage = player.Inventory.RollPhysicalDamage(balanceConfig, dmgMult, out bool isCrit, isBackAttack, dmgType);
             string source = isBackAttack ? $"{skill.DisplayName} Back" : skill.DisplayName;
-            enemy.TakeDamage(damage, balanceConfig.OneShotStub, isCrit, source, dmgType);
+            player.DealDamageToEnemy(enemy, damage, isCrit, source, dmgType);
         }
     }
 }

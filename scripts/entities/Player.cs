@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Godot;
 using LetTheDeadManTalk.Core;
 using LetTheDeadManTalk.Inventory;
+using LetTheDeadManTalk.Passives;
 using LetTheDeadManTalk.UI;
 
 namespace LetTheDeadManTalk.Entities;
@@ -25,6 +26,7 @@ public partial class Player : CharacterBody3D
 	public int CurrentPhantomVeil => Mathf.FloorToInt(_phantomVeilFloat);
 	public PlayerInventory Inventory { get; } = new();
 	public SkillController Skills { get; } = new();
+	public PassiveCombatRuntime PassiveRuntime { get; } = new();
 	public Enemy? CurrentTarget => _currentTarget;
 
 	private PlayerBalanceConfig _config = new();
@@ -64,6 +66,7 @@ public partial class Player : CharacterBody3D
 	{
 		_config = BalanceLoader.Get().Player;
 		Inventory.EnsureProfileLoaded();
+		Inventory.ExternalModifiersProvider = () => PassiveRuntime.ActiveModifiers;
 		Skills.Initialize();
 		_navAgent = GetNode<NavigationAgent3D>("NavigationAgent3D");
 
@@ -96,14 +99,93 @@ public partial class Player : CharacterBody3D
 
 	private void OnProfileChanged()
 	{
+		SyncDynamicStats(healDelta: false);
+	}
+
+	private void SyncDynamicStats(bool healDelta)
+	{
 		AggregatedPlayerStats stats = Inventory.GetAggregatedStats(_config);
+		int prevMaxHp = MaxHp;
+		int prevMaxVeil = MaxPhantomVeil;
+
 		MaxHp = stats.MaxHp;
+		if (healDelta && MaxHp > prevMaxHp && !IsDead)
+		{
+			CurrentHp += MaxHp - prevMaxHp;
+		}
 		CurrentHp = Mathf.Clamp(CurrentHp, 0, MaxHp);
+
 		MaxPhantomVeil = stats.Defense.MaxPhantomVeil;
+		if (healDelta && MaxPhantomVeil > prevMaxVeil && !IsDead)
+		{
+			_phantomVeilFloat += MaxPhantomVeil - prevMaxVeil;
+		}
 		_phantomVeilFloat = Mathf.Min(_phantomVeilFloat, MaxPhantomVeil);
+
 		_healthBar?.SetHealth(CurrentHp, MaxHp);
 		_healthBar?.SetPhantomVeil(CurrentPhantomVeil, MaxPhantomVeil);
 		_hud?.BindEquipment(Inventory, _config);
+	}
+
+	public float GetEffectiveSkillRadius(float baseRadius)
+	{
+		float aoePct = Inventory.GetAggregatedStats(_config).AreaOfEffectPercent;
+		return MathF.Max(0.25f, baseRadius * (1.0f + aoePct / 100.0f));
+	}
+
+	public void DealDamageToEnemy(
+		Enemy target,
+		int damage,
+		bool isCrit,
+		string source,
+		DamageType damageType,
+		bool isBasicAttack = false)
+	{
+		bool wasAlive = target.IsAlive;
+		target.TakeDamage(damage, _config.OneShotStub, isCrit, source, damageType);
+
+		if (isBasicAttack)
+		{
+			ApplyPassiveTrigger(PassiveTriggerType.OnAttack);
+		}
+
+		if (isCrit)
+		{
+			ApplyPassiveTrigger(PassiveTriggerType.OnCrit);
+		}
+
+		if (wasAlive && !target.IsAlive)
+		{
+			ApplyPassiveTrigger(PassiveTriggerType.OnKill);
+		}
+	}
+
+	private void ApplyPassiveTrigger(PassiveTriggerType trigger)
+	{
+		PassiveTriggerOutcome outcome = PassiveRuntime.HandleTrigger(PlayerProfileService.Profile, trigger);
+		if (outcome.CooldownReductionSeconds > 0.0f)
+		{
+			Skills.ReduceAllCooldowns(outcome.CooldownReductionSeconds);
+		}
+
+		if (!IsDead && outcome.RestoreHpPercent > 0.0f && CurrentHp < MaxHp)
+		{
+			int heal = Math.Max(1, Mathf.RoundToInt(MaxHp * (outcome.RestoreHpPercent / 100.0f)));
+			CurrentHp = Mathf.Min(MaxHp, CurrentHp + heal);
+			_healthBar?.SetHealth(CurrentHp, MaxHp);
+		}
+
+		if (!IsDead && outcome.RestoreVeilPercent > 0.0f && MaxPhantomVeil > 0 && _phantomVeilFloat < MaxPhantomVeil)
+		{
+			float gain = MaxPhantomVeil * (outcome.RestoreVeilPercent / 100.0f);
+			_phantomVeilFloat = Mathf.Min(MaxPhantomVeil, _phantomVeilFloat + gain);
+			_healthBar?.SetPhantomVeil(CurrentPhantomVeil, MaxPhantomVeil);
+		}
+
+		if (outcome.BuffsChanged)
+		{
+			SyncDynamicStats(healDelta: true);
+		}
 	}
 
 	public void SetVisualSpinYaw(float yawRadians)
@@ -199,18 +281,22 @@ public partial class Player : CharacterBody3D
 		if (result.Evaded)
 		{
 			FloatingDamageNumber.SpawnText(spawnParent, popupPos, "Evade!", new Color(0.76f, 0.94f, 1.0f), 40);
+			ApplyPassiveTrigger(PassiveTriggerType.OnEvade);
 			return result;
 		}
 
 		if (result.Blocked)
 		{
 			FloatingDamageNumber.SpawnText(spawnParent, popupPos, "Blocked!", new Color(0.92f, 0.94f, 1.0f), 42);
+			ApplyPassiveTrigger(PassiveTriggerType.OnBlock);
 			if (!Skills.IsBusy && _pendingAttackTarget == null)
 			{
 				PlayActionAnimation("Melee_Block_Hit", 1.25f);
 			}
 			return result;
 		}
+
+		ApplyPassiveTrigger(PassiveTriggerType.OnHitTaken);
 
 		_veilRechargeDelayTimer = ArmorDataLoader.Get().Formulas.VeilRechargeDelaySeconds;
 
@@ -272,6 +358,8 @@ public partial class Player : CharacterBody3D
 		_packs = packs;
 		_hud = hud;
 		_cameraRig = cameraRig;
+		PassiveRuntime.ResetForNewZone();
+		SyncDynamicStats(healDelta: false);
 		_currentPackIndex = 0;
 		_runCompleted = packs.Count == 0;
 		_currentTarget = null;
@@ -298,6 +386,7 @@ public partial class Player : CharacterBody3D
 
 		_hud?.BindEquipment(Inventory, _config);
 		_hud?.BindSkills(Skills);
+		_hud?.BindPassiveRuntime(PassiveRuntime);
 		NotifyCurrentPack();
 	}
 
@@ -493,19 +582,25 @@ public partial class Player : CharacterBody3D
 			_attackRecoveryTimer = Mathf.Max(0.0f, _attackRecoveryTimer - dt);
 		}
 
+		if (PassiveRuntime.Tick(dt))
+		{
+			SyncDynamicStats(healDelta: false);
+		}
+
 		UpdateHealthRegen(dt);
 		UpdatePhantomVeilRecharge(dt);
 	}
 
 	private void UpdateHealthRegen(float dt)
 	{
-		if (IsDead || CurrentHp >= MaxHp || _config.HpRegenPerSecond <= 0.0f)
+		float hpRegenPerSec = Inventory.GetAggregatedStats(_config).HpRegenPerSecond;
+		if (IsDead || CurrentHp >= MaxHp || hpRegenPerSec <= 0.0f)
 		{
 			_hpRegenRemainder = 0.0f;
 			return;
 		}
 
-		_hpRegenRemainder += _config.HpRegenPerSecond * dt;
+		_hpRegenRemainder += hpRegenPerSec * dt;
 		int heal = Mathf.FloorToInt(_hpRegenRemainder);
 		if (heal <= 0)
 		{
@@ -731,7 +826,7 @@ public partial class Player : CharacterBody3D
 		Node scene = GetTree().CurrentScene ?? GetParent();
 		AttackSlashVfx.SpawnBasicSlash(scene, GlobalPosition, target.GlobalPosition, isCrit);
 		string source = isBackAttack ? "Attack Back" : "Attack";
-		target.TakeDamage(damage, _config.OneShotStub, isCrit, source, DamageType.Physical);
+		DealDamageToEnemy(target, damage, isCrit, source, DamageType.Physical, isBasicAttack: true);
 		_attackTimer = 1.0f / attackSpeed;
 		Skills.TriggerGlobalDelay(attackSpeed);
 		TriggerAttackRecovery(attackSpeed);

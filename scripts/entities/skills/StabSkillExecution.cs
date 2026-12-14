@@ -119,9 +119,9 @@ public sealed class StabSkillExecution : ISkillExecution
         {
             DamageType dmgType = (_def.CombinedType & SkillType.Magical) != 0 ? DamageType.Magical : DamageType.Physical;
             bool isBackAttack = _target.IsBackAttackFrom(player.GlobalPosition);
-            int damage = player.Inventory.RollPhysicalDamage(balanceConfig, _def.DamageMultiplier, out bool isCrit, isBackAttack);
+            int damage = player.Inventory.RollPhysicalDamage(balanceConfig, _def.DamageMultiplier, out bool isCrit, isBackAttack, dmgType);
             string source = isBackAttack ? $"{_def.DisplayName} Back" : _def.DisplayName;
-            _target.TakeDamage(damage, balanceConfig.OneShotStub, isCrit, source, dmgType);
+            player.DealDamageToEnemy(_target, damage, isCrit, source, dmgType);
 
             Node scene = player.GetTree().CurrentScene ?? player.GetParent();
             PhysicalSkillVfx.SpawnStabImpact(scene, _target.GlobalPosition);

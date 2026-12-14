@@ -11,11 +11,12 @@
 - `scripts/core/` — карти, біоми, річки, трава, NavMesh, камера, світло, ріг-анімації, моделі JSON-даних, формули захисту/луту, `DebugTestState`
 - `scripts/entities/` — `Player`, `PlayerInventory`, `SkillController`, вороги (`Enemy*`, `MobPack`) і `skills/` (`ISkillExecution`)
 - `scripts/inventory/` — сейви, `PlayerProfile`, `StatAggregator`, екіп, рюкзак `6×5`, матеріали, афікси, `ForgeService`
+- `scripts/passives/` — радіальне дерево навичок (`PassiveTreeModels`, `PassiveTreeTemplateModels`, `PassiveTreeTemplateBuilder`, `PassiveTreeDatabase`, `PassiveTreeState`, `PassiveTreeService`, `PassiveCombatRuntime`)
 - `scripts/hideout/` — хаб, багаття, станції та 3D-дошка експедицій
-- `scripts/ui/` — HUD, `Inventory`/`Forge` UI, `DebugTestPanel`, debug-хітбокси, VFX, HP-бари, `SceneTransitionFader`
+- `scripts/ui/` — HUD, `Inventory`/`Forge`/`PassiveTree` UI, `DebugTestPanel`, debug-хітбокси, VFX, HP-бари, `SceneTransitionFader`
 - `assets/` — 3D-моделі (`player/`, `enemies/`, `weapons/`, `nature/`, `buildings/`, `decoration/`, `inner/`, `animations/`) і 9 шейдерів (`assets/shaders/`)
 - `data/` (джерело істини для балансу):
-  - бій/екіп: `combat_balance.json`, `weapons.json`, `armor.json`, `skills.json`, `enemy_weapons.json`
+  - бій/екіп: `combat_balance.json`, `weapons.json`, `armor.json`, `skills.json`, `enemy_weapons.json`, `passive_tree.json`
   - світ/карти: `map_definitions.json`, `biomes.json`, `lighting_presets.json`, `expedition_board_biomes.json`
   - крафт/лут: `materials.json`, `affixes.json`, `affix_slots.json`, `upgrade_currencies.json`, `craft_stones.json`, `loot_table.json`
 
@@ -49,9 +50,10 @@
 - **Зброя та скейлінг:** `EnemyWeaponModels.cs`, `data/enemy_weapons.json` (`hands`, `isOffHandOnly`, `damageType`, `rotationDeg`, `blockChancePercent`, `modelPaths`). HP і урон масштабуються експоненційно за рівнем карти (`levelHpGrowthFactor`, `levelDamageGrowthFactor`) та складністю експедиції.
 
 ### Інвентар, стати та захист
-- **Профіль і сейв:** `ISaveStorage.cs`, `PlayerProfile.cs`, `PlayerProfileService.cs`, `BackpackModels.cs`. Зберігає `MaxUnlockedLevel`, `Gold`, 7 слотів екіпу (`MainHand`, `OffHand`, `Helmet`, `Chest`, `Pants`, `Gloves`, `Boots`) і `6×5` 1×1 рюкзак (екіп, стакабельні `UpgradeCurrency`/`CraftStone`). Старт: `Wooden` меч+щит і `Copper Plate` сет, `0 Gold`.
+- **Профіль і сейв:** `ISaveStorage.cs`, `PlayerProfile.cs`, `PlayerProfileService.cs`, `BackpackModels.cs`. Зберігає `MaxUnlockedLevel`, `Gold`, `PassiveTree`, 7 слотів екіпу (`MainHand`, `OffHand`, `Helmet`, `Chest`, `Pants`, `Gloves`, `Boots`) і `6×5` 1×1 рюкзак (екіп, стакабельні `UpgradeCurrency`/`CraftStone`/`PassiveOrb`). Старт: `Wooden` меч+щит і `Copper Plate` сет, `0 Gold`.
 - **Матеріали, теги, афікси:** `EquipmentInstance.cs`, `MaterialModels.cs`, `AffixModels.cs`, `AffixSlotModels.cs`, `AffixRollService.cs`. Кожен предмет у `weapons.json`/`armor.json` — єдиний базовий екземпляр із тегами, масштабований `statMultipliers` із `materials.json`. Кількість слотів — у `affix_slots.json`, пул тегових афіксів (без дублікатів) — у `affixes.json`.
-- **Агрегація та захист:** `StatAggregator.cs` (`PlayerStatsAggregator`) зводить базу, екіп, афікси й зовнішні `StatModifier`; HP = `(baseHp + flatHp) * (1 + sumHpPct%)`. `DefenseCalculator.ResolveIncomingHit`: **`Evasion → Shield Block (Physical only) → Armor DR → Phantom Veil → HP`**; реген `Phantom Veil` — у `armor.json`.
+- **Агрегація та захист:** `StatAggregator.cs` (`PlayerStatsAggregator`) зводить базу, екіп, афікси, статичні пасивки й зовнішні `StatModifier` (`PassiveCombatRuntime`); HP = `(baseHp + flatHp) * (1 + sumHpPct%)`. `DefenseCalculator.ResolveIncomingHit`: **`Evasion → Shield Block (Physical only) → Armor DR → Phantom Veil → HP`**; реген `Phantom Veil` — у `armor.json`.
+- **Дерево пасивних навичок:** `data/passive_tree.json`, `scripts/passives/`, `PassiveTreeWindowUi.cs` / `PassiveTreeCanvas.cs` / `PassiveTreeRenderer.cs`. Радіальний граф із 12 гілок (`Origin`, `Minor`, `Major`, `Crucial`, `Core` + перехресні Bridge Core між сусідніми гілками), розширюваний через JSON. Прокачка споживає `PassiveOrb` із рюкзака (одноразовий дроп за перше вбивство боса кожного рівня у `LootResolver`), респек за `Gold` з BFS-перевіркою зв'язності та поверненням орба. `PassiveCombatRuntime` веде тригери `OnKill`/`OnAttack`/`OnCrit`/`OnEvade`/`OnBlock`/`OnHitTaken`, тимчасові й зонально-стакабельні бафи (скидаються при зміні карти), скейлінг CDR і AoE.
 
 ### Лут, прогресія, Кузня та Hideout
 - **Лут і прогресія:** `LootSystem.cs` (`LootResolver`), `LootDropVisual.cs`, `loot_table.json`, `upgrade_currencies.json`, `craft_stones.json`. Формула дропу (`Gold`, злитки `Upgrade Currency`, кристали `Reroll Stone`): `base * (1 + area_lvl * weight) * (1 + monster_rarity) * (1 + area_diff)` із фільтром по рівню й рідкості; автопідбір у профіль. Проходження `Lv.N` відкриває `Lv.N+1`.
@@ -59,6 +61,6 @@
 - **Hideout і дошка експедицій:** `scripts/hideout/`, `ExpeditionLaunchConfig.cs`, `expedition_board_biomes.json`. Старт із Welcome Menu біля нічного багаття (`HideoutCampfire`, `HideoutHero`, пресет `night`), далі хаб зі станціями (`Trade Board`, `Forge`, `Stash`, `Expedition`). Стіл `Expedition` (`ExpeditionHexBoard`, `ExpeditionBoardContentGenerator`, `HexTileFlipAnimator`) має 19-гексову 3D-мапу біома й дієгетичні контролі (`ExpeditionArrowHex`, `ExpeditionRegionHex`, `ExpeditionDifficultyHex`, `ExpeditionLevelHex`, `ExpeditionStartHexGroup`).
 
 ### UI, VFX та Debug
-- **UI:** `HideoutWelcomeUi.cs`, `HideoutHud.cs`, `ExpeditionBoardUi.cs`, `MapRunHud.cs`, `InventoryWindowUi.cs`, `InventoryUiTheme.cs`. Інвентар відкривається по `I` у `Hideout`/`MainArena` (ЛКМ переміщення/свап/стак, ПКМ екіп/зняття); `MapRunHud` показує seed, біом, КД/статус зброї, `Back x`, лут і вихід у `Hideout`.
+- **UI:** `HideoutWelcomeUi.cs`, `HideoutHud.cs`, `ExpeditionBoardUi.cs`, `MapRunHud.cs`, `InventoryWindowUi.cs`, `PassiveTreeWindowUi.cs`, `InventoryUiTheme.cs`. Інвентар (`I`) та дерево пасивок (`P`) відкриваються у `Hideout`/`MainArena` (інвентар: ЛКМ переміщення/свап/стак, ПКМ екіп/зняття; дерево: pan/zoom, ЛКМ прокачка, ПКМ респек); `MapRunHud` показує seed, біом, КД/статус зброї, активні бафи пасивок, `Back x`, лут і вихід у `Hideout`.
 - **VFX / World-space:** `AttackSlashVfx.cs`, `PhysicalSkillVfx.cs`, `ContactShadow.cs` (`contact_shadow.gdshader`), `FloatingDamageNumber.cs`, `WorldHealthBar.cs` (`health_bar_3d.gdshader`).
 - **Debug Mode:** `DebugTestState.cs`, `DebugTestPanel.cs`, `SkillHitboxDebugVisual.cs`, `ActiveSkillScanDebug.cs` — персистентна між ранами панель: `Ignore Weapon Requirements`, `NoCooldown`, `Show Skill Hitboxes` (3D-зони пораження й живий скан активних скілів).

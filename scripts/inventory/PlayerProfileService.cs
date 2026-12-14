@@ -1,5 +1,6 @@
 using System;
 using LetTheDeadManTalk.Core;
+using LetTheDeadManTalk.Passives;
 
 namespace LetTheDeadManTalk.Inventory;
 
@@ -92,6 +93,33 @@ public static class PlayerProfileService
         {
             SaveAndNotify();
         }
+        return added;
+    }
+
+    public static int GrantPassiveOrb(int amount)
+    {
+        if (amount <= 0) return 0;
+        string orbId = PassiveTreeDataLoader.Get().Config.OrbItem.Id;
+        int added = Profile.Backpack.AddPassiveOrb(orbId, amount);
+        if (added > 0)
+        {
+            SaveAndNotify();
+        }
+        return added;
+    }
+
+    public static int ClaimBossPassiveReward(int bossLevel, int amount)
+    {
+        if (amount <= 0) return 0;
+        Profile.EnsureInitialized();
+        if (!Profile.PassiveTree.MarkBossLevelClaimed(bossLevel))
+        {
+            return 0;
+        }
+
+        string orbId = PassiveTreeDataLoader.Get().Config.OrbItem.Id;
+        int added = Profile.Backpack.AddPassiveOrb(orbId, amount);
+        SaveAndNotify();
         return added;
     }
 

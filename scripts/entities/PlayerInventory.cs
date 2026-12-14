@@ -11,6 +11,8 @@ public sealed class PlayerInventory
 {
     private PlayerProfile ActiveProfile => PlayerProfileService.Profile;
 
+    public Func<IEnumerable<StatModifier>>? ExternalModifiersProvider { get; set; }
+
     public EquipmentInstance? MainHandInstance => ActiveProfile.GetEquipped(EquipmentSlotType.MainHand);
     public EquipmentInstance? OffHandInstance => ActiveProfile.GetEquipped(EquipmentSlotType.OffHand);
     public WeaponDefinition? MainHand => MainHandInstance?.GetWeaponDef();
@@ -39,7 +41,21 @@ public sealed class PlayerInventory
 
     public AggregatedPlayerStats GetAggregatedStats(PlayerBalanceConfig fallback, IEnumerable<StatModifier>? externalModifiers = null)
     {
-        return PlayerStatsAggregator.Compute(ActiveProfile, fallback, externalModifiers);
+        IEnumerable<StatModifier>? provided = ExternalModifiersProvider?.Invoke();
+        if (provided == null)
+        {
+            return PlayerStatsAggregator.Compute(ActiveProfile, fallback, externalModifiers);
+        }
+
+        if (externalModifiers == null)
+        {
+            return PlayerStatsAggregator.Compute(ActiveProfile, fallback, provided);
+        }
+
+        var combined = new List<StatModifier>();
+        combined.AddRange(provided);
+        combined.AddRange(externalModifiers);
+        return PlayerStatsAggregator.Compute(ActiveProfile, fallback, combined);
     }
 
     public EffectiveDefenseStats GetEffectiveDefenseStats(PlayerBalanceConfig? fallback = null)
@@ -94,12 +110,23 @@ public sealed class PlayerInventory
         return RollPhysicalDamage(fallback, 1.0f, out isCrit, isBackAttack);
     }
 
-    // Shared damage + crit + back-attack roll for basic attacks and all Physical skills.
-    public int RollPhysicalDamage(PlayerBalanceConfig fallback, float damageMultiplier, out bool isCrit, bool isBackAttack = false)
+    // Shared damage + crit + back-attack roll for basic attacks and skills.
+    public int RollPhysicalDamage(
+        PlayerBalanceConfig fallback,
+        float damageMultiplier,
+        out bool isCrit,
+        bool isBackAttack = false,
+        DamageType damageType = DamageType.Physical)
     {
-        EffectiveWeaponStats stats = GetEffectiveStats(fallback);
+        AggregatedPlayerStats agg = GetAggregatedStats(fallback);
+        EffectiveWeaponStats stats = agg.Weapon;
         int baseRoll = GD.RandRange(stats.MinDamage, Math.Max(stats.MinDamage, stats.MaxDamage));
         float scaledDamage = baseRoll * MathF.Max(0.0f, damageMultiplier);
+
+        if (damageType == DamageType.Magical && agg.ElementalDamagePercent != 0.0f)
+        {
+            scaledDamage *= MathF.Max(0.1f, 1.0f + agg.ElementalDamagePercent / 100.0f);
+        }
 
         if (isBackAttack && stats.BackAttackDamageMultiplier > 1.0f)
         {

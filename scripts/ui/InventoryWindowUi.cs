@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Godot;
 using LetTheDeadManTalk.Core;
 using LetTheDeadManTalk.Inventory;
+using LetTheDeadManTalk.Passives;
 
 namespace LetTheDeadManTalk.UI;
 
@@ -318,11 +319,11 @@ public partial class InventoryWindowUi : CanvasLayer
 
         AggregatedPlayerStats stats = PlayerStatsAggregator.Compute(profile, BalanceLoader.Get().Player);
         _statsLabel.Text =
-            $"HP: {stats.MaxHp}\n" +
+            $"HP: {stats.MaxHp} | MS: {stats.MoveSpeed:0.00}\n" +
             $"DMG: {stats.Weapon.MinDamage}-{stats.Weapon.MaxDamage}\n" +
             $"AS: {stats.Weapon.AttackSpeed:0.00} | Crit: {stats.Weapon.CritChancePercent:0.#}%\n" +
-            $"Block: {stats.Weapon.BlockChancePercent:0.#}%\n" +
-            $"ARM: {stats.Defense.TotalArmor} ({stats.Defense.ArmorReductionPercent:0.#}%)\n" +
+            $"CDR: +{stats.CooldownRecoveryPercent:0.#}% | AoE: +{stats.AreaOfEffectPercent:0.#}%\n" +
+            $"ARM: {stats.Defense.TotalArmor} ({stats.Defense.ArmorReductionPercent:0.#}%) | Blk: {stats.Weapon.BlockChancePercent:0.#}%\n" +
             $"EVA: {stats.Defense.TotalEvasion} | Veil: {stats.Defense.MaxPhantomVeil}";
 
         foreach (var (slot, btn) in _equipButtons)
@@ -375,6 +376,15 @@ public partial class InventoryWindowUi : CanvasLayer
                 ApplySlotStyle(btn, col, sel);
                 btn.AddThemeColorOverride("font_color", col);
             }
+            else if (item.ItemType == BackpackItemType.PassiveOrb)
+            {
+                PassiveOrbConfig orb = PassiveTreeDataLoader.Get().Config.OrbItem;
+                Color col = orb.GetColor();
+                btn.Text = $"{orb.ShortLabel}\nx{item.Quantity}";
+                btn.TooltipText = InventoryUiTheme.BuildPassiveOrbTooltip(orb, item.Quantity);
+                ApplySlotStyle(btn, col, sel);
+                btn.AddThemeColorOverride("font_color", col);
+            }
             else
             {
                 CraftStoneDefinition? stone = CraftStoneDataLoader.Get().FindById(item.StackItemId);
@@ -412,6 +422,12 @@ public partial class InventoryWindowUi : CanvasLayer
         {
             _inspectorLabel.Text = InventoryUiTheme.BuildUpgradeCurrencyTooltip(
                 UpgradeCurrencyDataLoader.Get().FindById(slot.StackItemId),
+                slot.Quantity).Replace('\n', ' ');
+        }
+        else if (slot.ItemType == BackpackItemType.PassiveOrb)
+        {
+            _inspectorLabel.Text = InventoryUiTheme.BuildPassiveOrbTooltip(
+                PassiveTreeDataLoader.Get().Config.OrbItem,
                 slot.Quantity).Replace('\n', ' ');
         }
         else

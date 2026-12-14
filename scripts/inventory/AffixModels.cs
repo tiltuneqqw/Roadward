@@ -12,6 +12,7 @@ public enum StatType
 {
     MaxHpFlat,
     MaxHpPercent,
+    HpRegenFlat,
     LocalWeaponDamageFlat,
     LocalWeaponAttackSpeedPercent,
     PhysicalDamageFlat,
@@ -23,8 +24,17 @@ public enum StatType
     ArmorFlat,
     ArmorPercent,
     EvasionFlat,
+    EvasionPercent,
     PhantomVeilFlat,
-    MoveSpeedPercent
+    PhantomVeilPercent,
+    VeilRegenPercent,
+    MoveSpeedFlat,
+    MoveSpeedPercent,
+    CooldownRecoveryPercent,
+    AreaOfEffectPercent,
+    ElementalDamagePercent,
+    StatusEffectPotencyPercent,
+    StatusEffectDurationPercent
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
@@ -67,6 +77,9 @@ public sealed class AffixDefinition
     [JsonPropertyName("scaleByArmorSlot")]
     public bool ScaleByArmorSlot { get; set; }
 
+    [JsonPropertyName("slotMultiplierOverrides")]
+    public Dictionary<string, float>? SlotMultiplierOverrides { get; set; }
+
     [JsonPropertyName("eligibleTags")]
     public List<string> EligibleTags { get; set; } = new();
 
@@ -102,8 +115,31 @@ public sealed class AffixDefinition
             max = Tiers[0].MaxValue;
         }
 
-        float scale = ScaleByArmorSlot ? db.GetArmorSlotMultiplier(item) : 1.0f;
+        float scale = GetSlotScaleForItem(item, db);
         return (FormatRounded(min * scale), FormatRounded(max * scale));
+    }
+
+    public float GetSlotScaleForItem(EquipmentInstance item, AffixDatabase db)
+    {
+        if (!ScaleByArmorSlot) return 1.0f;
+
+        if (SlotMultiplierOverrides != null && SlotMultiplierOverrides.Count > 0)
+        {
+            ArmorDefinition? armor = item.GetArmorDef();
+            if (armor != null)
+            {
+                string key = armor.Slot.ToString();
+                foreach (var kv in SlotMultiplierOverrides)
+                {
+                    if (string.Equals(kv.Key, key, StringComparison.OrdinalIgnoreCase) && kv.Value > 0.0f)
+                    {
+                        return kv.Value;
+                    }
+                }
+            }
+        }
+
+        return db.GetArmorSlotMultiplier(item);
     }
 
     public float FormatRounded(float raw)

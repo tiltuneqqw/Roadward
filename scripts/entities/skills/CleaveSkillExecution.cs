@@ -69,6 +69,6 @@ public sealed class CleaveSkillExecution : ISkillExecution
         SkillAreaHelper.ApplyAreaDamage(player, balanceConfig, _def, player.GlobalPosition, _facing, _def.ConeAngleDeg);
 
         Node scene = player.GetTree().CurrentScene ?? player.GetParent();
-        PhysicalSkillVfx.SpawnCleave(scene, player.GlobalPosition, _facing, _def.Radius);
+        PhysicalSkillVfx.SpawnCleave(scene, player.GlobalPosition, _facing, player.GetEffectiveSkillRadius(_def.Radius));
     }
 }

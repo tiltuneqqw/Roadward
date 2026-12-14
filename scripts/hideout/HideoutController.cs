@@ -58,6 +58,9 @@ public partial class HideoutController : Node3D
     [Export]
     public NodePath ForgeUiPath { get; set; } = new("../ForgeWindowUi");
 
+    [Export]
+    public NodePath PassiveTreeUiPath { get; set; } = new("../PassiveTreeWindowUi");
+
     private HideoutHero _hero = null!;
     private IsoCameraRig _cameraRig = null!;
     private HideoutWelcomeUi _welcomeUi = null!;
@@ -65,6 +68,7 @@ public partial class HideoutController : Node3D
     private ExpeditionBoardUi _expeditionUi = null!;
     private InventoryWindowUi? _inventoryUi;
     private ForgeWindowUi? _forgeUi;
+    private PassiveTreeWindowUi? _passiveTreeUi;
 
     private readonly List<HideoutStation> _stations = new();
     private ExpeditionHexBoard? _hexBoard;
@@ -93,6 +97,12 @@ public partial class HideoutController : Node3D
         _expeditionUi = GetNode<ExpeditionBoardUi>(ExpeditionUiPath);
         _inventoryUi = GetNodeOrNull<InventoryWindowUi>(InventoryUiPath);
         _forgeUi = GetNodeOrNull<ForgeWindowUi>(ForgeUiPath);
+        _passiveTreeUi = GetNodeOrNull<PassiveTreeWindowUi>(PassiveTreeUiPath);
+        if (_passiveTreeUi == null)
+        {
+            _passiveTreeUi = new PassiveTreeWindowUi { Name = "PassiveTreeWindowUi" };
+            AddChild(_passiveTreeUi);
+        }
 
         if (navBaker == null)
         {
@@ -204,24 +214,40 @@ public partial class HideoutController : Node3D
         _hideoutHud.StationBadgeHovered += OnUiStationHovered;
         _hideoutHud.ReturnToCampfireRequested += OnReturnToCampfireRequested;
         _hideoutHud.InventoryRequested += ToggleInventoryWindow;
+        _hideoutHud.PassiveTreeRequested += TogglePassiveTreeWindow;
 
         _expeditionUi.BackRequested += ExitExpeditionTable;
+        if (_hexBoard != null)
+        {
+            _hexBoard.BiomeChanged += _ => SyncStartHexAvailability();
+        }
     }
 
-    private bool HasModalWindowOpen => (_inventoryUi?.IsOpen ?? false) || (_forgeUi?.IsOpen ?? false);
+    private bool HasModalWindowOpen => (_inventoryUi?.IsOpen ?? false) || (_forgeUi?.IsOpen ?? false) || (_passiveTreeUi?.IsOpen ?? false);
 
     private void CloseModalWindows()
     {
         _inventoryUi?.Close();
         _forgeUi?.Close();
+        _passiveTreeUi?.Close();
     }
 
     private void ToggleInventoryWindow()
     {
         if (_flowState != HideoutFlowState.Active) return;
         _forgeUi?.Close();
+        _passiveTreeUi?.Close();
         _hideoutHud.CloseStationPanel();
         _inventoryUi?.Toggle();
+    }
+
+    private void TogglePassiveTreeWindow()
+    {
+        if (_flowState != HideoutFlowState.Active) return;
+        _forgeUi?.Close();
+        _inventoryUi?.Close();
+        _hideoutHud.CloseStationPanel();
+        _passiveTreeUi?.Toggle();
     }
 
     private void OnPlayPressed()
@@ -300,6 +326,7 @@ public partial class HideoutController : Node3D
         if (station.Spec.Type == HideoutStationType.Forge && _forgeUi != null)
         {
             _inventoryUi?.Close();
+            _passiveTreeUi?.Close();
             _hideoutHud.CloseStationPanel();
             _forgeUi.Open();
             RefreshStationHighlights();
@@ -448,6 +475,12 @@ public partial class HideoutController : Node3D
             if (key.Keycode == Key.I)
             {
                 ToggleInventoryWindow();
+                return;
+            }
+
+            if (key.Keycode == Key.P)
+            {
+                TogglePassiveTreeWindow();
                 return;
             }
 

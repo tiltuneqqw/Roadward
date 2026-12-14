@@ -62,7 +62,7 @@ public sealed class LeapSkillExecution : ISkillExecution
         SkillAreaHelper.ApplyAreaDamage(player, balanceConfig, _def, _endPos, Vector3.Forward, coneAngleDeg: 360.0f);
 
         Node scene = player.GetTree().CurrentScene ?? player.GetParent();
-        PhysicalSkillVfx.SpawnLeapImpact(scene, _endPos, _def.Radius);
+        PhysicalSkillVfx.SpawnLeapImpact(scene, _endPos, player.GetEffectiveSkillRadius(_def.Radius));
         return false;
     }
 
