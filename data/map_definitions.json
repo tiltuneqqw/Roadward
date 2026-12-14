@@ -1,93 +1,163 @@
 {
   "mobTemplates": [
-    {
-      "id": "grunt_normal",
-      "displayName": "Hollow Grunt",
-      "rarity": "Normal",
-      "baseHp": 100,
-      "scale": 1.0,
-      "colorHex": "#E8ECEF"
-    },
-    {
-      "id": "raider_magic",
-      "displayName": "Arcane Raider",
-      "rarity": "Magic",
-      "baseHp": 180,
-      "scale": 1.12,
-      "colorHex": "#4B8DF8"
-    },
-    {
-      "id": "champion_rare",
-      "displayName": "Gilded Champion",
-      "rarity": "Rare",
-      "baseHp": 360,
-      "scale": 1.28,
-      "colorHex": "#F5C542"
-    },
-    {
-      "id": "warden_boss",
-      "displayName": "Ridge Warden",
-      "rarity": "Boss",
-      "baseHp": 1200,
-      "scale": 1.65,
-      "colorHex": "#C83E7D"
-    }
+	{
+	  "id": "grunt_normal",
+	  "displayName": "Skeleton",
+	  "rarity": "Normal",
+	  "baseHp": 5,
+	  "scale": 0.90,
+	  "colorHex": "#E8ECEF",
+	  "modelPath": "res://assets/enemies/skeletons/Skeleton_Minion.glb",
+	  "rightHandWeaponPaths": [
+		"res://assets/weapons/axe_1handed_worn.gltf",
+		"res://assets/weapons/saber_1handed_worn.gltf",
+		"res://assets/weapons/axe_1handed.gltf",
+		"res://assets/weapons/dagger.gltf"
+	  ],
+	  "idleAnimations": ["Sit_Floor_Idle", "Skeletons_Idle"],
+	  "aggroRadius": 6.5,
+	  "moveSpeed": 3.6,
+	  "attackRange": 0.9,
+	  "attackDamage": 3,
+	  "attackSpeed": 0.85,
+	  "attackWindupSeconds": 0.42,
+	  "isRanged": false
+	},
+	{
+	  "id": "raider_magic",
+	  "displayName": "Skeleton Warrior",
+	  "rarity": "Magic",
+	  "baseHp": 10,
+	  "scale": 1.02,
+	  "colorHex": "#4B8DF8",
+	  "modelPath": "res://assets/enemies/skeletons/Skeleton_Warrior.glb",
+	  "rightHandWeaponPaths": [
+		"res://assets/weapons/saber_1handed_worn.gltf",
+		"res://assets/weapons/axe_1handed_worn.gltf",
+		"res://assets/weapons/sword_1handed.gltf"
+	  ],
+	  "leftHandWeaponPaths": [
+		"res://assets/weapons/shield_large_worn_a.gltf",
+		"res://assets/weapons/shield_large_worn_b.gltf",
+		"res://assets/weapons/shield_small_arrows_worn.gltf"
+	  ],
+	  "idleAnimations": ["Melee_Blocking", "Skeletons_Idle"],
+	  "aggroRadius": 6.5,
+	  "moveSpeed": 4.0,
+	  "attackRange": 1.0,
+	  "attackDamage": 5,
+	  "attackSpeed": 0.95,
+	  "attackWindupSeconds": 0.40,
+	  "isRanged": false
+	},
+	{
+	  "id": "champion_rare",
+	  "displayName": "Skeleton Crossbowman",
+	  "rarity": "Rare",
+	  "baseHp": 25,
+	  "scale": 1.12,
+	  "colorHex": "#F5C542",
+	  "modelPath": "res://assets/enemies/skeletons/Skeleton_Rogue.glb",
+	  "rightHandWeaponPaths": [
+		"res://assets/weapons/crossbow_2handed_worn.gltf",
+		"res://assets/weapons/crossbow_2handed.gltf"
+	  ],
+	  "backPropPath": "res://assets/weapons/quiver_worn.gltf",
+	  "idleAnimations": ["Skeletons_Idle"],
+	  "aggroRadius": 9.75,
+	  "moveSpeed": 3.2,
+	  "attackRange": 9.0,
+	  "attackDamage": 7,
+	  "attackSpeed": 0.75,
+	  "attackWindupSeconds": 0.45,
+	  "isRanged": true,
+	  "projectileModelPath": "res://assets/weapons/arrow_crossbow.gltf",
+	  "projectileColorHex": "#FFF0B8"
+	},
+	{
+	  "id": "warden_boss",
+	  "displayName": "Skeleton Mage",
+	  "rarity": "Boss",
+	  "baseHp": 100,
+	  "scale": 1.40,
+	  "colorHex": "#C83E7D",
+	  "modelPath": "res://assets/enemies/skeletons/Skeleton_Mage.glb",
+	  "rightHandWeaponPaths": [
+		"res://assets/weapons/staff_worn.gltf"
+	  ],
+	  "leftHandWeaponPaths": [
+		"res://assets/weapons/spellbook_open.gltf"
+	  ],
+	  "idleAnimations": ["Skeletons_Idle"],
+	  "aggroRadius": 10.5,
+	  "moveSpeed": 3.0,
+	  "attackRange": 9.5,
+	  "attackDamage": 12,
+	  "attackSpeed": 0.70,
+	  "attackWindupSeconds": 0.55,
+	  "isRanged": true,
+	  "damageType": "Magical",
+	  "projectileColorHex": "#E052B8"
+	}
   ],
   "packTemplates": [
-    {
-      "id": "rare_with_two_magic",
-      "displayName": "Rare + 2 Magic",
-      "entries": [
-        { "mobTemplateId": "champion_rare", "count": 1 },
-        { "mobTemplateId": "raider_magic", "count": 2 }
-      ]
-    },
-    {
-      "id": "solo_rare",
-      "displayName": "1 Rare",
-      "entries": [
-        { "mobTemplateId": "champion_rare", "count": 1 }
-      ]
-    },
-    {
-      "id": "three_magic",
-      "displayName": "3 Magic",
-      "entries": [
-        { "mobTemplateId": "raider_magic", "count": 3 }
-      ]
-    },
-    {
-      "id": "two_magic_three_normal",
-      "displayName": "2 Magic + 3 Normal",
-      "entries": [
-        { "mobTemplateId": "raider_magic", "count": 2 },
-        { "mobTemplateId": "grunt_normal", "count": 3 }
-      ]
-    },
-    {
-      "id": "five_normal",
-      "displayName": "5 Normal",
-      "entries": [
-        { "mobTemplateId": "grunt_normal", "count": 5 }
-      ]
-    }
+	{
+	  "id": "rare_with_two_magic",
+	  "displayName": "Rare + 2 Magic",
+	  "entries": [
+		{ "mobTemplateId": "champion_rare", "count": 1 },
+		{ "mobTemplateId": "raider_magic", "count": 2 }
+	  ]
+	},
+	{
+	  "id": "solo_rare",
+	  "displayName": "Rare + 2 Normal",
+	  "entries": [
+		{ "mobTemplateId": "champion_rare", "count": 1 },
+		{ "mobTemplateId": "grunt_normal", "count": 2 }
+	  ]
+	},
+	{
+	  "id": "three_magic",
+	  "displayName": "3 Magic",
+	  "entries": [
+		{ "mobTemplateId": "raider_magic", "count": 3 }
+	  ]
+	},
+	{
+	  "id": "two_magic_three_normal",
+	  "displayName": "2 Magic + 3 Normal",
+	  "entries": [
+		{ "mobTemplateId": "raider_magic", "count": 2 },
+		{ "mobTemplateId": "grunt_normal", "count": 3 }
+	  ]
+	},
+	{
+	  "id": "five_normal",
+	  "displayName": "5 Normal",
+	  "entries": [
+		{ "mobTemplateId": "grunt_normal", "count": 5 }
+	  ]
+	}
   ],
   "bossPackTemplate": {
-    "id": "boss_encounter",
-    "displayName": "Map Boss",
-    "entries": [
-      { "mobTemplateId": "warden_boss", "count": 1 }
-    ]
+	"id": "boss_encounter",
+	"displayName": "Map Boss",
+	"entries": [
+	  { "mobTemplateId": "warden_boss", "count": 1 }
+	]
   },
   "defaultMap": {
-    "id": "whispering_ridge",
-    "displayName": "Whispering Ridge",
-    "mapLevel": 3,
-    "difficulty": 1.5,
-    "packCount": 10,
-    "minPackSpacing": 10.5,
-    "maxPackSpacing": 15.0,
-    "corridorWidth": 11.0,
-    "bossArenaRadius": 9.5
+	"id": "whispering_ridge",
+	"displayName": "Whispering Ridge",
+	"mapLevel": 3,
+	"difficulty": 1.5,
+	"packCount": 10,
+	"minPackSpacing": 10.5,
+	"maxPackSpacing": 15.0,
+	"corridorWidth": 11.0,
+	"bossArenaRadius": 12.5,
+	"levelHpGrowthFactor": 1.26,
+	"levelDamageGrowthFactor": 1.20
   }
 }

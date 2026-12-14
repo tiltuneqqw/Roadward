@@ -41,6 +41,9 @@ public sealed class PlayerProfile
     [JsonPropertyName("saveVersion")]
     public int SaveVersion { get; set; } = 1;
 
+    [JsonPropertyName("maxUnlockedLevel")]
+    public int MaxUnlockedLevel { get; set; } = 1;
+
     [JsonPropertyName("currency")]
     public CurrencyWallet Currency { get; set; } = new();
 
@@ -52,6 +55,7 @@ public sealed class PlayerProfile
 
     public void EnsureInitialized()
     {
+        if (MaxUnlockedLevel < 1) MaxUnlockedLevel = 1;
         Currency ??= new CurrencyWallet();
         Equipped ??= CreateEmptyEquipmentMap();
         foreach (EquipmentSlotType slot in Enum.GetValues<EquipmentSlotType>())
@@ -285,6 +289,7 @@ public sealed class PlayerProfile
         [EquipmentSlotType.OffHand] = null,
         [EquipmentSlotType.Helmet] = null,
         [EquipmentSlotType.Chest] = null,
+        [EquipmentSlotType.Pants] = null,
         [EquipmentSlotType.Gloves] = null,
         [EquipmentSlotType.Boots] = null
     };

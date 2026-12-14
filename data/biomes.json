@@ -1,0 +1,480 @@
+{
+  "biomes": [
+	{
+	  "id": "forest",
+	  "type": "Forest",
+	  "displayName": "Whispering Forest",
+	  "enabled": true,
+	  "supportsRiver": true,
+	  "alwaysHasSideRiver": true,
+	  "riverChance": 0.5,
+	  "corridorWidthMultiplier": 1.0,
+	  "ground": {
+		"grassColorA": "#478529",
+		"grassColorB": "#69A133",
+		"rimGrassColor": "#85B03D",
+		"pathColorA": "#C9A666",
+		"pathColorB": "#B38C54",
+		"bossClearingColor": "#AD8F5E",
+		"bankSandColor": "#B8A06C",
+		"riverbedColor": "#2C4A50",
+		"pathHalfWidthFactor": 0.30
+	  },
+	  "border": {
+		"stepSpacing": 2.8,
+		"borderSkipChance": 0.0,
+		"primaryChance": 0.52,
+		"primaryClusterMin": 1,
+		"primaryClusterMax": 1,
+		"primaryClusterRadius": 2.0,
+		"secondaryTreeChance": 0.18,
+		"rockChance": 0.18,
+		"bushUnderPrimaryChance": 0.60,
+		"backdropLayers": 3,
+		"backdropSpawnChance": 1.0,
+		"backdropLargeChance": 0.14,
+		"clearingRingCountStart": 20,
+		"clearingRingCountBoss": 24,
+		"primaryProps": {
+		  "paths": [
+			"res://assets/nature/Tree_1_A_Color1.gltf",
+			"res://assets/nature/Tree_1_B_Color1.gltf",
+			"res://assets/nature/Tree_1_C_Color1.gltf",
+			"res://assets/nature/Tree_2_A_Color1.gltf",
+			"res://assets/nature/Tree_2_B_Color1.gltf",
+			"res://assets/nature/Tree_2_C_Color1.gltf",
+			"res://assets/nature/Tree_2_D_Color1.gltf",
+			"res://assets/nature/Tree_2_E_Color1.gltf",
+			"res://assets/nature/Tree_3_A_Color1.gltf",
+			"res://assets/nature/Tree_3_B_Color1.gltf",
+			"res://assets/nature/Tree_3_C_Color1.gltf",
+			"res://assets/nature/Tree_4_A_Color1.gltf",
+			"res://assets/nature/Tree_4_B_Color1.gltf",
+			"res://assets/nature/Tree_4_C_Color1.gltf",
+			"res://assets/nature/Tree_Bare_1_A_Color1.gltf",
+			"res://assets/nature/Tree_Bare_1_B_Color1.gltf",
+			"res://assets/nature/Tree_Bare_1_C_Color1.gltf",
+			"res://assets/nature/Tree_Bare_2_A_Color1.gltf",
+			"res://assets/nature/Tree_Bare_2_B_Color1.gltf",
+            "res://assets/nature/Tree_Bare_2_C_Color1.gltf"
+		  ],
+		  "minScale": 1.15,
+		  "maxScale": 1.75,
+		  "colliderRadius": 0.68,
+		  "applyCutout": true
+		},
+		"compactPrimaryProps": {
+		  "paths": [
+			"res://assets/nature/Tree_1_A_Color1.gltf",
+			"res://assets/nature/Tree_1_B_Color1.gltf",
+			"res://assets/nature/Tree_3_A_Color1.gltf",
+			"res://assets/nature/Tree_3_B_Color1.gltf",
+			"res://assets/nature/Tree_Bare_1_A_Color1.gltf",
+            "res://assets/nature/Tree_Bare_1_B_Color1.gltf"
+		  ],
+		  "minScale": 0.92,
+		  "maxScale": 1.32,
+		  "colliderRadius": 0.68,
+		  "applyCutout": true
+		},
+		"secondaryTreeProps": {
+		  "paths": [
+			"res://assets/nature/trees_A_large.gltf",
+			"res://assets/nature/trees_A_medium.gltf",
+			"res://assets/nature/trees_A_small.gltf",
+			"res://assets/nature/trees_B_large.gltf",
+			"res://assets/nature/trees_B_medium.gltf",
+			"res://assets/nature/trees_B_small.gltf",
+			"res://assets/nature/tree_single_A.gltf",
+			"res://assets/nature/tree_single_B.gltf"
+		  ],
+		  "minScale": 3.2,
+		  "maxScale": 4.8,
+		  "colliderRadius": 0.85,
+		  "applyCutout": true
+		},
+		"rockProps": {
+		  "paths": [
+			"res://assets/nature/Rock_1_E_Color1.gltf",
+			"res://assets/nature/Rock_2_C_Color1.gltf",
+            "res://assets/nature/Rock_3_D_Color1.gltf"
+		  ],
+		  "minScale": 0.90,
+		  "maxScale": 1.40,
+		  "colliderRadius": 0.68,
+		  "applyCutout": true
+		},
+		"bushProps": {
+		  "paths": [
+			"res://assets/nature/Bush_1_A_Color1.gltf",
+			"res://assets/nature/Bush_1_C_Color1.gltf",
+			"res://assets/nature/Bush_1_E_Color1.gltf",
+			"res://assets/nature/Bush_2_B_Color1.gltf",
+			"res://assets/nature/Bush_2_E_Color1.gltf",
+			"res://assets/nature/Bush_3_A_Color1.gltf",
+			"res://assets/nature/Bush_4_C_Color1.gltf",
+            "res://assets/nature/Bush_4_E_Color1.gltf"
+		  ],
+		  "minScale": 0.95,
+		  "maxScale": 1.50,
+		  "colliderRadius": 0.50,
+		  "applyCutout": true
+		},
+		"backdropAccentProps": {
+		  "paths": [
+			"res://assets/nature/Rock_1_I_Color1.gltf",
+            "res://assets/nature/Rock_3_H_Color1.gltf"
+		  ],
+		  "minScale": 0.90,
+		  "maxScale": 1.35,
+		  "colliderRadius": 0.80,
+		  "applyCutout": true
+		},
+		"backdropLargeProps": {
+		  "paths": [
+			"res://assets/nature/Rock_1_M_Color1.gltf",
+			"res://assets/nature/Rock_2_F_Color1.gltf",
+            "res://assets/nature/Rock_3_M_Color1.gltf"
+		  ],
+		  "minScale": 0.85,
+		  "maxScale": 1.25,
+		  "colliderRadius": 1.40,
+		  "applyCutout": true
+		}
+	  },
+	  "foliage": {
+		"enabled": true,
+		"gridCellSize": 1.45,
+		"maxInstances": 5200,
+		"densityKeepChance": 0.90,
+		"grassTintHex": "#FFFFFF",
+		"trailClearFactor": 0.35,
+		"assetPaths": [
+		  "res://assets/nature/Grass_1_D_Singlesided_Color1.gltf",
+		  "res://assets/nature/Grass_1_C_Singlesided_Color1.gltf",
+		  "res://assets/nature/Grass_1_B_Singlesided_Color1.gltf",
+		  "res://assets/nature/Grass_1_A_Singlesided_Color1.gltf",
+          "res://assets/nature/Bush_4_A_Color1.gltf"
+		]
+	  },
+	  "river": {
+		"shallowColor": "#4AA9B5",
+		"deepColor": "#1E6075",
+		"foamColor": "#DCF3F6",
+		"halfWidth": 2.4,
+		"bankWidth": 1.6,
+		"flowSpeed": 0.45
+	  }
+	},
+	{
+	  "id": "meadow",
+	  "type": "Meadow",
+	  "displayName": "Sunlit Meadow",
+	  "enabled": true,
+	  "supportsRiver": true,
+	  "alwaysHasSideRiver": true,
+	  "riverChance": 0.5,
+	  "corridorWidthMultiplier": 1.18,
+	  "ground": {
+		"grassColorA": "#58942E",
+		"grassColorB": "#7BB53D",
+		"rimGrassColor": "#96C74E",
+		"pathColorA": "#D8BC7A",
+		"pathColorB": "#C3A363",
+		"bossClearingColor": "#C4AA6C",
+		"bankSandColor": "#D1B982",
+		"riverbedColor": "#355E68",
+		"pathHalfWidthFactor": 0.27
+	  },
+	  "border": {
+		"stepSpacing": 4.2,
+		"borderSkipChance": 0.24,
+		"primaryChance": 0.07,
+		"primaryClusterMin": 2,
+		"primaryClusterMax": 3,
+		"primaryClusterRadius": 2.3,
+		"secondaryTreeChance": 0.0,
+		"rockChance": 0.55,
+		"bushUnderPrimaryChance": 0.78,
+		"backdropLayers": 3,
+		"backdropSpawnChance": 0.16,
+		"backdropLargeChance": 1.35,
+		"clearingRingCountStart": 14,
+		"clearingRingCountBoss": 18,
+		"primaryProps": {
+		  "paths": [
+			"res://assets/nature/Tree_1_A_Color1.gltf",
+			"res://assets/nature/Tree_3_A_Color1.gltf",
+			"res://assets/nature/Tree_3_B_Color1.gltf",
+            "res://assets/nature/Tree_Bare_1_A_Color1.gltf"
+		  ],
+		  "minScale": 0.74,
+		  "maxScale": 1.06,
+		  "colliderRadius": 0.55,
+		  "applyCutout": true
+		},
+		"compactPrimaryProps": {
+		  "paths": [
+			"res://assets/nature/Tree_1_A_Color1.gltf",
+			"res://assets/nature/Tree_3_A_Color1.gltf",
+            "res://assets/nature/Tree_Bare_1_A_Color1.gltf"
+		  ],
+		  "minScale": 0.68,
+		  "maxScale": 0.96,
+		  "colliderRadius": 0.52,
+		  "applyCutout": true
+		},
+		"secondaryTreeProps": {
+		  "paths": [],
+		  "minScale": 1.0,
+		  "maxScale": 1.0,
+		  "colliderRadius": 0.60,
+		  "applyCutout": true
+		},
+		"rockProps": {
+		  "paths": [
+			"res://assets/nature/Rock_1_E_Color1.gltf",
+			"res://assets/nature/Rock_2_C_Color1.gltf",
+			"res://assets/nature/Rock_3_D_Color1.gltf",
+			"res://assets/nature/Rock_1_I_Color1.gltf",
+            "res://assets/nature/Rock_3_H_Color1.gltf"
+		  ],
+		  "minScale": 0.85,
+		  "maxScale": 1.45,
+		  "colliderRadius": 0.68,
+		  "applyCutout": true
+		},
+		"bushProps": {
+		  "paths": [
+			"res://assets/nature/Bush_1_A_Color1.gltf",
+			"res://assets/nature/Bush_1_C_Color1.gltf",
+			"res://assets/nature/Bush_2_B_Color1.gltf",
+			"res://assets/nature/Bush_2_E_Color1.gltf",
+			"res://assets/nature/Bush_3_A_Color1.gltf",
+			"res://assets/nature/Bush_4_C_Color1.gltf",
+            "res://assets/nature/Bush_4_E_Color1.gltf"
+		  ],
+		  "minScale": 0.95,
+		  "maxScale": 1.55,
+		  "colliderRadius": 0.45,
+		  "applyCutout": true
+		},
+		"backdropAccentProps": {
+		  "paths": [
+			"res://assets/nature/hill_single_A.gltf",
+			"res://assets/nature/hill_single_B.gltf",
+			"res://assets/nature/hill_single_C.gltf",
+			"res://assets/nature/rock_single_A.gltf",
+			"res://assets/nature/rock_single_B.gltf",
+			"res://assets/nature/rock_single_C.gltf",
+			"res://assets/nature/rock_single_D.gltf",
+            "res://assets/nature/rock_single_E.gltf"
+		  ],
+		  "minScale": 3.0,
+		  "maxScale": 4.8,
+		  "colliderRadius": 1.20,
+		  "applyCutout": true
+		},
+		"backdropLargeProps": {
+		  "paths": [
+			"res://assets/nature/hills_A.gltf",
+			"res://assets/nature/hills_B.gltf",
+			"res://assets/nature/hills_C.gltf",
+			"res://assets/nature/hills_A_trees.gltf",
+			"res://assets/nature/hills_B_trees.gltf",
+			"res://assets/nature/hills_C_trees.gltf",
+			"res://assets/nature/hill_single_A.gltf",
+			"res://assets/nature/hill_single_B.gltf",
+            "res://assets/nature/hill_single_C.gltf"
+		  ],
+		  "minScale": 4.4,
+		  "maxScale": 6.8,
+		  "colliderRadius": 2.5,
+		  "applyCutout": true
+		}
+	  },
+	  "foliage": {
+		"enabled": true,
+		"gridCellSize": 1.32,
+		"maxInstances": 5800,
+		"densityKeepChance": 0.94,
+		"grassTintHex": "#D2E07E",
+		"trailClearFactor": 0.30,
+		"assetPaths": [
+		  "res://assets/nature/Grass_1_D_Singlesided_Color1.gltf",
+		  "res://assets/nature/Grass_1_C_Singlesided_Color1.gltf",
+		  "res://assets/nature/Grass_1_B_Singlesided_Color1.gltf",
+		  "res://assets/nature/Grass_1_A_Singlesided_Color1.gltf",
+          "res://assets/nature/Bush_4_A_Color1.gltf"
+		]
+	  },
+	  "river": {
+		"shallowColor": "#59C0CC",
+		"deepColor": "#24768E",
+		"foamColor": "#E8FAFC",
+		"halfWidth": 2.5,
+		"bankWidth": 1.8,
+		"flowSpeed": 0.40
+	  }
+	},
+	{
+	  "id": "mountain",
+	  "type": "Mountain",
+	  "displayName": "Rocky Highlands",
+	  "enabled": true,
+	  "supportsRiver": true,
+	  "alwaysHasSideRiver": false,
+	  "riverChance": 0.5,
+	  "corridorWidthMultiplier": 0.95,
+	  "ground": {
+		"grassColorA": "#4C5A47",
+		"grassColorB": "#616B57",
+		"rimGrassColor": "#757C6A",
+		"pathColorA": "#9E9789",
+		"pathColorB": "#857F73",
+		"bossClearingColor": "#8F897D",
+		"bankSandColor": "#848078",
+		"riverbedColor": "#273C45",
+		"pathHalfWidthFactor": 0.32
+	  },
+	  "border": {
+		"stepSpacing": 2.9,
+		"borderSkipChance": 0.04,
+		"primaryChance": 0.52,
+		"primaryClusterMin": 1,
+		"primaryClusterMax": 1,
+		"primaryClusterRadius": 2.0,
+		"secondaryTreeChance": 0.18,
+		"rockChance": 0.24,
+		"bushUnderPrimaryChance": 0.22,
+		"backdropLayers": 3,
+		"backdropSpawnChance": 0.92,
+		"backdropLargeChance": 0.38,
+		"clearingRingCountStart": 20,
+		"clearingRingCountBoss": 24,
+		"primaryProps": {
+		  "paths": [
+			"res://assets/nature/Rock_1_I_Color1.gltf",
+			"res://assets/nature/Rock_3_H_Color1.gltf",
+			"res://assets/nature/Rock_1_M_Color1.gltf",
+			"res://assets/nature/Rock_2_F_Color1.gltf",
+            "res://assets/nature/Rock_3_M_Color1.gltf"
+		  ],
+		  "minScale": 0.92,
+		  "maxScale": 1.40,
+		  "colliderRadius": 0.85,
+		  "applyCutout": true
+		},
+		"compactPrimaryProps": {
+		  "paths": [
+			"res://assets/nature/Rock_1_I_Color1.gltf",
+			"res://assets/nature/Rock_3_H_Color1.gltf",
+            "res://assets/nature/Rock_1_E_Color1.gltf"
+		  ],
+		  "minScale": 0.85,
+		  "maxScale": 1.22,
+		  "colliderRadius": 0.78,
+		  "applyCutout": true
+		},
+		"secondaryTreeProps": {
+		  "paths": [
+			"res://assets/nature/tree_single_A.gltf",
+			"res://assets/nature/tree_single_B.gltf",
+			"res://assets/nature/trees_A_small.gltf",
+			"res://assets/nature/trees_A_medium.gltf",
+			"res://assets/nature/trees_B_small.gltf",
+            "res://assets/nature/trees_B_medium.gltf"
+		  ],
+		  "minScale": 2.6,
+		  "maxScale": 3.8,
+		  "colliderRadius": 0.78,
+		  "applyCutout": true
+		},
+		"rockProps": {
+		  "paths": [
+			"res://assets/nature/Rock_1_E_Color1.gltf",
+			"res://assets/nature/Rock_2_C_Color1.gltf",
+			"res://assets/nature/Rock_3_D_Color1.gltf",
+			"res://assets/nature/Rock_1_I_Color1.gltf",
+            "res://assets/nature/Rock_3_H_Color1.gltf"
+		  ],
+		  "minScale": 0.95,
+		  "maxScale": 1.50,
+		  "colliderRadius": 0.72,
+		  "applyCutout": true
+		},
+		"bushProps": {
+		  "paths": [
+			"res://assets/nature/Bush_4_C_Color1.gltf",
+			"res://assets/nature/Bush_4_E_Color1.gltf",
+            "res://assets/nature/Rock_2_C_Color1.gltf"
+		  ],
+		  "minScale": 0.80,
+		  "maxScale": 1.25,
+		  "colliderRadius": 0.50,
+		  "applyCutout": true
+		},
+		"backdropAccentProps": {
+		  "paths": [
+			"res://assets/nature/Rock_1_M_Color1.gltf",
+			"res://assets/nature/Rock_2_F_Color1.gltf",
+            "res://assets/nature/Rock_3_M_Color1.gltf"
+		  ],
+		  "minScale": 1.00,
+		  "maxScale": 1.55,
+		  "colliderRadius": 1.20,
+		  "applyCutout": true
+		},
+		"backdropLargeProps": {
+		  "paths": [
+			"res://assets/nature/mountain_A.gltf",
+			"res://assets/nature/mountain_B.gltf",
+			"res://assets/nature/mountain_C.gltf",
+			"res://assets/nature/mountain_A_grass.gltf",
+			"res://assets/nature/mountain_B_grass.gltf",
+			"res://assets/nature/mountain_C_grass.gltf",
+			"res://assets/nature/mountain_A_grass_trees.gltf",
+			"res://assets/nature/mountain_B_grass_trees.gltf",
+            "res://assets/nature/mountain_C_grass_trees.gltf"
+		  ],
+		  "minScale": 6.5,
+		  "maxScale": 10.2,
+		  "colliderRadius": 3.5,
+		  "applyCutout": true
+		}
+	  },
+	  "foliage": {
+		"enabled": true,
+		"gridCellSize": 2.05,
+		"maxInstances": 2200,
+		"densityKeepChance": 0.62,
+		"grassTintHex": "#96A47E",
+		"trailClearFactor": 0.36,
+		"assetPaths": [
+		  "res://assets/nature/Grass_1_C_Singlesided_Color1.gltf",
+		  "res://assets/nature/Grass_1_B_Singlesided_Color1.gltf",
+		  "res://assets/nature/Grass_1_A_Singlesided_Color1.gltf",
+		  "res://assets/nature/Grass_1_A_Singlesided_Color1.gltf",
+          "res://assets/nature/Bush_4_A_Color1.gltf"
+		]
+	  },
+	  "river": {
+		"shallowColor": "#4F95A8",
+		"deepColor": "#1B4B62",
+		"foamColor": "#E2F2F7",
+		"halfWidth": 2.3,
+		"bankWidth": 1.5,
+		"flowSpeed": 0.62
+	  }
+	},
+	{
+	  "id": "desert",
+	  "type": "Desert",
+	  "displayName": "Scorched Dunes",
+	  "enabled": false,
+	  "supportsRiver": false,
+	  "alwaysHasSideRiver": false,
+	  "riverChance": 0.0
+	}
+  ]
+}

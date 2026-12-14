@@ -16,6 +16,7 @@ public readonly record struct AggregatedPlayerStats(
     int MaxHp,
     float MoveSpeed,
     float TurnSpeed,
+    float VeilRegenPerSecond,
     EffectiveWeaponStats Weapon,
     EffectiveDefenseStats Defense
 );
@@ -40,22 +41,32 @@ public static class PlayerStatsAggregator
         EffectiveWeaponStats weapon = ComputeWeaponStats(profile, baseConfig, modifiers);
         EffectiveDefenseStats defense = ComputeDefenseStats(profile, modifiers);
 
-        float flatHp = Sum(modifiers, StatType.MaxHpFlat, ModifierOp.Flat);
-        int maxHp = Math.Max(1, Mathf.RoundToInt(baseConfig.MaxHp + flatHp));
+        float armorFlatHp = 0.0f;
+        float armorFlatMove = 0.0f;
+        float armorFlatTurn = 0.0f;
+        float armorVeilRegen = 0.0f;
 
-        float bootsMoveMult = 1.0f;
-        float bootsTurnMult = 1.0f;
-        EquipmentInstance? boots = profile.GetEquipped(EquipmentSlotType.Boots);
-        if (boots != null && boots.GetArmorDef()?.Slot == ArmorSlot.Boots)
+        foreach (EquipmentSlotType slot in new[] { EquipmentSlotType.Helmet, EquipmentSlotType.Chest, EquipmentSlotType.Pants, EquipmentSlotType.Gloves, EquipmentSlotType.Boots })
         {
-            (bootsMoveMult, bootsTurnMult) = boots.ComputeScaledMobilityStats();
+            EquipmentInstance? piece = profile.GetEquipped(slot);
+            if (piece == null) continue;
+            (int hpBonus, float flatMove, float flatTurn, float veilRegen) = piece.ComputeScaledArmorBonusStats();
+            armorFlatHp += hpBonus;
+            armorFlatMove += flatMove;
+            armorFlatTurn += flatTurn;
+            armorVeilRegen += veilRegen;
         }
 
-        float movePct = Sum(modifiers, StatType.MoveSpeedPercent, ModifierOp.PercentAdd);
-        float moveSpeed = MathF.Max(1.0f, baseConfig.MoveSpeed * bootsMoveMult * (1.0f + movePct / 100.0f));
-        float turnSpeed = MathF.Max(1.0f, baseConfig.TurnSpeed * bootsTurnMult);
+        float flatHpPool = baseConfig.MaxHp + armorFlatHp + Sum(modifiers, StatType.MaxHpFlat, ModifierOp.Flat);
+        float maxHpPct = Sum(modifiers, StatType.MaxHpPercent, ModifierOp.PercentAdd);
+        int maxHp = Math.Max(1, Mathf.RoundToInt(flatHpPool * (1.0f + maxHpPct / 100.0f)));
 
-        return new AggregatedPlayerStats(maxHp, moveSpeed, turnSpeed, weapon, defense);
+        float movePct = Sum(modifiers, StatType.MoveSpeedPercent, ModifierOp.PercentAdd);
+        float moveSpeed = MathF.Max(1.0f, (baseConfig.MoveSpeed + armorFlatMove) * (1.0f + movePct / 100.0f));
+        float turnSpeed = MathF.Max(1.0f, baseConfig.TurnSpeed + armorFlatTurn);
+        float veilRegenPerSec = MathF.Max(0.0f, ArmorDataLoader.Get().Formulas.VeilRechargeFlatPerSecond + armorVeilRegen);
+
+        return new AggregatedPlayerStats(maxHp, moveSpeed, turnSpeed, veilRegenPerSec, weapon, defense);
     }
 
     private static EffectiveWeaponStats ComputeWeaponStats(
@@ -122,7 +133,10 @@ public static class PlayerStatsAggregator
         int finalMax = Math.Max(finalMin, Mathf.RoundToInt((maxDmg + flatPhys) * physMult));
 
         float asPct = Sum(modifiers, StatType.AttackSpeedPercent, ModifierOp.PercentAdd);
-        float finalAs = MathF.Max(0.1f, attackSpeed * (1.0f + asPct / 100.0f));
+        float baseAsMult = MathF.Max(0.1f, fallback.AttackSpeed) * (1.0f + asPct / 100.0f);
+        float finalAs = mainInst == null || mainDef == null
+            ? MathF.Max(0.1f, baseAsMult)
+            : MathF.Max(0.1f, baseAsMult * attackSpeed);
 
         float finalCritChance = Math.Clamp(critChance + Sum(modifiers, StatType.CritChanceFlat, ModifierOp.Flat), 0.0f, 100.0f);
         float finalCritDamage = MathF.Max(100.0f, critDamage + Sum(modifiers, StatType.CritDamageFlat, ModifierOp.Flat));
@@ -137,7 +151,7 @@ public static class PlayerStatsAggregator
         int totalEvasion = 0;
         int totalVeil = 0;
 
-        foreach (EquipmentSlotType slot in new[] { EquipmentSlotType.Helmet, EquipmentSlotType.Chest, EquipmentSlotType.Gloves, EquipmentSlotType.Boots })
+        foreach (EquipmentSlotType slot in new[] { EquipmentSlotType.Helmet, EquipmentSlotType.Chest, EquipmentSlotType.Pants, EquipmentSlotType.Gloves, EquipmentSlotType.Boots })
         {
             EquipmentInstance? piece = profile.GetEquipped(slot);
             if (piece == null) continue;
@@ -169,6 +183,11 @@ public static class PlayerStatsAggregator
                 AffixInstance inst = eq.Affixes[i];
                 AffixDefinition? def = affixDb.FindById(inst.AffixId);
                 if (def == null) continue;
+                // Local weapon affixes are applied directly inside EquipmentInstance.ComputeScaledWeaponStats().
+                if (def.StatType is StatType.LocalWeaponDamageFlat or StatType.LocalWeaponAttackSpeedPercent)
+                {
+                    continue;
+                }
                 output.Add(new StatModifier(def.StatType, def.ModifierOp, inst.Value, $"Affix:{eq.InstanceId}:{def.Id}"));
             }
         }

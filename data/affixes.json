@@ -1,58 +1,79 @@
 {
-  "schemaVersion": 1,
-  "rollingEnabled": false,
+  "schemaVersion": 2,
+  "rollingEnabled": true,
+  "rerollCostGoldByMaterial": {
+	"copper": 4,
+	"bronze": 8,
+	"iron": 15,
+	"steel": 25
+  },
+  "armorSlotMultipliers": {
+	"Chest": 1.0,
+	"Pants": 0.8,
+	"Helmet": 0.6,
+	"Boots": 0.5,
+	"Gloves": 0.45
+  },
   "affixes": [
-    {
-      "id": "placeholder_flat_damage",
-      "displayName": "Sharpness (Placeholder)",
-      "statType": "PhysicalDamageFlat",
-      "modifierOp": "Flat",
-      "eligibleCategories": ["Weapon"],
-      "tiers": [
-        { "tier": 1, "minValue": 1.0, "maxValue": 2.0 },
-        { "tier": 2, "minValue": 2.0, "maxValue": 4.0 },
-        { "tier": 3, "minValue": 4.0, "maxValue": 7.0 },
-        { "tier": 4, "minValue": 7.0, "maxValue": 11.0 }
-      ]
-    },
-    {
-      "id": "placeholder_attack_speed",
-      "displayName": "Alacrity (Placeholder)",
-      "statType": "AttackSpeedPercent",
-      "modifierOp": "PercentAdd",
-      "eligibleCategories": ["Weapon"],
-      "tiers": [
-        { "tier": 1, "minValue": 3.0, "maxValue": 5.0 },
-        { "tier": 2, "minValue": 6.0, "maxValue": 9.0 },
-        { "tier": 3, "minValue": 10.0, "maxValue": 14.0 },
-        { "tier": 4, "minValue": 15.0, "maxValue": 20.0 }
-      ]
-    },
-    {
-      "id": "placeholder_flat_armor",
-      "displayName": "Reinforced (Placeholder)",
-      "statType": "ArmorFlat",
-      "modifierOp": "Flat",
-      "eligibleCategories": ["Armor", "Shield"],
-      "tiers": [
-        { "tier": 1, "minValue": 6.0, "maxValue": 12.0 },
-        { "tier": 2, "minValue": 13.0, "maxValue": 22.0 },
-        { "tier": 3, "minValue": 23.0, "maxValue": 36.0 },
-        { "tier": 4, "minValue": 37.0, "maxValue": 55.0 }
-      ]
-    },
-    {
-      "id": "placeholder_max_hp",
-      "displayName": "Vitality (Placeholder)",
-      "statType": "MaxHpFlat",
-      "modifierOp": "Flat",
-      "eligibleCategories": ["Armor", "Shield"],
-      "tiers": [
-        { "tier": 1, "minValue": 8.0, "maxValue": 15.0 },
-        { "tier": 2, "minValue": 16.0, "maxValue": 26.0 },
-        { "tier": 3, "minValue": 27.0, "maxValue": 40.0 },
-        { "tier": 4, "minValue": 41.0, "maxValue": 60.0 }
-      ]
-    }
+	{
+	  "id": "weapon_gear_attack_speed_pct",
+	  "displayName": "Gear Attack Speed",
+	  "statType": "LocalWeaponAttackSpeedPercent",
+	  "modifierOp": "PercentAdd",
+	  "isInteger": false,
+	  "scaleByArmorSlot": false,
+	  "eligibleTags": ["Weapon"],
+	  "tiers": [
+		{ "tier": 1, "minValue": 5.0, "maxValue": 5.5 },
+		{ "tier": 2, "minValue": 5.5, "maxValue": 6.0 },
+		{ "tier": 3, "minValue": 6.0, "maxValue": 6.5 },
+		{ "tier": 4, "minValue": 6.5, "maxValue": 7.0 }
+	  ]
+	},
+	{
+	  "id": "onehand_gear_attack_damage",
+	  "displayName": "Gear Attack Damage",
+	  "statType": "LocalWeaponDamageFlat",
+	  "modifierOp": "Flat",
+	  "isInteger": true,
+	  "scaleByArmorSlot": false,
+	  "eligibleTags": ["OneHanded"],
+	  "tiers": [
+		{ "tier": 1, "minValue": 5.0, "maxValue": 6.0 },
+		{ "tier": 2, "minValue": 6.0, "maxValue": 7.0 },
+		{ "tier": 3, "minValue": 8.0, "maxValue": 9.0 },
+		{ "tier": 4, "minValue": 9.0, "maxValue": 10.0 }
+	  ]
+	},
+	{
+	  "id": "armor_flat_hp",
+	  "displayName": "Max Health",
+	  "statType": "MaxHpFlat",
+	  "modifierOp": "Flat",
+	  "isInteger": true,
+	  "scaleByArmorSlot": true,
+	  "eligibleTags": ["Armor"],
+	  "tiers": [
+		{ "tier": 1, "minValue": 5.0, "maxValue": 8.0 },
+		{ "tier": 2, "minValue": 9.0, "maxValue": 12.0 },
+		{ "tier": 3, "minValue": 13.0, "maxValue": 16.0 },
+		{ "tier": 4, "minValue": 17.0, "maxValue": 20.0 }
+	  ]
+	},
+	{
+	  "id": "armor_max_hp_pct",
+	  "displayName": "Max Health",
+	  "statType": "MaxHpPercent",
+	  "modifierOp": "PercentAdd",
+	  "isInteger": false,
+	  "scaleByArmorSlot": true,
+	  "eligibleTags": ["Armor"],
+	  "tiers": [
+		{ "tier": 1, "minValue": 3.0, "maxValue": 3.7 },
+		{ "tier": 2, "minValue": 3.8, "maxValue": 4.5 },
+		{ "tier": 3, "minValue": 4.6, "maxValue": 5.2 },
+		{ "tier": 4, "minValue": 5.3, "maxValue": 6.0 }
+	  ]
+	}
   ]
 }

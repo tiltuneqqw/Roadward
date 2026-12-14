@@ -10,9 +10,29 @@ public partial class MobPack : Node3D
     public int PackIndex { get; private set; }
     public string PackName { get; private set; } = string.Empty;
     public bool IsBossPack { get; private set; }
+    public bool IsAggroed { get; private set; }
     public Vector3 CenterPosition => GlobalPosition;
+    public IReadOnlyList<Enemy> Members => _members;
 
     private readonly List<Enemy> _members = new();
+
+    public void TriggerPackAggro()
+    {
+        if (IsAggroed)
+        {
+            return;
+        }
+
+        IsAggroed = true;
+        for (int i = 0; i < _members.Count; i++)
+        {
+            Enemy member = _members[i];
+            if (IsInstanceValid(member) && member.IsAlive)
+            {
+                member.OnPackAggroed();
+            }
+        }
+    }
 
     public bool IsCleared
     {
@@ -85,7 +105,7 @@ public partial class MobPack : Node3D
             Vector3 localOffset = ComputeSpawnOffset(i, spawnList.Count);
             int mobLevel = ComputeMobLevel(runContext.MapLevel, mobTemplate.Rarity);
 
-            Enemy enemy = Enemy.CreatePlaceholder(mobTemplate, mobLevel, runContext);
+            Enemy enemy = Enemy.CreatePlaceholder(mobTemplate, mobLevel, runContext, this);
             enemy.Name = $"{mobTemplate.Id}_{i + 1}";
             enemy.Position = localOffset;
             AddChild(enemy);

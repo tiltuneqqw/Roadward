@@ -20,8 +20,37 @@ public enum EquipmentSlotType
     OffHand,
     Helmet,
     Chest,
+    Pants,
     Gloves,
     Boots
+}
+
+public static class ItemTags
+{
+    public const string Weapon = "Weapon";
+    public const string Armor = "Armor";
+    public const string OneHanded = "OneHanded";
+    public const string TwoHanded = "TwoHanded";
+    public const string OffHand = "OffHand";
+    public const string Melee = "Melee";
+    public const string Ranged = "Ranged";
+    public const string Magic = "Magic";
+    public const string Sword = "Sword";
+    public const string Axe = "Axe";
+    public const string Dagger = "Dagger";
+    public const string Shield = "Shield";
+    public const string Bow = "Bow";
+    public const string Quiver = "Quiver";
+    public const string Staff = "Staff";
+    public const string Quarterstaff = "Quarterstaff";
+    public const string Helmet = "Helmet";
+    public const string Chest = "Chest";
+    public const string Pants = "Pants";
+    public const string Gloves = "Gloves";
+    public const string Boots = "Boots";
+    public const string Plate = "Plate";
+    public const string Leather = "Leather";
+    public const string Phantom = "Phantom";
 }
 
 public sealed class EquipmentInstance
@@ -50,16 +79,18 @@ public sealed class EquipmentInstance
     public static EquipmentInstance Create(string baseItemId, EquipmentKind kind, string? materialTierId = null)
     {
         MaterialTierDefinition tier = MaterialDataLoader.Get().GetOrDefault(materialTierId);
-        return new EquipmentInstance
+        var instance = new EquipmentInstance
         {
             InstanceId = Guid.NewGuid().ToString("N"),
             BaseItemId = baseItemId,
             Kind = kind,
             MaterialTierId = tier.Id,
             UpgradeStrikes = 0,
-            UnlockedAffixSlots = tier.AffixSlots,
+            UnlockedAffixSlots = 0,
             Affixes = new List<AffixInstance>()
         };
+        instance.UnlockedAffixSlots = AffixSlotConfigLoader.Get().ResolveSlotCount(instance, tier.Id);
+        return instance;
     }
 
     public MaterialTierDefinition GetMaterialTier()
@@ -75,6 +106,50 @@ public sealed class EquipmentInstance
     public ArmorDefinition? GetArmorDef()
     {
         return Kind == EquipmentKind.Armor ? ArmorDataLoader.Get().FindById(BaseItemId) : null;
+    }
+
+    public IReadOnlyList<string> GetTags()
+    {
+        if (Kind == EquipmentKind.Weapon)
+        {
+            return GetWeaponDef()?.Tags ?? (IReadOnlyList<string>)Array.Empty<string>();
+        }
+
+        return GetArmorDef()?.Tags ?? (IReadOnlyList<string>)Array.Empty<string>();
+    }
+
+    public bool HasTag(string tag)
+    {
+        IReadOnlyList<string> tags = GetTags();
+        for (int i = 0; i < tags.Count; i++)
+        {
+            if (string.Equals(tags[i], tag, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool HasAnyTag(IReadOnlyList<string>? requiredTags)
+    {
+        if (requiredTags == null || requiredTags.Count == 0) return false;
+        for (int i = 0; i < requiredTags.Count; i++)
+        {
+            if (HasTag(requiredTags[i])) return true;
+        }
+        return false;
+    }
+
+    public bool HasAllTags(IReadOnlyList<string>? requiredTags)
+    {
+        if (requiredTags == null || requiredTags.Count == 0) return false;
+        for (int i = 0; i < requiredTags.Count; i++)
+        {
+            if (!HasTag(requiredTags[i])) return false;
+        }
+        return true;
     }
 
     public string GetDisplayName()
@@ -104,13 +179,14 @@ public sealed class EquipmentInstance
         {
             ArmorSlot.Helmet => "HLM",
             ArmorSlot.Chest => "CHS",
+            ArmorSlot.Pants => "PNT",
             ArmorSlot.Gloves => "GLV",
             ArmorSlot.Boots => "BTS",
             _ => "ARM"
         };
     }
 
-    public EffectiveWeaponStats ComputeScaledWeaponStats(MaterialTierDefinition? tierOverride = null)
+    public EffectiveWeaponStats ComputeScaledWeaponStats(MaterialTierDefinition? tierOverride = null, bool includeLocalAffixes = true)
     {
         WeaponDefinition? def = GetWeaponDef();
         if (def == null)
@@ -120,9 +196,33 @@ public sealed class EquipmentInstance
 
         MaterialTierDefinition tier = tierOverride ?? GetMaterialTier();
         float dmgMult = tier.GetStatMultiplier(MaterialStatKeys.Damage);
-        int minDmg = def.BaseMinDamage > 0 ? Math.Max(1, Mathf.RoundToInt(def.BaseMinDamage * dmgMult)) : 0;
-        int maxDmg = def.BaseMaxDamage > 0 ? Math.Max(minDmg, Mathf.RoundToInt(def.BaseMaxDamage * dmgMult)) : 0;
-        float attackSpeed = def.AttackSpeedBase > 0.0f ? def.AttackSpeedBase * tier.GetStatMultiplier(MaterialStatKeys.AttackSpeed) : 0.0f;
+        int baseMin = def.BaseMinDamage > 0 ? Math.Max(1, Mathf.RoundToInt(def.BaseMinDamage * dmgMult)) : 0;
+        int baseMax = def.BaseMaxDamage > 0 ? Math.Max(baseMin, Mathf.RoundToInt(def.BaseMaxDamage * dmgMult)) : 0;
+        float baseAs = def.AttackSpeedBase > 0.0f ? def.AttackSpeedBase * tier.GetStatMultiplier(MaterialStatKeys.AttackSpeed) : 0.0f;
+
+        int localFlatDmg = 0;
+        float localAsPct = 0.0f;
+        if (includeLocalAffixes && Affixes.Count > 0)
+        {
+            AffixDatabase affixDb = AffixDataLoader.Get();
+            for (int i = 0; i < Affixes.Count; i++)
+            {
+                AffixDefinition? affixDef = affixDb.FindById(Affixes[i].AffixId);
+                if (affixDef == null) continue;
+                if (affixDef.StatType == StatType.LocalWeaponDamageFlat)
+                {
+                    localFlatDmg += Mathf.RoundToInt(Affixes[i].Value);
+                }
+                else if (affixDef.StatType == StatType.LocalWeaponAttackSpeedPercent)
+                {
+                    localAsPct += Affixes[i].Value;
+                }
+            }
+        }
+
+        int minDmg = baseMin > 0 || localFlatDmg > 0 ? Math.Max(1, baseMin + localFlatDmg) : 0;
+        int maxDmg = baseMax > 0 || localFlatDmg > 0 ? Math.Max(minDmg, baseMax + localFlatDmg) : 0;
+        float attackSpeed = baseAs > 0.0f ? baseAs * (1.0f + localAsPct / 100.0f) : 0.0f;
         float critChance = def.BaseCritChance > 0.0f ? def.BaseCritChance * tier.GetStatMultiplier(MaterialStatKeys.CritChance) : 0.0f;
         float critDamage = def.BaseCritDamage > 0.0f ? def.BaseCritDamage * tier.GetStatMultiplier(MaterialStatKeys.CritDamage) : 0.0f;
         float block = def.BlockChancePercent > 0.0f ? def.BlockChancePercent * tier.GetStatMultiplier(MaterialStatKeys.BlockChance) : 0.0f;
@@ -146,18 +246,20 @@ public sealed class EquipmentInstance
         return (armor, evasion, veil);
     }
 
-    public (float MoveSpeedMultiplier, float TurnSpeedMultiplier) ComputeScaledMobilityStats(MaterialTierDefinition? tierOverride = null)
+    public (int FlatHp, float FlatMoveSpeed, float FlatTurnSpeed, float VeilRegenPerSec) ComputeScaledArmorBonusStats(MaterialTierDefinition? tierOverride = null)
     {
         ArmorDefinition? def = GetArmorDef();
-        if (def == null || def.Slot != ArmorSlot.Boots)
+        if (def == null)
         {
-            return (1.0f, 1.0f);
+            return (0, 0.0f, 0.0f, 0.0f);
         }
 
         MaterialTierDefinition tier = tierOverride ?? GetMaterialTier();
-        float moveMult = def.MoveSpeedBonus > 0.0f ? def.MoveSpeedBonus * tier.GetStatMultiplier(MaterialStatKeys.MoveSpeed) : 1.0f;
-        float turnMult = def.TurnSpeedBonus > 0.0f ? def.TurnSpeedBonus * tier.GetStatMultiplier(MaterialStatKeys.TurnSpeed) : 1.0f;
-        return (moveMult, turnMult);
+        int flatHp = def.FlatHp > 0 ? Math.Max(1, Mathf.RoundToInt(def.FlatHp * tier.GetStatMultiplier(MaterialStatKeys.Hp))) : 0;
+        float flatMove = def.FlatMoveSpeed > 0.0f ? def.FlatMoveSpeed * tier.GetStatMultiplier(MaterialStatKeys.MoveSpeed) : 0.0f;
+        float flatTurn = def.FlatTurnSpeed > 0.0f ? def.FlatTurnSpeed * tier.GetStatMultiplier(MaterialStatKeys.TurnSpeed) : 0.0f;
+        float veilRegen = def.FlatVeilRegen > 0.0f ? def.FlatVeilRegen * tier.GetStatMultiplier(MaterialStatKeys.VeilRegen) : 0.0f;
+        return (flatHp, flatMove, flatTurn, veilRegen);
     }
 
     public EquipmentSlotType GetPreferredEquipSlot()
@@ -173,6 +275,7 @@ public sealed class EquipmentInstance
         {
             ArmorSlot.Helmet => EquipmentSlotType.Helmet,
             ArmorSlot.Chest => EquipmentSlotType.Chest,
+            ArmorSlot.Pants => EquipmentSlotType.Pants,
             ArmorSlot.Gloves => EquipmentSlotType.Gloves,
             ArmorSlot.Boots => EquipmentSlotType.Boots,
             _ => EquipmentSlotType.Chest

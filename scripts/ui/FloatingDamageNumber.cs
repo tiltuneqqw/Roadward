@@ -10,18 +10,52 @@ public partial class FloatingDamageNumber : Label3D
     private float _elapsed;
     private Vector3 _driftVelocity;
 
-    public static FloatingDamageNumber Spawn(Node parent, Vector3 worldPosition, int damage)
+    public static FloatingDamageNumber Spawn(
+        Node parent,
+        Vector3 worldPosition,
+        int damage,
+        bool isCrit = false,
+        string? source = null)
+    {
+        string valueText = isCrit ? $"-{damage}!" : $"-{damage}";
+        string displayText = string.IsNullOrEmpty(source) ? valueText : $"{valueText} ({source})";
+
+        var label = new FloatingDamageNumber
+        {
+            Text = displayText,
+            FontSize = isCrit ? 62 : 48,
+            OutlineSize = isCrit ? 14 : 12,
+            Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
+            NoDepthTest = true,
+            Modulate = isCrit
+                ? new Color(1.0f, 0.55f, 0.15f, 1.0f)
+                : new Color(1.0f, 0.90f, 0.30f, 1.0f),
+            OutlineModulate = new Color(0.10f, 0.05f, 0.05f, 1.0f),
+            PixelSize = 0.012f
+        };
+
+        parent.AddChild(label);
+        label.GlobalPosition = worldPosition;
+        return label;
+    }
+
+    public static FloatingDamageNumber SpawnText(
+        Node parent,
+        Vector3 worldPosition,
+        string text,
+        Color color,
+        int fontSize = 42)
     {
         var label = new FloatingDamageNumber
         {
-            Text = $"-{damage}",
-            FontSize = 48,
-            OutlineSize = 12,
+            Text = text,
+            FontSize = fontSize,
+            OutlineSize = 11,
             Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
             NoDepthTest = true,
-            Modulate = new Color(1.0f, 0.90f, 0.30f, 1.0f),
-            OutlineModulate = new Color(0.10f, 0.05f, 0.05f, 1.0f),
-            PixelSize = 0.012f
+            Modulate = color,
+            OutlineModulate = new Color(0.08f, 0.05f, 0.06f, 1.0f),
+            PixelSize = 0.0115f
         };
 
         parent.AddChild(label);

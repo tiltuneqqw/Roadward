@@ -1,0 +1,56 @@
+{
+  "currencies": [
+    {
+      "id": "upgrade_currency_copper",
+      "displayName": "Upgrade Currency Copper",
+      "shortLabel": "UPG Copper",
+      "targetTierId": "copper",
+      "colorHex": "#D9824B",
+      "description": "Used in the Forge to hammer-upgrade gear to Copper tier.",
+      "maxStack": 999,
+      "minLevel": 1,
+      "maxLevel": 5,
+      "minMobRarity": "Magic",
+      "baseDropChance": 0.025
+    },
+    {
+      "id": "upgrade_currency_bronze",
+      "displayName": "Upgrade Currency Bronze",
+      "shortLabel": "UPG Bronze",
+      "targetTierId": "bronze",
+      "colorHex": "#C99A4E",
+      "description": "Used in the Forge to hammer-upgrade gear to Bronze tier.",
+      "maxStack": 999,
+      "minLevel": 6,
+      "maxLevel": 10,
+      "minMobRarity": "Magic",
+      "baseDropChance": 0.018
+    },
+    {
+      "id": "upgrade_currency_iron",
+      "displayName": "Upgrade Currency Iron",
+      "shortLabel": "UPG Iron",
+      "targetTierId": "iron",
+      "colorHex": "#B8C4CE",
+      "description": "Used in the Forge to hammer-upgrade gear to Iron tier.",
+      "maxStack": 999,
+      "minLevel": 11,
+      "maxLevel": 15,
+      "minMobRarity": "Rare",
+      "baseDropChance": 0.014
+    },
+    {
+      "id": "upgrade_currency_steel",
+      "displayName": "Upgrade Currency Steel",
+      "shortLabel": "UPG Steel",
+      "targetTierId": "steel",
+      "colorHex": "#78C2E8",
+      "description": "Used in the Forge to hammer-upgrade gear to Steel tier.",
+      "maxStack": 999,
+      "minLevel": 16,
+      "maxLevel": 0,
+      "minMobRarity": "Rare",
+      "baseDropChance": 0.010
+    }
+  ]
+}

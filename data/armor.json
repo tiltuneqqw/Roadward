@@ -12,6 +12,7 @@
   "startingArmor": {
 	"chestId": "",
 	"helmetId": "",
+	"pantsId": "",
 	"glovesId": "",
 	"bootsId": ""
   },
@@ -22,9 +23,11 @@
 	  "craftableInForge": true,
 	  "slot": "Helmet",
 	  "defenseType": "Armor",
+	  "tags": ["Armor", "Helmet", "Plate"],
 	  "flatArmor": 16,
 	  "flatEvasion": 0,
-	  "flatPhantomVeil": 0
+	  "flatPhantomVeil": 0,
+	  "flatHp": 10
 	},
 	{
 	  "id": "plate_chest",
@@ -32,9 +35,23 @@
 	  "craftableInForge": true,
 	  "slot": "Chest",
 	  "defenseType": "Armor",
+	  "tags": ["Armor", "Chest", "Plate"],
 	  "flatArmor": 28,
 	  "flatEvasion": 0,
-	  "flatPhantomVeil": 0
+	  "flatPhantomVeil": 0,
+	  "flatHp": 20
+	},
+	{
+	  "id": "plate_pants",
+	  "displayName": "Legplates",
+	  "craftableInForge": true,
+	  "slot": "Pants",
+	  "defenseType": "Armor",
+	  "tags": ["Armor", "Pants", "Plate"],
+	  "flatArmor": 22,
+	  "flatEvasion": 0,
+	  "flatPhantomVeil": 0,
+	  "flatHp": 15
 	},
 	{
 	  "id": "plate_gloves",
@@ -42,9 +59,11 @@
 	  "craftableInForge": true,
 	  "slot": "Gloves",
 	  "defenseType": "Armor",
+	  "tags": ["Armor", "Gloves", "Plate"],
 	  "flatArmor": 11,
 	  "flatEvasion": 0,
-	  "flatPhantomVeil": 0
+	  "flatPhantomVeil": 0,
+	  "flatHp": 8
 	},
 	{
 	  "id": "plate_boots",
@@ -52,11 +71,11 @@
 	  "craftableInForge": true,
 	  "slot": "Boots",
 	  "defenseType": "Armor",
+	  "tags": ["Armor", "Boots", "Plate"],
 	  "flatArmor": 13,
 	  "flatEvasion": 0,
 	  "flatPhantomVeil": 0,
-	  "moveSpeedBonus": 1.0,
-	  "turnSpeedBonus": 1.0
+	  "flatHp": 8
 	},
 	{
 	  "id": "leather_helmet",
@@ -64,9 +83,12 @@
 	  "craftableInForge": false,
 	  "slot": "Helmet",
 	  "defenseType": "Evasion",
+	  "tags": ["Armor", "Helmet", "Leather"],
 	  "flatArmor": 0,
 	  "flatEvasion": 18,
-	  "flatPhantomVeil": 0
+	  "flatPhantomVeil": 0,
+	  "flatMoveSpeed": 1.0,
+	  "flatTurnSpeed": 1.0
 	},
 	{
 	  "id": "leather_chest",
@@ -74,9 +96,25 @@
 	  "craftableInForge": false,
 	  "slot": "Chest",
 	  "defenseType": "Evasion",
+	  "tags": ["Armor", "Chest", "Leather"],
 	  "flatArmor": 0,
 	  "flatEvasion": 32,
-	  "flatPhantomVeil": 0
+	  "flatPhantomVeil": 0,
+	  "flatMoveSpeed": 0.0,
+	  "flatTurnSpeed": 0.0
+	},
+	{
+	  "id": "leather_pants",
+	  "displayName": "Leggings",
+	  "craftableInForge": false,
+	  "slot": "Pants",
+	  "defenseType": "Evasion",
+	  "tags": ["Armor", "Pants", "Leather"],
+	  "flatArmor": 0,
+	  "flatEvasion": 25,
+	  "flatPhantomVeil": 0,
+	  "flatMoveSpeed": 0.5,
+	  "flatTurnSpeed": 0.5
 	},
 	{
 	  "id": "leather_gloves",
@@ -84,9 +122,12 @@
 	  "craftableInForge": false,
 	  "slot": "Gloves",
 	  "defenseType": "Evasion",
+	  "tags": ["Armor", "Gloves", "Leather"],
 	  "flatArmor": 0,
 	  "flatEvasion": 13,
-	  "flatPhantomVeil": 0
+	  "flatPhantomVeil": 0,
+	  "flatMoveSpeed": 1.0,
+	  "flatTurnSpeed": 1.0
 	},
 	{
 	  "id": "leather_boots",
@@ -94,11 +135,12 @@
 	  "craftableInForge": false,
 	  "slot": "Boots",
 	  "defenseType": "Evasion",
+	  "tags": ["Armor", "Boots", "Leather"],
 	  "flatArmor": 0,
 	  "flatEvasion": 15,
 	  "flatPhantomVeil": 0,
-	  "moveSpeedBonus": 1.15,
-	  "turnSpeedBonus": 1.15
+	  "flatMoveSpeed": 3.0,
+	  "flatTurnSpeed": 3.0
 	},
 	{
 	  "id": "phantom_helmet",
@@ -106,9 +148,11 @@
 	  "craftableInForge": false,
 	  "slot": "Helmet",
 	  "defenseType": "PhantomVeil",
+	  "tags": ["Armor", "Helmet", "Phantom"],
 	  "flatArmor": 0,
 	  "flatEvasion": 0,
-	  "flatPhantomVeil": 12
+	  "flatPhantomVeil": 12,
+	  "flatVeilRegen": 0.8
 	},
 	{
 	  "id": "phantom_chest",
@@ -116,9 +160,23 @@
 	  "craftableInForge": false,
 	  "slot": "Chest",
 	  "defenseType": "PhantomVeil",
+	  "tags": ["Armor", "Chest", "Phantom"],
 	  "flatArmor": 0,
 	  "flatEvasion": 0,
-	  "flatPhantomVeil": 22
+	  "flatPhantomVeil": 22,
+	  "flatVeilRegen": 1.6
+	},
+	{
+	  "id": "phantom_pants",
+	  "displayName": "Trousers",
+	  "craftableInForge": false,
+	  "slot": "Pants",
+	  "defenseType": "PhantomVeil",
+	  "tags": ["Armor", "Pants", "Phantom"],
+	  "flatArmor": 0,
+	  "flatEvasion": 0,
+	  "flatPhantomVeil": 17,
+	  "flatVeilRegen": 1.2
 	},
 	{
 	  "id": "phantom_gloves",
@@ -126,9 +184,11 @@
 	  "craftableInForge": false,
 	  "slot": "Gloves",
 	  "defenseType": "PhantomVeil",
+	  "tags": ["Armor", "Gloves", "Phantom"],
 	  "flatArmor": 0,
 	  "flatEvasion": 0,
-	  "flatPhantomVeil": 8
+	  "flatPhantomVeil": 8,
+	  "flatVeilRegen": 0.6
 	},
 	{
 	  "id": "phantom_boots",
@@ -136,11 +196,11 @@
 	  "craftableInForge": false,
 	  "slot": "Boots",
 	  "defenseType": "PhantomVeil",
+	  "tags": ["Armor", "Boots", "Phantom"],
 	  "flatArmor": 0,
 	  "flatEvasion": 0,
 	  "flatPhantomVeil": 10,
-	  "moveSpeedBonus": 1.08,
-	  "turnSpeedBonus": 1.08
+	  "flatVeilRegen": 0.8
 	}
   ]
 }

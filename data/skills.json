@@ -1,0 +1,124 @@
+{
+  "globalSkillDelaySeconds": 0.5,
+  "skills": [
+	{
+	  "kind": "leap",
+	  "id": "leap",
+	  "displayName": "Leap",
+	  "priority": 10,
+	  "types": ["Physical", "Movement"],
+	  "damageMultiplier": 1.5,
+	  "cooldown": 7.0,
+	  "radius": 4.0,
+	  "leapDuration": 0.42,
+	  "leapArcHeight": 2.4,
+	  "weaponRequirements": ["OneHandAxe", "TwoHandAxe"],
+	  "activationConditions": {
+		"minRange": 4.0,
+		"maxRange": 7.0
+	  }
+	},
+	{
+	  "kind": "shield_charge",
+	  "id": "shield_charge",
+	  "displayName": "Shield Charge",
+	  "priority": 15,
+	  "types": ["Physical", "Movement"],
+	  "damageMultiplier": 2.0,
+	  "splashDamageMultiplier": 1.5,
+	  "cooldown": 4.0,
+	  "radius": 3,
+	  "coneAngleDeg": 180.0,
+	  "chargeSpeedMultiplier": 2.4,
+	  "weaponRequirements": ["Shield"],
+	  "activationConditions": {
+		"minRange": 3.0,
+		"maxRange": 6.0
+	  }
+	},
+	{
+	  "kind": "stab",
+	  "id": "stab",
+	  "displayName": "Stab",
+	  "priority": 20,
+	  "types": ["Physical", "Movement"],
+	  "damageMultiplier": 2.25,
+	  "cooldown": 6.0,
+	  "radius": 1.0,
+	  "windupSeconds": 0.5,
+	  "dashDuration": 0.5,
+	  "weaponRequirements": ["OneHandNoShield"],
+	  "activationConditions": {
+		"minRange": 4.0,
+		"maxRange": 6.0
+	  }
+	},
+	{
+	  "kind": "spin",
+	  "id": "whirlwind",
+	  "displayName": "Whirlwind",
+	  "priority": 30,
+	  "types": ["Physical"],
+	  "damageMultiplier": 1.5,
+	  "cooldown": 9.0,
+	  "radius": 3.0,
+	  "spinCount": 2,
+	  "spinDuration": 0.34,
+	  "weaponRequirements": ["TwoHandSword"],
+	  "activationConditions": {
+		"minRange": 0.0,
+		"maxRange": 3.0,
+		"minTargetsByRarity": {
+		  "Normal": 3,
+		  "Magic": 2,
+		  "Rare": 1,
+		  "Boss": 1
+		}
+	  }
+	},
+	{
+	  "kind": "shield_bash",
+	  "id": "shield_bash",
+	  "displayName": "Shield Bash",
+	  "priority": 35,
+	  "types": ["Physical"],
+	  "damageMultiplier": 1.5,
+	  "cooldown": 5.0,
+	  "radius": 3,
+	  "coneAngleDeg": 100.0,
+	  "weaponRequirements": ["Shield"],
+	  "activationConditions": {
+		"minRange": 0.0,
+		"maxRange": 1.0,
+		"minTargetsByRarity": {
+		  "Normal": 3,
+		  "Magic": 2,
+		  "Rare": 1,
+		  "Boss": 1
+		}
+	  }
+	},
+	{
+	  "kind": "cleave",
+	  "id": "cleave",
+	  "displayName": "Cleave",
+	  "priority": 40,
+	  "types": ["Physical"],
+	  "damageMultiplier": 2.0,
+	  "cooldown": 7.0,
+	  "radius": 3.0,
+	  "coneAngleDeg": 180.0,
+	  "weaponRequirements": ["DualOneHandSword", "TwoHandSword"],
+	  "activationConditions": {
+		"minRange": 0.0,
+		"maxRange": 3.0,
+		"minTargetsByRarity": {
+		  "Normal": 3,
+		  "Magic": 2,
+		  "Rare": 1,
+		  "Boss": 1
+		}
+	  }
+	}
+  ]
+}

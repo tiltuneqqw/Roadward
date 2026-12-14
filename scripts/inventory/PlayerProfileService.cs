@@ -85,17 +85,48 @@ public static class PlayerProfileService
         return added;
     }
 
+    public static int GrantUpgradeCurrency(string currencyId, int amount)
+    {
+        int added = Profile.Backpack.AddUpgradeCurrency(currencyId, amount);
+        if (added > 0)
+        {
+            SaveAndNotify();
+        }
+        return added;
+    }
+
+    public static bool UnlockUpToLevel(int level)
+    {
+        if (level <= Profile.MaxUnlockedLevel)
+        {
+            return false;
+        }
+
+        Profile.MaxUnlockedLevel = level;
+        SaveAndNotify();
+        return true;
+    }
+
     private static PlayerProfile CreateDefaultVerticalSliceProfile()
     {
         var profile = new PlayerProfile();
         profile.EnsureInitialized();
 
-        // Starter gear: free Wooden Sword + Wooden Shield, no armor (armor starts at Copper via Forge), 0 currency.
-        string starterTier = MaterialDataLoader.Get().DefaultTierId;
-        WeaponDatabase weaponDb = WeaponDataLoader.Get();
+        // Starter loadout: free Wooden Sword + Wooden Shield + full Copper Plate armor set (future NPC/tutorial grant), 0 Gold.
+        MaterialDatabase matDb = MaterialDataLoader.Get();
+        string weaponTier = matDb.DefaultTierId;
+        string armorTier = matDb.GetBaseCraftTier().Id;
 
-        EquipStarterWeapon(profile, weaponDb, weaponDb.StartingEquipment.MainHandId, EquipmentSlotType.MainHand, starterTier);
-        EquipStarterWeapon(profile, weaponDb, weaponDb.StartingEquipment.OffHandId, EquipmentSlotType.OffHand, starterTier);
+        WeaponDatabase weaponDb = WeaponDataLoader.Get();
+        EquipStarterWeapon(profile, weaponDb, weaponDb.StartingEquipment.MainHandId, EquipmentSlotType.MainHand, weaponTier);
+        EquipStarterWeapon(profile, weaponDb, weaponDb.StartingEquipment.OffHandId, EquipmentSlotType.OffHand, weaponTier);
+
+        ArmorDatabase armorDb = ArmorDataLoader.Get();
+        EquipStarterArmor(profile, armorDb, "plate_helmet", EquipmentSlotType.Helmet, armorTier);
+        EquipStarterArmor(profile, armorDb, "plate_chest", EquipmentSlotType.Chest, armorTier);
+        EquipStarterArmor(profile, armorDb, "plate_pants", EquipmentSlotType.Pants, armorTier);
+        EquipStarterArmor(profile, armorDb, "plate_gloves", EquipmentSlotType.Gloves, armorTier);
+        EquipStarterArmor(profile, armorDb, "plate_boots", EquipmentSlotType.Boots, armorTier);
         return profile;
     }
 
@@ -112,5 +143,20 @@ public static class PlayerProfileService
         }
 
         profile.Equipped[slot] = EquipmentInstance.Create(id, EquipmentKind.Weapon, tierId);
+    }
+
+    private static void EquipStarterArmor(
+        PlayerProfile profile,
+        ArmorDatabase db,
+        string id,
+        EquipmentSlotType slot,
+        string tierId)
+    {
+        if (string.IsNullOrWhiteSpace(id) || db.FindById(id) == null)
+        {
+            return;
+        }
+
+        profile.Equipped[slot] = EquipmentInstance.Create(id, EquipmentKind.Armor, tierId);
     }
 }

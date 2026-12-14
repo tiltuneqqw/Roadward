@@ -18,6 +18,12 @@ public sealed class CombatBalanceConfig
 
 public sealed class PlayerBalanceConfig
 {
+    [JsonPropertyName("maxHp")]
+    public int MaxHp { get; set; } = 100;
+
+    [JsonPropertyName("hpRegenPerSecond")]
+    public float HpRegenPerSecond { get; set; } = 3.0f;
+
     [JsonPropertyName("moveSpeed")]
     public float MoveSpeed { get; set; } = 5.8f;
 
@@ -28,10 +34,16 @@ public sealed class PlayerBalanceConfig
     public float AttackRange { get; set; } = 2.2f;
 
     [JsonPropertyName("attackDamage")]
-    public int AttackDamage { get; set; } = 25;
+    public int AttackDamage { get; set; } = 8;
 
-    [JsonPropertyName("attackCooldown")]
-    public float AttackCooldown { get; set; } = 0.85f;
+    [JsonPropertyName("attackSpeed")]
+    public float AttackSpeed { get; set; } = 1.0f;
+
+    [JsonPropertyName("attackWindupSeconds")]
+    public float AttackWindupSeconds { get; set; } = 0.5f;
+
+    [JsonPropertyName("attackRecoverySeconds")]
+    public float AttackRecoverySeconds { get; set; } = 0.3f;
 
     [JsonPropertyName("retargetInterval")]
     public float RetargetInterval { get; set; } = 0.25f;

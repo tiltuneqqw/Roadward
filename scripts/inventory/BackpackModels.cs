@@ -8,7 +8,8 @@ namespace LetTheDeadManTalk.Inventory;
 public enum BackpackItemType
 {
     Equipment,
-    CraftStone
+    CraftStone,
+    UpgradeCurrency
 }
 
 public sealed class BackpackSlotItem
@@ -25,6 +26,8 @@ public sealed class BackpackSlotItem
     [JsonPropertyName("quantity")]
     public int Quantity { get; set; } = 1;
 
+    public bool IsStackable => ItemType is BackpackItemType.CraftStone or BackpackItemType.UpgradeCurrency;
+
     public static BackpackSlotItem FromEquipment(EquipmentInstance eq) => new()
     {
         ItemType = BackpackItemType.Equipment,
@@ -32,10 +35,10 @@ public sealed class BackpackSlotItem
         Quantity = 1
     };
 
-    public static BackpackSlotItem FromCraftStone(string stoneId, int quantity) => new()
+    public static BackpackSlotItem FromStackItem(BackpackItemType type, string itemId, int quantity) => new()
     {
-        ItemType = BackpackItemType.CraftStone,
-        StackItemId = stoneId,
+        ItemType = type,
+        StackItemId = itemId,
         Quantity = Math.Max(1, quantity)
     };
 }
@@ -63,15 +66,8 @@ public sealed class BackpackGrid
         if (Rows <= 0) Rows = DefaultRows;
 
         int cap = Capacity;
-        while (Slots.Count < cap)
-        {
-            Slots.Add(null);
-        }
-
-        if (Slots.Count > cap)
-        {
-            Slots.RemoveRange(cap, Slots.Count - cap);
-        }
+        while (Slots.Count < cap) Slots.Add(null);
+        if (Slots.Count > cap) Slots.RemoveRange(cap, Slots.Count - cap);
     }
 
     public BackpackSlotItem? GetSlot(int index)
@@ -99,73 +95,100 @@ public sealed class BackpackGrid
 
     public int AddCraftStone(string stoneId, int quantity)
     {
-        EnsureInitialized();
-        if (string.IsNullOrWhiteSpace(stoneId) || quantity <= 0)
-        {
-            return 0;
-        }
+        int maxStack = Math.Max(1, CraftStoneDataLoader.Get().FindById(stoneId)?.MaxStack ?? 99);
+        return AddStackItem(BackpackItemType.CraftStone, stoneId, quantity, maxStack);
+    }
 
-        CraftStoneDefinition? def = CraftStoneDataLoader.Get().FindById(stoneId);
-        int maxStack = Math.Max(1, def?.MaxStack ?? 99);
+    public int AddUpgradeCurrency(string currencyId, int quantity)
+    {
+        int maxStack = Math.Max(1, UpgradeCurrencyDataLoader.Get().FindById(currencyId)?.MaxStack ?? 999);
+        return AddStackItem(BackpackItemType.UpgradeCurrency, currencyId, quantity, maxStack);
+    }
+
+    public int GetCraftStoneCount(string stoneId) => GetStackItemCount(BackpackItemType.CraftStone, stoneId);
+
+    public int GetUpgradeCurrencyCount(string currencyId) => GetStackItemCount(BackpackItemType.UpgradeCurrency, currencyId);
+
+    public bool TryConsumeCraftStone(string stoneId, int quantity) => TryConsumeStackItem(BackpackItemType.CraftStone, stoneId, quantity);
+
+    public bool TryConsumeUpgradeCurrency(string currencyId, int quantity) => TryConsumeStackItem(BackpackItemType.UpgradeCurrency, currencyId, quantity);
+
+    public int AddStackItem(BackpackItemType type, string itemId, int quantity, int maxStack)
+    {
+        EnsureInitialized();
+        if (string.IsNullOrWhiteSpace(itemId) || quantity <= 0) return 0;
+
+        int cap = Math.Max(1, maxStack);
         int remaining = quantity;
 
-        // First merge into existing stacks.
         for (int i = 0; i < Slots.Count && remaining > 0; i++)
         {
             BackpackSlotItem? slot = Slots[i];
-            if (slot == null || slot.ItemType != BackpackItemType.CraftStone)
+            if (slot == null || slot.ItemType != type || !string.Equals(slot.StackItemId, itemId, StringComparison.Ordinal))
             {
                 continue;
             }
 
-            if (!string.Equals(slot.StackItemId, stoneId, StringComparison.Ordinal))
-            {
-                continue;
-            }
-
-            int space = maxStack - slot.Quantity;
-            if (space <= 0)
-            {
-                continue;
-            }
+            int space = cap - slot.Quantity;
+            if (space <= 0) continue;
 
             int add = Math.Min(space, remaining);
             slot.Quantity += add;
             remaining -= add;
         }
 
-        // Then fill empty cells.
         for (int i = 0; i < Slots.Count && remaining > 0; i++)
         {
-            if (Slots[i] != null)
-            {
-                continue;
-            }
-
-            int add = Math.Min(maxStack, remaining);
-            Slots[i] = BackpackSlotItem.FromCraftStone(stoneId, add);
+            if (Slots[i] != null) continue;
+            int add = Math.Min(cap, remaining);
+            Slots[i] = BackpackSlotItem.FromStackItem(type, itemId, add);
             remaining -= add;
         }
 
         return quantity - remaining;
     }
 
-    public int GetCraftStoneCount(string stoneId)
+    public int GetStackItemCount(BackpackItemType type, string itemId)
     {
         EnsureInitialized();
+        if (string.IsNullOrWhiteSpace(itemId)) return 0;
+
         int total = 0;
         for (int i = 0; i < Slots.Count; i++)
         {
             BackpackSlotItem? slot = Slots[i];
-            if (slot != null &&
-                slot.ItemType == BackpackItemType.CraftStone &&
-                string.Equals(slot.StackItemId, stoneId, StringComparison.Ordinal))
+            if (slot != null && slot.ItemType == type && string.Equals(slot.StackItemId, itemId, StringComparison.Ordinal))
             {
                 total += slot.Quantity;
             }
         }
-
         return total;
+    }
+
+    public bool TryConsumeStackItem(BackpackItemType type, string itemId, int quantity)
+    {
+        if (quantity <= 0) return true;
+        if (GetStackItemCount(type, itemId) < quantity) return false;
+
+        int remaining = quantity;
+        for (int i = Slots.Count - 1; i >= 0 && remaining > 0; i--)
+        {
+            BackpackSlotItem? slot = Slots[i];
+            if (slot == null || slot.ItemType != type || !string.Equals(slot.StackItemId, itemId, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            int take = Math.Min(slot.Quantity, remaining);
+            slot.Quantity -= take;
+            remaining -= take;
+            if (slot.Quantity <= 0)
+            {
+                Slots[i] = null;
+            }
+        }
+
+        return true;
     }
 
     public bool TryMoveOrSwap(int fromIndex, int toIndex)
@@ -178,29 +201,22 @@ public sealed class BackpackGrid
 
         BackpackSlotItem? from = Slots[fromIndex];
         BackpackSlotItem? to = Slots[toIndex];
-        if (from == null)
-        {
-            return false;
-        }
+        if (from == null) return false;
 
-        // Stack merge if both are identical craft stones.
-        if (from.ItemType == BackpackItemType.CraftStone &&
-            to != null &&
-            to.ItemType == BackpackItemType.CraftStone &&
+        if (from.IsStackable && to != null && to.ItemType == from.ItemType &&
             string.Equals(from.StackItemId, to.StackItemId, StringComparison.Ordinal))
         {
-            CraftStoneDefinition? def = CraftStoneDataLoader.Get().FindById(from.StackItemId);
-            int maxStack = Math.Max(1, def?.MaxStack ?? 99);
+            int maxStack = from.ItemType == BackpackItemType.UpgradeCurrency
+                ? Math.Max(1, UpgradeCurrencyDataLoader.Get().FindById(from.StackItemId)?.MaxStack ?? 999)
+                : Math.Max(1, CraftStoneDataLoader.Get().FindById(from.StackItemId)?.MaxStack ?? 99);
+
             int space = maxStack - to.Quantity;
             if (space > 0)
             {
                 int moved = Math.Min(space, from.Quantity);
                 to.Quantity += moved;
                 from.Quantity -= moved;
-                if (from.Quantity <= 0)
-                {
-                    Slots[fromIndex] = null;
-                }
+                if (from.Quantity <= 0) Slots[fromIndex] = null;
                 return true;
             }
         }
@@ -213,11 +229,7 @@ public sealed class BackpackGrid
     public BackpackSlotItem? RemoveAt(int index)
     {
         EnsureInitialized();
-        if (index < 0 || index >= Slots.Count)
-        {
-            return null;
-        }
-
+        if (index < 0 || index >= Slots.Count) return null;
         BackpackSlotItem? item = Slots[index];
         Slots[index] = null;
         return item;

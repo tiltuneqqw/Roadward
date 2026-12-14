@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://lakeewwgi5kc"]
+
+[ext_resource type="Script" uid="uid://dtjj65fvbb1j0" path="res://scripts/core/ArenaNavigationBaker.cs" id="1_baker"]
+[ext_resource type="Script" uid="uid://co3bb58ju7bw0" path="res://scripts/core/IsoCameraRig.cs" id="2_cam"]
+[ext_resource type="Script" uid="uid://cno57xdajq30a" path="res://scripts/core/FoliageScatter.cs" id="3_foliage"]
+[ext_resource type="Script" uid="uid://bodkyyv78yf6e" path="res://scripts/core/LightingController.cs" id="4_lighting"]
+[ext_resource type="Script" uid="uid://h2q2yar5plqr" path="res://scripts/hideout/HideoutHero.cs" id="5_hero"]
+[ext_resource type="Script" uid="uid://bobxl806hhbqa" path="res://scripts/hideout/HideoutController.cs" id="6_ctrl"]
+[ext_resource type="Script" uid="uid://w8uiot3b86f1" path="res://scripts/ui/HideoutWelcomeUi.cs" id="7_welcome"]
+[ext_resource type="Script" uid="uid://cm7affjww3awa" path="res://scripts/ui/HideoutHud.cs" id="8_hud"]
+[ext_resource type="Script" uid="uid://8fdw2mikfine" path="res://scripts/ui/ExpeditionBoardUi.cs" id="9_expedition_ui"]
+[ext_resource type="Script" uid="uid://cl7prmlyve4pv" path="res://scripts/ui/InventoryWindowUi.cs" id="10_inventory_ui"]
+[ext_resource type="Script" uid="uid://b8iew7aejrqyb" path="res://scripts/ui/ForgeWindowUi.cs" id="11_forge_ui"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.2, 0.24, 0.48, 1)
+sky_horizon_color = Color(0.96, 0.52, 0.26, 1)
+ground_bottom_color = Color(0.18, 0.2, 0.1, 1)
+ground_horizon_color = Color(0.72, 0.48, 0.29, 1)
+sun_angle_max = 35.0
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.37, 0.42, 0.66, 1)
+ambient_light_sky_contribution = 0.72
+ambient_light_energy = 0.55
+tonemap_mode = 2
+tonemap_exposure = 1.08
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.83, 0.59, 0.39, 1)
+fog_density = 0.22
+fog_depth_begin = 48.0
+fog_depth_end = 135.0
+adjustment_enabled = true
+adjustment_contrast = 1.12
+adjustment_saturation = 1.24
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_hideout"]
+geometry_parsed_geometry_type = 1
+agent_height = 2.0
+agent_radius = 0.55
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hero"]
+radius = 0.45
+height = 1.8
+
+[node name="Hideout" type="Node3D" unique_id=1621647793]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1198201866]
+environment = SubResource("Environment_env")
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=767133455]
+transform = Transform3D(0.7986354, -0.44013986, 0.41043687, 0, 0.6819982, 0.7313539, -0.60181516, -0.5840851, 0.5446679, 0, 18, 0)
+light_color = Color(1, 0.58, 0.26, 1)
+light_energy = 1.5
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+shadow_blur = 1.7
+directional_shadow_max_distance = 75.0
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1937583624]
+navigation_mesh = SubResource("NavigationMesh_hideout")
+script = ExtResource("1_baker")
+AgentRadius = 0.85
+CellSize = 0.12
+EdgeMaxError = 0.8
+
+[node name="FoliageScatter" type="Node3D" parent="." unique_id=1815011078]
+script = ExtResource("3_foliage")
+
+[node name="LightingController" type="Node" parent="." unique_id=956623366]
+script = ExtResource("4_lighting")
+PresetOverride = "evening"
+
+[node name="HideoutHero" type="CharacterBody3D" parent="." unique_id=1077266930]
+script = ExtResource("5_hero")
+
+[node name="VisualRoot" type="Node3D" parent="HideoutHero" unique_id=1397165892]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HideoutHero" unique_id=1937124807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_hero")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="HideoutHero" unique_id=2145995468]
+
+[node name="IsoCameraRig" type="Node3D" parent="." unique_id=263149104]
+script = ExtResource("2_cam")
+TargetPath = NodePath("../HideoutHero")
+
+[node name="Camera3D" type="Camera3D" parent="IsoCameraRig" unique_id=1048070361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9, 18.4, 17.9)
+current = true
+fov = 30.0
+
+[node name="HideoutWelcomeUi" type="CanvasLayer" parent="." unique_id=421971371]
+script = ExtResource("7_welcome")
+
+[node name="HideoutHud" type="CanvasLayer" parent="." unique_id=1284774642]
+script = ExtResource("8_hud")
+
+[node name="ExpeditionBoardUi" type="CanvasLayer" parent="." unique_id=421104764]
+script = ExtResource("9_expedition_ui")
+
+[node name="InventoryWindowUi" type="CanvasLayer" parent="." unique_id=1274920478]
+script = ExtResource("10_inventory_ui")
+
+[node name="ForgeWindowUi" type="CanvasLayer" parent="." unique_id=1548446110]
+script = ExtResource("11_forge_ui")
+
+[node name="HideoutController" type="Node3D" parent="." unique_id=991516190]
+script = ExtResource("6_ctrl")

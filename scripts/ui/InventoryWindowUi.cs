@@ -80,8 +80,8 @@ public partial class InventoryWindowUi : CanvasLayer
             AnchorBottom = 0.5f,
             OffsetLeft = -270.0f,
             OffsetRight = 270.0f,
-            OffsetTop = -315.0f,
-            OffsetBottom = 315.0f
+            OffsetTop = -342.0f,
+            OffsetBottom = 342.0f
         };
         window.AddThemeStyleboxOverride("panel", InventoryUiTheme.MakePanel(margin: 14));
         _root.AddChild(window);
@@ -138,16 +138,23 @@ public partial class InventoryWindowUi : CanvasLayer
         equipGrid.AddThemeConstantOverride("v_separation", 6);
         row.AddChild(equipGrid);
 
-        EquipmentSlotType[] order =
+        EquipmentSlotType?[] paperdollLayout =
         {
-            EquipmentSlotType.Helmet, EquipmentSlotType.Chest, EquipmentSlotType.Gloves,
-            EquipmentSlotType.MainHand, EquipmentSlotType.OffHand, EquipmentSlotType.Boots
+            null,                        EquipmentSlotType.Helmet, null,
+            EquipmentSlotType.MainHand,  EquipmentSlotType.Chest,  EquipmentSlotType.OffHand,
+            EquipmentSlotType.Gloves,    EquipmentSlotType.Pants,  EquipmentSlotType.Boots
         };
 
-        for (int i = 0; i < order.Length; i++)
+        for (int i = 0; i < paperdollLayout.Length; i++)
         {
-            EquipmentSlotType slot = order[i];
-            Button btn = CreateSlotButton(new Vector2(88, 56));
+            if (!paperdollLayout[i].HasValue)
+            {
+                equipGrid.AddChild(new Control { CustomMinimumSize = new Vector2(88, 52) });
+                continue;
+            }
+
+            EquipmentSlotType slot = paperdollLayout[i]!.Value;
+            Button btn = CreateSlotButton(new Vector2(88, 52));
             btn.GuiInput += ev => OnEquipSlotInput(slot, ev);
             btn.MouseEntered += () => UpdateInspectorForEquip(slot);
             _equipButtons[slot] = btn;
@@ -202,10 +209,16 @@ public partial class InventoryWindowUi : CanvasLayer
 
         if (mb.ButtonIndex == MouseButton.Right)
         {
+            EquipmentInstance? prev = profile.GetEquipped(slot);
             if (profile.TryUnequipToBackpack(slot))
             {
                 ClearSelection();
                 PlayerProfileService.SaveAndNotify();
+                if (prev != null) _inspectorLabel.Text = $"Unequipped {prev.GetDisplayName()} to Backpack.";
+            }
+            else if (prev != null)
+            {
+                _inspectorLabel.Text = "Cannot unequip: Backpack is full.";
             }
             return;
         }
@@ -241,10 +254,19 @@ public partial class InventoryWindowUi : CanvasLayer
 
         if (mb.ButtonIndex == MouseButton.Right)
         {
+            BackpackSlotItem? before = profile.Backpack.GetSlot(index);
             if (profile.TryEquipFromBackpack(index))
             {
                 ClearSelection();
                 PlayerProfileService.SaveAndNotify();
+                if (before?.Equipment != null)
+                {
+                    _inspectorLabel.Text = $"Equipped {before.Equipment.GetDisplayName()} ({before.Equipment.GetPreferredEquipSlot()}).";
+                }
+            }
+            else if (before?.Equipment != null)
+            {
+                _inspectorLabel.Text = $"Cannot equip {before.Equipment.GetDisplayName()} (slot mismatch or bag full).";
             }
             return;
         }
@@ -344,6 +366,15 @@ public partial class InventoryWindowUi : CanvasLayer
                 ApplySlotStyle(btn, tier.GetColor(), sel);
                 btn.AddThemeColorOverride("font_color", tier.GetColor());
             }
+            else if (item.ItemType == BackpackItemType.UpgradeCurrency)
+            {
+                UpgradeCurrencyDefinition? upg = UpgradeCurrencyDataLoader.Get().FindById(item.StackItemId);
+                Color col = upg?.GetColor() ?? Colors.White;
+                btn.Text = $"{upg?.ShortLabel ?? "UPG"}\nx{item.Quantity}";
+                btn.TooltipText = InventoryUiTheme.BuildUpgradeCurrencyTooltip(upg, item.Quantity);
+                ApplySlotStyle(btn, col, sel);
+                btn.AddThemeColorOverride("font_color", col);
+            }
             else
             {
                 CraftStoneDefinition? stone = CraftStoneDataLoader.Get().FindById(item.StackItemId);
@@ -373,9 +404,22 @@ public partial class InventoryWindowUi : CanvasLayer
             return;
         }
 
-        _inspectorLabel.Text = slot.ItemType == BackpackItemType.Equipment && slot.Equipment != null
-            ? InventoryUiTheme.BuildEquipmentTooltip(slot.Equipment).Replace('\n', ' ')
-            : InventoryUiTheme.BuildCraftStoneTooltip(CraftStoneDataLoader.Get().FindById(slot.StackItemId), slot.Quantity).Replace('\n', ' ');
+        if (slot.ItemType == BackpackItemType.Equipment && slot.Equipment != null)
+        {
+            _inspectorLabel.Text = InventoryUiTheme.BuildEquipmentTooltip(slot.Equipment).Replace('\n', ' ');
+        }
+        else if (slot.ItemType == BackpackItemType.UpgradeCurrency)
+        {
+            _inspectorLabel.Text = InventoryUiTheme.BuildUpgradeCurrencyTooltip(
+                UpgradeCurrencyDataLoader.Get().FindById(slot.StackItemId),
+                slot.Quantity).Replace('\n', ' ');
+        }
+        else
+        {
+            _inspectorLabel.Text = InventoryUiTheme.BuildCraftStoneTooltip(
+                CraftStoneDataLoader.Get().FindById(slot.StackItemId),
+                slot.Quantity).Replace('\n', ' ');
+        }
     }
 
     private static void ApplySlotStyle(Button btn, Color borderColor, bool selected)

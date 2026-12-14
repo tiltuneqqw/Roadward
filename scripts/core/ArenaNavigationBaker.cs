@@ -11,6 +11,12 @@ public partial class ArenaNavigationBaker : NavigationRegion3D
     public float AgentHeight { get; set; } = 2.0f;
 
     [Export]
+    public float CellSize { get; set; } = 0.25f;
+
+    [Export]
+    public float EdgeMaxError { get; set; } = 1.3f;
+
+    [Export]
     public bool BakeOnReady { get; set; }
 
     public override void _Ready()
@@ -31,8 +37,9 @@ public partial class ArenaNavigationBaker : NavigationRegion3D
         NavigationMesh.AgentRadius = AgentRadius;
         NavigationMesh.AgentHeight = AgentHeight;
         NavigationMesh.AgentMaxSlope = 45.0f;
-        NavigationMesh.CellSize = 0.25f;
+        NavigationMesh.CellSize = CellSize;
         NavigationMesh.CellHeight = 0.25f;
+        NavigationMesh.EdgeMaxError = EdgeMaxError;
         NavigationMesh.GeometryParsedGeometryType = NavigationMesh.ParsedGeometryType.StaticColliders;
         NavigationMesh.GeometrySourceGeometryMode = NavigationMesh.SourceGeometryMode.RootNodeChildren;
 

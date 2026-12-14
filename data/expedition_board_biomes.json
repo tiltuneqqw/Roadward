@@ -1,0 +1,107 @@
+{
+  "biomes": [
+    {
+      "id": "meadow",
+      "displayName": "Sunlit Meadow",
+      "minLevel": 1,
+      "maxLevel": 5,
+      "topColorHex": "#74B63B",
+      "secondaryColorHex": "#88C446",
+      "seed": 22084,
+      "emptyChance": 0.14,
+      "riverChance": 0.38,
+      "props": [
+        { "path": "res://assets/nature/tree_single_A.gltf", "scale": 0.165, "weight": 2.2 },
+        { "path": "res://assets/nature/tree_single_B.gltf", "scale": 0.165, "weight": 2.2 },
+        { "path": "res://assets/nature/Bush_1_A_Color1.gltf", "scale": 0.115, "weight": 2.0 },
+        { "path": "res://assets/nature/Bush_3_A_Color1.gltf", "scale": 0.115, "weight": 2.0 },
+        { "path": "res://assets/nature/rock_single_A.gltf", "scale": 0.34, "weight": 1.2 },
+        { "path": "res://assets/nature/rock_single_C.gltf", "scale": 0.34, "weight": 1.2 },
+        { "path": "res://assets/nature/hill_single_A.gltf", "scale": 0.175, "weight": 1.8 },
+        { "path": "res://assets/nature/hill_single_B.gltf", "scale": 0.175, "weight": 1.8 }
+      ],
+      "waterProps": [
+        { "path": "res://assets/nature/waterlily_A.gltf", "scale": 0.13, "weight": 2.0 },
+        { "path": "res://assets/nature/waterlily_B.gltf", "scale": 0.13, "weight": 2.0 },
+        { "path": "res://assets/nature/waterplant_B.gltf", "scale": 0.14, "weight": 1.2 }
+      ],
+      "overrides": [
+        {
+          "q": 0,
+          "r": 0,
+          "prop": "res://assets/nature/Bush_3_A_Color1.gltf",
+          "scale": 0.12,
+          "river": true,
+          "riverAngleDeg": 90.0
+        }
+      ]
+    },
+    {
+      "id": "forest",
+      "displayName": "Whispering Forest",
+      "minLevel": 6,
+      "maxLevel": 10,
+      "topColorHex": "#47852A",
+      "secondaryColorHex": "#3A7223",
+      "seed": 11042,
+      "emptyChance": 0.06,
+      "riverChance": 0.30,
+      "props": [
+        { "path": "res://assets/nature/trees_A_large.gltf", "scale": 0.185, "weight": 3.0 },
+        { "path": "res://assets/nature/trees_A_medium.gltf", "scale": 0.185, "weight": 3.0 },
+        { "path": "res://assets/nature/trees_B_large.gltf", "scale": 0.185, "weight": 2.5 },
+        { "path": "res://assets/nature/trees_B_medium.gltf", "scale": 0.185, "weight": 2.5 },
+        { "path": "res://assets/nature/trees_A_small.gltf", "scale": 0.190, "weight": 1.5 },
+        { "path": "res://assets/nature/Bush_1_A_Color1.gltf", "scale": 0.115, "weight": 1.2 },
+        { "path": "res://assets/nature/rock_single_A.gltf", "scale": 0.30, "weight": 0.6 }
+      ],
+      "waterProps": [
+        { "path": "res://assets/nature/waterlily_A.gltf", "scale": 0.12, "weight": 1.5 },
+        { "path": "res://assets/nature/waterlily_B.gltf", "scale": 0.12, "weight": 1.5 },
+        { "path": "res://assets/nature/waterplant_A.gltf", "scale": 0.13, "weight": 1.0 }
+      ],
+      "overrides": [
+        {
+          "q": 0,
+          "r": 0,
+          "prop": "res://assets/nature/trees_A_large.gltf",
+          "scale": 0.195,
+          "river": true,
+          "riverAngleDeg": 30.0
+        }
+      ]
+    },
+    {
+      "id": "mountain",
+      "displayName": "Rocky Highlands",
+      "minLevel": 11,
+      "maxLevel": 15,
+      "topColorHex": "#636E5E",
+      "secondaryColorHex": "#737C6D",
+      "seed": 33126,
+      "emptyChance": 0.05,
+      "riverChance": 0.12,
+      "props": [
+        { "path": "res://assets/nature/mountain_A_grass_trees.gltf", "scale": 0.172, "weight": 2.6 },
+        { "path": "res://assets/nature/mountain_B_grass_trees.gltf", "scale": 0.172, "weight": 2.6 },
+        { "path": "res://assets/nature/mountain_C_grass_trees.gltf", "scale": 0.172, "weight": 2.2 },
+        { "path": "res://assets/nature/mountain_A_grass.gltf", "scale": 0.172, "weight": 1.8 },
+        { "path": "res://assets/nature/mountain_B.gltf", "scale": 0.172, "weight": 1.8 },
+        { "path": "res://assets/nature/rock_single_B.gltf", "scale": 0.36, "weight": 1.6 },
+        { "path": "res://assets/nature/rock_single_D.gltf", "scale": 0.36, "weight": 1.4 }
+      ],
+      "waterProps": [
+        { "path": "res://assets/nature/waterplant_C.gltf", "scale": 0.12, "weight": 1.0 }
+      ],
+      "overrides": [
+        {
+          "q": 0,
+          "r": 0,
+          "prop": "res://assets/nature/mountain_A_grass_trees.gltf",
+          "scale": 0.185,
+          "river": false
+        }
+      ]
+    }
+  ]
+}

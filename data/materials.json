@@ -2,146 +2,164 @@
   "defaultTierId": "wooden",
   "baseCraftTierId": "copper",
   "tiers": [
-    {
-      "id": "wooden",
-      "order": 0,
-      "displayName": "Wooden",
-      "colorHex": "#B68D60",
-      "statMultipliers": {
-        "damage": 1.0,
-        "attackSpeed": 1.0,
-        "critChance": 1.0,
-        "critDamage": 1.0,
-        "blockChance": 1.0,
-        "backAttack": 1.0,
-        "armor": 1.0,
-        "evasion": 1.0,
-        "phantomVeil": 1.0,
-        "moveSpeed": 1.0,
-        "turnSpeed": 1.0
-      },
-      "affixSlots": 0,
-      "maxAffixTier": 0,
-      "canUpgrade": true
-    },
-    {
-      "id": "copper",
-      "order": 1,
-      "displayName": "Copper",
-      "colorHex": "#D9824B",
-      "statMultipliers": {
-        "damage": 1.5,
-        "attackSpeed": 1.0,
-        "critChance": 1.0,
-        "critDamage": 1.0,
-        "blockChance": 1.12,
-        "backAttack": 1.0,
-        "armor": 1.5,
-        "evasion": 1.5,
-        "phantomVeil": 1.5,
-        "moveSpeed": 1.03,
-        "turnSpeed": 1.03
-      },
-      "affixSlots": 1,
-      "maxAffixTier": 1,
-      "canUpgrade": true,
-      "baseCraftCost": {
-        "gold": 10
-      },
-      "upgradeFromPrevious": {
-        "costPerStrike": {
-          "gold": 2
-        },
-        "maxStrikes": 10,
-        "critUpgradeChance": 0.15
-      }
-    },
-    {
-      "id": "bronze",
-      "order": 2,
-      "displayName": "Bronze",
-      "colorHex": "#C99A4E",
-      "statMultipliers": {
-        "damage": 2.0,
-        "attackSpeed": 1.0,
-        "critChance": 1.0,
-        "critDamage": 1.0,
-        "blockChance": 1.25,
-        "backAttack": 1.0,
-        "armor": 2.0,
-        "evasion": 2.0,
-        "phantomVeil": 2.0,
-        "moveSpeed": 1.06,
-        "turnSpeed": 1.06
-      },
-      "affixSlots": 1,
-      "maxAffixTier": 2,
-      "canUpgrade": true,
-      "upgradeFromPrevious": {
-        "costPerStrike": {
-          "gold": 5
-        },
-        "maxStrikes": 14,
-        "critUpgradeChance": 0.15
-      }
-    },
-    {
-      "id": "iron",
-      "order": 3,
-      "displayName": "Iron",
-      "colorHex": "#B8C4CE",
-      "statMultipliers": {
-        "damage": 2.6,
-        "attackSpeed": 1.0,
-        "critChance": 1.0,
-        "critDamage": 1.0,
-        "blockChance": 1.38,
-        "backAttack": 1.0,
-        "armor": 2.6,
-        "evasion": 2.6,
-        "phantomVeil": 2.6,
-        "moveSpeed": 1.1,
-        "turnSpeed": 1.1
-      },
-      "affixSlots": 2,
-      "maxAffixTier": 3,
-      "canUpgrade": true,
-      "upgradeFromPrevious": {
-        "costPerStrike": {
-          "gold": 12
-        },
-        "maxStrikes": 20,
-        "critUpgradeChance": 0.15
-      }
-    },
-    {
-      "id": "steel",
-      "order": 4,
-      "displayName": "Steel",
-      "colorHex": "#78C2E8",
-      "statMultipliers": {
-        "damage": 3.3,
-        "attackSpeed": 1.0,
-        "critChance": 1.0,
-        "critDamage": 1.0,
-        "blockChance": 1.5,
-        "backAttack": 1.0,
-        "armor": 3.3,
-        "evasion": 3.3,
-        "phantomVeil": 3.3,
-        "moveSpeed": 1.15,
-        "turnSpeed": 1.15
-      },
-      "affixSlots": 3,
-      "maxAffixTier": 4,
-      "canUpgrade": true,
-      "upgradeFromPrevious": {
-        "costPerStrike": {
-          "gold": 25
-        },
-        "maxStrikes": 30,
-        "critUpgradeChance": 0.15
-      }
-    }
+	{
+	  "id": "wooden",
+	  "order": 0,
+	  "displayName": "Wooden",
+	  "colorHex": "#B68D60",
+	  "statMultipliers": {
+		"damage": 1.0,
+		"attackSpeed": 1.0,
+		"critChance": 1.0,
+		"critDamage": 1.0,
+		"blockChance": 1.0,
+		"backAttack": 1.0,
+		"armor": 1.0,
+		"evasion": 1.0,
+		"phantomVeil": 1.0,
+		"hp": 1.0,
+		"veilRegen": 1.0,
+		"moveSpeed": 1.0,
+		"turnSpeed": 1.0
+	  },
+	  "affixSlots": 0,
+	  "maxAffixTier": 0,
+	  "canUpgrade": true
+	},
+	{
+	  "id": "copper",
+	  "order": 1,
+	  "displayName": "Copper",
+	  "colorHex": "#D9824B",
+	  "statMultipliers": {
+		"damage": 1.5,
+		"attackSpeed": 1.0,
+		"critChance": 1.0,
+		"critDamage": 1.0,
+		"blockChance": 1.12,
+		"backAttack": 1.0,
+		"armor": 1,
+		"evasion": 1,
+		"phantomVeil": 1,
+		"hp": 1.0,
+		"veilRegen": 1.0,
+		"moveSpeed": 1.0,
+		"turnSpeed": 1.0
+	  },
+	  "affixSlots": 1,
+	  "maxAffixTier": 1,
+	  "canUpgrade": true,
+	  "baseCraftCost": {
+		"gold": 10
+	  },
+	  "upgradeFromPrevious": {
+		"costPerStrike": {
+		  "gold": 2
+		},
+		"requiredItemId": "upgrade_currency_copper",
+		"requiredItemQuantity": 1,
+		"maxStrikes": 10,
+		"instantUpgradeChance": 0.15
+	  }
+	},
+	{
+	  "id": "bronze",
+	  "order": 2,
+	  "displayName": "Bronze",
+	  "colorHex": "#C99A4E",
+	  "statMultipliers": {
+		"damage": 2.0,
+		"attackSpeed": 1.0,
+		"critChance": 1.0,
+		"critDamage": 1.0,
+		"blockChance": 1.25,
+		"backAttack": 1.0,
+		"armor": 2.0,
+		"evasion": 2.0,
+		"phantomVeil": 2.0,
+		"hp": 2,
+		"veilRegen": 1.0,
+		"moveSpeed": 1.0,
+		"turnSpeed": 1.0
+	  },
+	  "affixSlots": 1,
+	  "maxAffixTier": 2,
+	  "canUpgrade": true,
+	  "upgradeFromPrevious": {
+		"costPerStrike": {
+		  "gold": 5
+		},
+		"requiredItemId": "upgrade_currency_bronze",
+		"requiredItemQuantity": 1,
+		"maxStrikes": 14,
+		"instantUpgradeChance": 0.1
+	  }
+	},
+	{
+	  "id": "iron",
+	  "order": 3,
+	  "displayName": "Iron",
+	  "colorHex": "#B8C4CE",
+	  "statMultipliers": {
+		"damage": 2.6,
+		"attackSpeed": 1.0,
+		"critChance": 1.0,
+		"critDamage": 1.0,
+		"blockChance": 1.38,
+		"backAttack": 1.0,
+		"armor": 5,
+		"evasion": 5,
+		"phantomVeil": 5,
+		"hp": 5,
+		"veilRegen": 1.0,
+		"moveSpeed": 1.0,
+		"turnSpeed": 1.0
+	  },
+	  "affixSlots": 2,
+	  "maxAffixTier": 3,
+	  "canUpgrade": true,
+	  "upgradeFromPrevious": {
+		"costPerStrike": {
+		  "gold": 12
+		},
+		"requiredItemId": "upgrade_currency_iron",
+		"requiredItemQuantity": 1,
+		"maxStrikes": 20,
+		"instantUpgradeChance": 0.05
+	  }
+	},
+	{
+	  "id": "steel",
+	  "order": 4,
+	  "displayName": "Steel",
+	  "colorHex": "#78C2E8",
+	  "statMultipliers": {
+		"damage": 10,
+		"attackSpeed": 2,
+		"critChance": 2,
+		"critDamage": 2,
+		"blockChance": 3,
+		"backAttack": 1.0,
+		"armor": 10,
+		"evasion": 10,
+		"phantomVeil": 10,
+		"hp": 10,
+		"veilRegen": 1.0,
+		"moveSpeed": 1.0,
+		"turnSpeed": 1.0
+	  },
+	  "affixSlots": 3,
+	  "maxAffixTier": 4,
+	  "canUpgrade": true,
+	  "upgradeFromPrevious": {
+		"costPerStrike": {
+		  "gold": 25
+		},
+		"requiredItemId": "upgrade_currency_steel",
+		"requiredItemQuantity": 1,
+		"maxStrikes": 30,
+		"instantUpgradeChance": 0.025
+	  }
+	}
   ]
 }

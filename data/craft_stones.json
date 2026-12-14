@@ -4,53 +4,57 @@
 	  "id": "common_reroll_stone",
 	  "displayName": "Common Reroll Stone",
 	  "rarity": "Common",
+	  "stoneTier": 1,
 	  "colorHex": "#C8D2DC",
-	  "description": "Rerolls item affixes across all tiers unlocked by the item's material.",
+	  "description": "Rerolls affixes across all tiers unlocked by the item's material (ideal for Copper).",
 	  "topTiersOnly": 0,
 	  "maxStack": 99,
 	  "minLevel": 1,
-	  "maxLevel": 0,
-	  "minMobRarity": "Normal",
-	  "baseDropChance": 0.08
+	  "maxLevel": 5,
+	  "minMobRarity": "Magic",
+	  "baseDropChance": 0.015
 	},
 	{
 	  "id": "magic_reroll_stone",
 	  "displayName": "Magic Reroll Stone",
 	  "rarity": "Magic",
+	  "stoneTier": 2,
 	  "colorHex": "#529BFF",
-	  "description": "Rerolls item affixes within the top 4 available tiers.",
-	  "topTiersOnly": 4,
+	  "description": "Rerolls affixes within the top 3 available tiers (ideal for Bronze).",
+	  "topTiersOnly": 3,
 	  "maxStack": 99,
-	  "minLevel": 1,
-	  "maxLevel": 0,
-	  "minMobRarity": "Magic",
-	  "baseDropChance": 0.11
+	  "minLevel": 6,
+	  "maxLevel": 10,
+	  "minMobRarity": "Rare",
+	  "baseDropChance": 0.012
 	},
 	{
 	  "id": "rare_reroll_stone",
 	  "displayName": "Rare Reroll Stone",
 	  "rarity": "Rare",
+	  "stoneTier": 3,
 	  "colorHex": "#F5C542",
-	  "description": "Rerolls item affixes within the top 3 available tiers.",
-	  "topTiersOnly": 3,
+	  "description": "Rerolls affixes within the top 2 available tiers (ideal for Iron).",
+	  "topTiersOnly": 2,
 	  "maxStack": 99,
-	  "minLevel": 2,
-	  "maxLevel": 0,
+	  "minLevel": 11,
+	  "maxLevel": 15,
 	  "minMobRarity": "Rare",
-	  "baseDropChance": 0.15
+	  "baseDropChance": 0.008
 	},
 	{
 	  "id": "mythic_reroll_stone",
 	  "displayName": "Mythic Reroll Stone",
 	  "rarity": "Mythic",
+	  "stoneTier": 4,
 	  "colorHex": "#D966FF",
-	  "description": "Rerolls item affixes STRICTLY within the top 2 highest available tiers.",
+	  "description": "Rerolls affixes strictly within the top 2 highest available tiers (ideal for Steel+).",
 	  "topTiersOnly": 2,
 	  "maxStack": 99,
-	  "minLevel": 3,
+	  "minLevel": 16,
 	  "maxLevel": 0,
 	  "minMobRarity": "Boss",
-	  "baseDropChance": 0.25
+	  "baseDropChance": 0.004
 	}
   ]
 }

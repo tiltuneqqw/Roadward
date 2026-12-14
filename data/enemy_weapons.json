@@ -1,0 +1,206 @@
+{
+  "weapons": [
+	{
+	  "id": "sword_1h",
+	  "category": "Sword",
+	  "hands": 1,
+	  "isOffHandOnly": false,
+	  "damageType": "Physical",
+	  "baseDamage": 4,
+	  "attackSpeedBase": 1.10,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, 0.0, 0.0],
+	  "modelPaths": [
+		"res://assets/weapons/sword_1handed.gltf",
+        "res://assets/weapons/saber_1handed_worn.gltf"
+	  ]
+	},
+	{
+	  "id": "axe_1h",
+	  "category": "Axe",
+	  "hands": 1,
+	  "isOffHandOnly": false,
+	  "damageType": "Physical",
+	  "baseDamage": 6,
+	  "attackSpeedBase": 0.75,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, -90.0, 0.0],
+	  "modelPaths": [
+		"res://assets/weapons/axe_1handed.gltf",
+        "res://assets/weapons/axe_1handed_worn.gltf"
+	  ]
+	},
+	{
+	  "id": "sword_2h",
+	  "category": "Sword",
+	  "hands": 2,
+	  "isOffHandOnly": false,
+	  "damageType": "Physical",
+	  "baseDamage": 7,
+	  "attackSpeedBase": 0.75,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, 0.0, 0.0],
+	  "modelPaths": [
+		"res://assets/weapons/sword_2handed.gltf",
+        "res://assets/weapons/sword_2handed_color.gltf"
+	  ]
+	},
+	{
+	  "id": "axe_2h",
+	  "category": "Axe",
+	  "hands": 2,
+	  "isOffHandOnly": false,
+	  "damageType": "Physical",
+	  "baseDamage": 9,
+	  "attackSpeedBase": 0.60,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, -90.0, 0.0],
+	  "modelPaths": [
+        "res://assets/weapons/axe_2handed.gltf"
+	  ]
+	},
+	{
+	  "id": "shield",
+	  "category": "Shield",
+	  "hands": 1,
+	  "isOffHandOnly": true,
+	  "damageType": "Physical",
+	  "baseDamage": 0,
+	  "attackSpeedBase": 0.0,
+	  "blockChancePercent": 15.0,
+	  "rotationDeg": [0.0, 0.0, 0.0],
+	  "modelPaths": [
+		"res://assets/weapons/shield_round.gltf",
+		"res://assets/weapons/shield_round_color.gltf",
+		"res://assets/weapons/shield_round_barbarian.gltf",
+		"res://assets/weapons/shield_square.gltf",
+		"res://assets/weapons/shield_square_color.gltf",
+		"res://assets/weapons/shield_badge.gltf",
+		"res://assets/weapons/shield_badge_color.gltf",
+		"res://assets/weapons/shield_spikes.gltf",
+		"res://assets/weapons/shield_spikes_color.gltf",
+		"res://assets/weapons/shield_large_worn_a.gltf",
+		"res://assets/weapons/shield_large_worn_b.gltf",
+		"res://assets/weapons/shield_small_worn.gltf",
+        "res://assets/weapons/shield_small_arrows_worn.gltf"
+	  ]
+	},
+	{
+	  "id": "dagger_1h",
+	  "category": "Dagger",
+	  "hands": 1,
+	  "isOffHandOnly": false,
+	  "damageType": "Physical",
+	  "baseDamage": 3,
+	  "attackSpeedBase": 1.35,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, 0.0, 0.0],
+	  "modelPaths": [
+        "res://assets/weapons/dagger.gltf"
+	  ]
+	},
+	{
+	  "id": "crossbow_2h",
+	  "category": "Crossbow",
+	  "hands": 2,
+	  "isOffHandOnly": false,
+	  "damageType": "Physical",
+	  "baseDamage": 8,
+	  "attackSpeedBase": 0.70,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, 180.0, 0.0],
+	  "modelPaths": [
+		"res://assets/weapons/crossbow_2handed.gltf",
+        "res://assets/weapons/crossbow_2handed_worn.gltf"
+	  ]
+	},
+	{
+	  "id": "crossbow_1h",
+	  "category": "Crossbow",
+	  "hands": 1,
+	  "isOffHandOnly": false,
+	  "damageType": "Physical",
+	  "baseDamage": 5,
+	  "attackSpeedBase": 0.95,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, 180.0, 0.0],
+	  "modelPaths": [
+        "res://assets/weapons/crossbow_1handed.gltf"
+	  ]
+	},
+	{
+	  "id": "quiver_1h",
+	  "category": "Quiver",
+	  "hands": 1,
+	  "isOffHandOnly": true,
+	  "damageType": "Physical",
+	  "baseDamage": 0,
+	  "attackSpeedBase": 0.0,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, 0.0, 0.0],
+	  "modelPaths": [
+		"res://assets/weapons/quiver.gltf",
+        "res://assets/weapons/quiver_worn.gltf"
+	  ]
+	},
+	{
+	  "id": "staff_2h",
+	  "category": "Staff",
+	  "hands": 2,
+	  "isOffHandOnly": false,
+	  "damageType": "Magical",
+	  "baseDamage": 12,
+	  "attackSpeedBase": 0.70,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, 0.0, 0.0],
+	  "modelPaths": [
+		"res://assets/weapons/staff.gltf",
+        "res://assets/weapons/staff_worn.gltf"
+	  ]
+	},
+	{
+	  "id": "wand_1h",
+	  "category": "Wand",
+	  "hands": 1,
+	  "isOffHandOnly": false,
+	  "damageType": "Magical",
+	  "baseDamage": 7,
+	  "attackSpeedBase": 1.05,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, 0.0, 0.0],
+	  "modelPaths": [
+        "res://assets/weapons/wand.gltf"
+	  ]
+	},
+	{
+	  "id": "spellbook_1h",
+	  "category": "Spellbook",
+	  "hands": 1,
+	  "isOffHandOnly": true,
+	  "damageType": "Magical",
+	  "baseDamage": 0,
+	  "attackSpeedBase": 0.0,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, 0.0, 0.0],
+	  "modelPaths": [
+		"res://assets/weapons/spellbook_open.gltf",
+        "res://assets/weapons/spellbook_closed.gltf"
+	  ]
+	},
+	{
+	  "id": "bow_1h",
+	  "category": "Bow",
+	  "hands": 1,
+	  "isOffHandOnly": false,
+	  "damageType": "Physical",
+	  "baseDamage": 5,
+	  "attackSpeedBase": 1.05,
+	  "blockChancePercent": 0.0,
+	  "rotationDeg": [0.0, 0.0, 0.0],
+	  "modelPaths": [
+		"res://assets/weapons/bow_withString.gltf",
+        "res://assets/weapons/bow.gltf"
+	  ]
+	}
+  ]
+}

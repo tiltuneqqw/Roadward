@@ -54,6 +54,51 @@ public sealed class MobTemplate
 
     [JsonPropertyName("colorHex")]
     public string ColorHex { get; set; } = "#E8ECEF";
+
+    [JsonPropertyName("modelPath")]
+    public string ModelPath { get; set; } = string.Empty;
+
+    [JsonPropertyName("rightHandWeaponPaths")]
+    public List<string> RightHandWeaponPaths { get; set; } = new();
+
+    [JsonPropertyName("leftHandWeaponPaths")]
+    public List<string> LeftHandWeaponPaths { get; set; } = new();
+
+    [JsonPropertyName("backPropPath")]
+    public string BackPropPath { get; set; } = string.Empty;
+
+    [JsonPropertyName("idleAnimations")]
+    public List<string> IdleAnimations { get; set; } = new() { "Skeletons_Idle" };
+
+    [JsonPropertyName("aggroRadius")]
+    public float AggroRadius { get; set; } = 6.5f;
+
+    [JsonPropertyName("moveSpeed")]
+    public float MoveSpeed { get; set; } = 3.6f;
+
+    [JsonPropertyName("attackRange")]
+    public float AttackRange { get; set; } = 0.95f;
+
+    [JsonPropertyName("attackDamage")]
+    public int AttackDamage { get; set; } = 3;
+
+    [JsonPropertyName("attackSpeed")]
+    public float AttackSpeed { get; set; } = 0.9f;
+
+    [JsonPropertyName("attackWindupSeconds")]
+    public float AttackWindupSeconds { get; set; } = 0.42f;
+
+    [JsonPropertyName("isRanged")]
+    public bool IsRanged { get; set; }
+
+    [JsonPropertyName("damageType")]
+    public DamageType DamageType { get; set; } = DamageType.Physical;
+
+    [JsonPropertyName("projectileModelPath")]
+    public string ProjectileModelPath { get; set; } = string.Empty;
+
+    [JsonPropertyName("projectileColorHex")]
+    public string ProjectileColorHex { get; set; } = "#E052B8";
 }
 
 public sealed class PackTemplate
@@ -104,16 +149,28 @@ public sealed class MapDefinition
     public float CorridorWidth { get; set; } = 11.0f;
 
     [JsonPropertyName("bossArenaRadius")]
-    public float BossArenaRadius { get; set; } = 9.5f;
+    public float BossArenaRadius { get; set; } = 12.5f;
+
+    [JsonPropertyName("levelHpGrowthFactor")]
+    public float LevelHpGrowthFactor { get; set; } = 1.26f;
+
+    [JsonPropertyName("levelDamageGrowthFactor")]
+    public float LevelDamageGrowthFactor { get; set; } = 1.20f;
 }
 
 public sealed class MapRunContext
 {
     public string MapId { get; init; } = string.Empty;
     public string MapName { get; init; } = string.Empty;
+    public string BiomeName { get; init; } = string.Empty;
+    public bool HasRiver { get; init; }
     public int MapLevel { get; init; }
     public float Difficulty { get; init; }
+    public float LevelHpGrowthFactor { get; init; } = 1.26f;
+    public float LevelDamageGrowthFactor { get; init; } = 1.20f;
     public int TotalNormalPacks { get; init; }
+    public ulong Seed { get; init; }
+    public string TimeOfDay { get; set; } = "Day";
     public Node3D? PlayerNode { get; set; }
     public Action<LootDropResult>? OnLootPickedUp { get; set; }
 }

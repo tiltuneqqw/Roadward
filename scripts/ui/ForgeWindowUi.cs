@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Godot;
 using LetTheDeadManTalk.Inventory;
 
@@ -7,18 +6,17 @@ namespace LetTheDeadManTalk.UI;
 
 public partial class ForgeWindowUi : CanvasLayer
 {
-    private enum ForgeSection { Craft, Upgrade }
+    private enum ForgeSection { Upgrade, Reroll }
 
     public bool IsOpen => _root != null && _root.Visible;
     public event Action? Closed;
 
     private Control _root = null!;
     private Label _currencyLabel = null!;
-    private Button _craftTabBtn = null!;
     private Button _upgradeTabBtn = null!;
-    private Control _craftSection = null!;
-    private VBoxContainer _recipeList = null!;
+    private Button _rerollTabBtn = null!;
     private ForgeUpgradeView _upgradeView = null!;
+    private ForgeRerollView _rerollView = null!;
     private Label _feedbackLabel = null!;
 
     private ForgeSection _activeSection = ForgeSection.Upgrade;
@@ -55,7 +53,9 @@ public partial class ForgeWindowUi : CanvasLayer
     public override void _Process(double delta)
     {
         if (!IsOpen) return;
-        _upgradeView.Tick((float)delta);
+        float dt = (float)delta;
+        _upgradeView.Tick(dt);
+        _rerollView.Tick(dt);
     }
 
     public override void _Input(InputEvent @event)
@@ -100,10 +100,13 @@ public partial class ForgeWindowUi : CanvasLayer
         BuildTabs(mainBox);
         mainBox.AddChild(new HSeparator());
 
-        BuildCraftSection(mainBox);
         _upgradeView = new ForgeUpgradeView();
         _upgradeView.ActionExecuted += ShowFeedback;
         mainBox.AddChild(_upgradeView.Root);
+
+        _rerollView = new ForgeRerollView();
+        _rerollView.ActionExecuted += ShowFeedback;
+        mainBox.AddChild(_rerollView.Root);
 
         _feedbackLabel = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(0, 26) };
         _feedbackLabel.AddThemeFontSizeOverride("font_size", 13);
@@ -139,14 +142,14 @@ public partial class ForgeWindowUi : CanvasLayer
         tabRow.AddThemeConstantOverride("separation", 8);
         parent.AddChild(tabRow);
 
-        _craftTabBtn = CreateTabButton("Craft Base Gear");
-        _craftTabBtn.Pressed += () => SetActiveSection(ForgeSection.Craft);
-
         _upgradeTabBtn = CreateTabButton("Upgrade Gear");
         _upgradeTabBtn.Pressed += () => SetActiveSection(ForgeSection.Upgrade);
 
-        tabRow.AddChild(_craftTabBtn);
+        _rerollTabBtn = CreateTabButton("Reroll Affixes");
+        _rerollTabBtn.Pressed += () => SetActiveSection(ForgeSection.Reroll);
+
         tabRow.AddChild(_upgradeTabBtn);
+        tabRow.AddChild(_rerollTabBtn);
     }
 
     private static Button CreateTabButton(string text)
@@ -163,27 +166,6 @@ public partial class ForgeWindowUi : CanvasLayer
         return btn;
     }
 
-    private void BuildCraftSection(VBoxContainer parent)
-    {
-        var box = new VBoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-        box.AddThemeConstantOverride("separation", 6);
-        _craftSection = box;
-        parent.AddChild(box);
-
-        string craftTier = MaterialDataLoader.Get().GetBaseCraftTier().DisplayName;
-        var heading = new Label { Text = $"Craft New {craftTier} Gear (placed into Backpack)" };
-        heading.AddThemeFontSizeOverride("font_size", 14);
-        heading.AddThemeColorOverride("font_color", Color.FromHtml("#F2D9B1"));
-        box.AddChild(heading);
-
-        var scroll = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-        box.AddChild(scroll);
-
-        _recipeList = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        _recipeList.AddThemeConstantOverride("separation", 6);
-        scroll.AddChild(_recipeList);
-    }
-
     private void SetActiveSection(ForgeSection section)
     {
         if (section != ForgeSection.Upgrade)
@@ -191,10 +173,10 @@ public partial class ForgeWindowUi : CanvasLayer
             _upgradeView.StopHold();
         }
         _activeSection = section;
-        _craftSection.Visible = section == ForgeSection.Craft;
         _upgradeView.Root.Visible = section == ForgeSection.Upgrade;
-        ApplyTabStyle(_craftTabBtn, section == ForgeSection.Craft);
+        _rerollView.Root.Visible = section == ForgeSection.Reroll;
         ApplyTabStyle(_upgradeTabBtn, section == ForgeSection.Upgrade);
+        ApplyTabStyle(_rerollTabBtn, section == ForgeSection.Reroll);
     }
 
     private static void ApplyTabStyle(Button btn, bool active)
@@ -212,64 +194,13 @@ public partial class ForgeWindowUi : CanvasLayer
         PlayerProfile profile = PlayerProfileService.Profile;
         _currencyLabel.Text = InventoryUiTheme.FormatCurrency(profile.Currency);
 
-        string craftTier = MaterialDataLoader.Get().GetBaseCraftTier().DisplayName;
         int readyCount = _upgradeView.CountUpgradeReadyItems(profile);
-        _craftTabBtn.Text = $"CRAFT ({craftTier})";
         _upgradeTabBtn.Text = readyCount > 0 ? $"UPGRADE  (▲ {readyCount})" : "UPGRADE";
+        _rerollTabBtn.Text = "REROLL AFFIXES";
 
-        RebuildRecipes(profile);
         _upgradeView.Refresh(profile);
+        _rerollView.Refresh(profile);
         SetActiveSection(_activeSection);
-    }
-
-    private void RebuildRecipes(PlayerProfile profile)
-    {
-        foreach (Node child in _recipeList.GetChildren())
-        {
-            child.QueueFree();
-        }
-
-        List<ForgeRecipe> recipes = ForgeService.GetCraftableRecipes();
-        for (int i = 0; i < recipes.Count; i++)
-        {
-            ForgeRecipe recipe = recipes[i];
-            bool canAfford = profile.Currency.CanAfford(recipe.Cost);
-
-            var row = new PanelContainer();
-            Color border = canAfford ? Color.FromHtml("#D9824B") : InventoryUiTheme.SlotEmptyBorder;
-            row.AddThemeStyleboxOverride("panel", InventoryUiTheme.MakePanel(InventoryUiTheme.SlotBg, border, 1, 9));
-
-            var hbox = new HBoxContainer();
-            var info = new Label
-            {
-                Text = $"{recipe.DisplayName}  [{recipe.SlotLabel}]\n{recipe.BaseStatsSummary}   |   Cost: {recipe.Cost.FormatShort()}",
-                SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
-            };
-            info.AddThemeFontSizeOverride("font_size", 13);
-
-            var craftBtn = new Button
-            {
-                Text = canAfford ? $"Craft ({recipe.Cost.FormatShort()})" : $"Need {recipe.Cost.FormatShort()}",
-                CustomMinimumSize = new Vector2(128, 36),
-                Disabled = !canAfford,
-                FocusMode = Control.FocusModeEnum.None,
-                MouseDefaultCursorShape = Control.CursorShape.PointingHand
-            };
-            craftBtn.Pressed += () =>
-            {
-                ForgeActionResult res = ForgeService.TryCraftBaseItem(PlayerProfileService.Profile, recipe);
-                ShowFeedback(res);
-                if (res.Item != null)
-                {
-                    _upgradeView.SelectItem(res.Item.InstanceId);
-                }
-            };
-
-            hbox.AddChild(info);
-            hbox.AddChild(craftBtn);
-            row.AddChild(hbox);
-            _recipeList.AddChild(row);
-        }
     }
 
     private void ShowFeedback(ForgeActionResult result)
@@ -277,7 +208,7 @@ public partial class ForgeWindowUi : CanvasLayer
         _feedbackLabel.Text = result.Message;
         Color color = result.Outcome switch
         {
-            ForgeOutcomeKind.CritUpgrade => Color.FromHtml("#FF9BFF"),
+            ForgeOutcomeKind.InstantUpgrade => Color.FromHtml("#FF9BFF"),
             ForgeOutcomeKind.GuaranteedUpgrade or ForgeOutcomeKind.Crafted => Color.FromHtml("#6EE787"),
             ForgeOutcomeKind.NormalStrike => Color.FromHtml("#FFD080"),
             _ => Color.FromHtml("#FF6B6B")

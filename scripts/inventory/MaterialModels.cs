@@ -19,11 +19,17 @@ public sealed class MaterialUpgradeConfig
     [JsonPropertyName("costPerStrike")]
     public CurrencyCost CostPerStrike { get; set; } = new();
 
+    [JsonPropertyName("requiredItemId")]
+    public string RequiredItemId { get; set; } = string.Empty;
+
+    [JsonPropertyName("requiredItemQuantity")]
+    public int RequiredItemQuantity { get; set; } = 1;
+
     [JsonPropertyName("maxStrikes")]
     public int MaxStrikes { get; set; } = 10;
 
-    [JsonPropertyName("critUpgradeChance")]
-    public float CritUpgradeChance { get; set; } = 0.15f;
+    [JsonPropertyName("instantUpgradeChance")]
+    public float InstantUpgradeChance { get; set; }
 }
 
 public static class MaterialStatKeys
@@ -37,6 +43,8 @@ public static class MaterialStatKeys
     public const string Armor = "armor";
     public const string Evasion = "evasion";
     public const string PhantomVeil = "phantomVeil";
+    public const string Hp = "hp";
+    public const string VeilRegen = "veilRegen";
     public const string MoveSpeed = "moveSpeed";
     public const string TurnSpeed = "turnSpeed";
 }

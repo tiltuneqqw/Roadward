@@ -69,7 +69,7 @@ public static class InventoryUiTheme
         MaterialTierDefinition tier = item.GetMaterialTier();
         var sb = new StringBuilder();
         sb.AppendLine(item.GetDisplayName());
-        sb.AppendLine($"Material: {tier.DisplayName}  |  Max Affix Tier: T{tier.MaxAffixTier}");
+        sb.AppendLine($"Material: {tier.DisplayName}");
 
         if (item.Kind == EquipmentKind.Weapon)
         {
@@ -79,16 +79,15 @@ public static class InventoryUiTheme
         }
         else
         {
-            ArmorDefinition? armorDef = item.GetArmorDef();
             (int arm, int eva, int veil) = item.ComputeScaledArmorStats();
+            (int hp, float flatMove, float flatTurn, float veilRegen) = item.ComputeScaledArmorBonusStats();
             if (arm > 0) sb.AppendLine($"Armor: +{arm}");
             if (eva > 0) sb.AppendLine($"Evasion: +{eva}");
             if (veil > 0) sb.AppendLine($"Phantom Veil: +{veil}");
-            if (armorDef?.Slot == ArmorSlot.Boots)
-            {
-                (float moveSpeedMult, _) = item.ComputeScaledMobilityStats();
-                sb.AppendLine($"Move Speed: x{moveSpeedMult:0.##}");
-            }
+            if (hp > 0) sb.AppendLine($"Max HP: +{hp}");
+            if (flatMove > 0.001f) sb.AppendLine($"Move Speed: +{flatMove:0.##}");
+            if (flatTurn > 0.001f) sb.AppendLine($"Turn Speed: +{flatTurn:0.##}");
+            if (veilRegen > 0.001f) sb.AppendLine($"Veil Regen: +{veilRegen:0.#}/s");
         }
 
         if (item.UpgradeStrikes > 0)
@@ -100,12 +99,13 @@ public static class InventoryUiTheme
             }
         }
 
-        sb.AppendLine($"Affix Slots: {item.Affixes.Count}/{item.UnlockedAffixSlots} unlocked");
+        AffixRollService.SyncUnlockedSlots(item);
+        sb.AppendLine($"Affixes ({item.Affixes.Count}/{item.UnlockedAffixSlots}):");
         for (int i = 0; i < item.UnlockedAffixSlots; i++)
         {
             string line = i < item.Affixes.Count
                 ? $"  • {item.Affixes[i].FormatDisplay()}"
-                : "  • [Empty Affix Slot - Placeholder]";
+                : "  • [Empty Affix Slot]";
             sb.AppendLine(line);
         }
 
@@ -120,5 +120,15 @@ public static class InventoryUiTheme
         }
 
         return $"{def.DisplayName} ({def.Rarity}) x{quantity}\n{def.Description}";
+    }
+
+    public static string BuildUpgradeCurrencyTooltip(UpgradeCurrencyDefinition? def, int quantity)
+    {
+        if (def == null)
+        {
+            return $"Unknown Upgrade Currency x{quantity}";
+        }
+
+        return $"{def.DisplayName} x{quantity}\n{def.Description}";
     }
 }

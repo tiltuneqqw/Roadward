@@ -27,6 +27,9 @@ public sealed class CraftStoneDefinition
     [JsonPropertyName("rarity")]
     public CraftStoneRarity Rarity { get; set; } = CraftStoneRarity.Common;
 
+    [JsonPropertyName("stoneTier")]
+    public int StoneTier { get; set; } = 1;
+
     [JsonPropertyName("colorHex")]
     public string ColorHex { get; set; } = "#C8D2DC";
 

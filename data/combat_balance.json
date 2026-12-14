@@ -1,17 +1,21 @@
 {
   "player": {
-    "moveSpeed": 7.5,
-    "turnSpeed": 12.0,
-    "attackRange": 2.3,
-    "attackDamage": 25,
-    "attackCooldown": 0.45,
-    "retargetInterval": 0.2,
-    "oneShotStub": true
+	"maxHp": 100,
+	"hpRegenPerSecond": 1.0,
+	"moveSpeed": 5,
+	"turnSpeed": 5,
+	"attackRange": 1,
+	"attackDamage": 8,
+	"attackSpeed": 1.0,
+	"attackWindupSeconds": 0.5,
+	"attackRecoverySeconds": 0.3,
+	"retargetInterval": 0.5,
+	"oneShotStub": false
   },
   "enemy": {
-    "maxHp": 100
+	"maxHp": 5
   },
   "camera": {
-    "followSmoothness": 7.5
+	"followSmoothness": 7.5
   }
 }

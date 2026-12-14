@@ -24,7 +24,7 @@ public sealed class SaveEnvelope
 
 public sealed class JsonFileSaveStorage : ISaveStorage
 {
-    private const int CurrentFormatVersion = 3;
+    private const int CurrentFormatVersion = 4;
     private const string DefaultPath = "user://player_profile_v1.json";
 
     private static readonly JsonSerializerOptions SerializerOptions = new()
@@ -83,7 +83,7 @@ public sealed class JsonFileSaveStorage : ISaveStorage
         {
             FormatVersion = CurrentFormatVersion,
             SavedAtUtc = DateTime.UtcNow.ToString("O"),
-            IntegrityTag = "plain-v3",
+            IntegrityTag = "plain-v4",
             Profile = profile
         };
 

@@ -1,17 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://mjksyp1seam6"]
 
-[ext_resource type="Script" path="res://scripts/core/ArenaNavigationBaker.cs" id="1_baker"]
-[ext_resource type="Script" path="res://scripts/core/IsoCameraRig.cs" id="2_cam"]
-[ext_resource type="Script" path="res://scripts/entities/Player.cs" id="3_player"]
-[ext_resource type="Script" path="res://scripts/core/MapGenerator.cs" id="4_mapgen"]
-[ext_resource type="Script" path="res://scripts/ui/MapRunHud.cs" id="5_hud"]
-[ext_resource type="Script" path="res://scripts/core/FoliageScatter.cs" id="6_foliage"]
+[ext_resource type="Script" uid="uid://dtjj65fvbb1j0" path="res://scripts/core/ArenaNavigationBaker.cs" id="1_baker"]
+[ext_resource type="Script" uid="uid://co3bb58ju7bw0" path="res://scripts/core/IsoCameraRig.cs" id="2_cam"]
+[ext_resource type="Script" uid="uid://d10if2gep2b4d" path="res://scripts/entities/Player.cs" id="3_player"]
+[ext_resource type="Script" uid="uid://cdv3h1uinmqpb" path="res://scripts/core/MapGenerator.cs" id="4_mapgen"]
+[ext_resource type="Script" uid="uid://dvl7x21maseky" path="res://scripts/ui/MapRunHud.cs" id="5_hud"]
+[ext_resource type="Script" uid="uid://cno57xdajq30a" path="res://scripts/core/FoliageScatter.cs" id="6_foliage"]
+[ext_resource type="Script" uid="uid://bodkyyv78yf6e" path="res://scripts/core/LightingController.cs" id="7_lighting"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.38, 0.69, 0.96, 1)
 sky_horizon_color = Color(0.95, 0.89, 0.74, 1)
 ground_bottom_color = Color(0.28, 0.44, 0.22, 1)
-ground_horizon_color = Color(0.76, 0.80, 0.64, 1)
+ground_horizon_color = Color(0.76, 0.8, 0.64, 1)
 sun_angle_max = 35.0
 
 [sub_resource type="Sky" id="Sky_sky"]
@@ -30,8 +31,8 @@ fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.84, 0.88, 0.76, 1)
 fog_density = 0.35
-fog_depth_begin = 48.0
-fog_depth_end = 115.0
+fog_depth_begin = 60.0
+fog_depth_end = 145.0
 adjustment_enabled = true
 adjustment_contrast = 1.05
 adjustment_saturation = 1.14
@@ -51,7 +52,7 @@ radius = 0.45
 height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_visor"]
-albedo_color = Color(0.96, 0.90, 0.72, 1)
+albedo_color = Color(0.96, 0.9, 0.72, 1)
 roughness = 0.35
 
 [sub_resource type="BoxMesh" id="BoxMesh_visor"]
@@ -62,67 +63,61 @@ size = Vector3(0.42, 0.16, 0.22)
 radius = 0.45
 height = 1.8
 
-[node name="MainArena" type="Node3D"]
+[node name="MainArena" type="Node3D" unique_id=1346401262]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=902074721]
 environment = SubResource("Environment_env")
 
-[node name="SunLight" type="DirectionalLight3D" parent="."]
-position = Vector3(0, 18, 0)
-rotation = Vector3(-0.820305, 0.645772, 0)
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=543807756]
+transform = Transform3D(0.7986354, -0.44013986, 0.41043687, 0, 0.6819982, 0.7313539, -0.60181516, -0.5840851, 0.5446679, 0, 18, 0)
 light_color = Color(1, 0.92, 0.76, 1)
 light_energy = 1.35
 shadow_enabled = true
 shadow_bias = 0.04
 shadow_normal_bias = 1.2
 shadow_blur = 2.0
-directional_shadow_mode = 2
-directional_shadow_max_distance = 75.0
+directional_shadow_max_distance = 95.0
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=42417555]
 navigation_mesh = SubResource("NavigationMesh_arena")
 script = ExtResource("1_baker")
-BakeOnReady = false
 
-[node name="FoliageScatter" type="Node3D" parent="."]
+[node name="FoliageScatter" type="Node3D" parent="." unique_id=724232436]
 script = ExtResource("6_foliage")
-TotalInstances = 300
 
-[node name="Player" type="CharacterBody3D" parent="."]
+[node name="LightingController" type="Node" parent="." unique_id=1081049474]
+script = ExtResource("7_lighting")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=29594330]
 script = ExtResource("3_player")
 
-[node name="VisualRoot" type="Node3D" parent="Player"]
+[node name="VisualRoot" type="Node3D" parent="Player" unique_id=490658062]
 
-[node name="BodyMesh" type="MeshInstance3D" parent="Player/VisualRoot"]
-position = Vector3(0, 0.9, 0)
+[node name="BodyMesh" type="MeshInstance3D" parent="Player/VisualRoot" unique_id=518661468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_player")
 
-[node name="VisorMesh" type="MeshInstance3D" parent="Player/VisualRoot"]
-position = Vector3(0, 1.35, -0.38)
+[node name="VisorMesh" type="MeshInstance3D" parent="Player/VisualRoot" unique_id=1121666472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.38)
 mesh = SubResource("BoxMesh_visor")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
-position = Vector3(0, 0.9, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=729371485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_char")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Player"]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Player" unique_id=939198946]
 
-[node name="IsoCameraRig" type="Node3D" parent="."]
+[node name="IsoCameraRig" type="Node3D" parent="." unique_id=1246232573]
 script = ExtResource("2_cam")
 TargetPath = NodePath("../Player")
 
-[node name="Camera3D" type="Camera3D" parent="IsoCameraRig"]
-position = Vector3(12, 17, 12)
+[node name="Camera3D" type="Camera3D" parent="IsoCameraRig" unique_id=243366034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9, 18.4, 17.9)
 current = true
 fov = 30.0
 
-[node name="MapRunHud" type="CanvasLayer" parent="."]
+[node name="MapRunHud" type="CanvasLayer" parent="." unique_id=323098442]
 script = ExtResource("5_hud")
 
-[node name="MapGenerator" type="Node3D" parent="."]
+[node name="MapGenerator" type="Node3D" parent="." unique_id=643132022]
 script = ExtResource("4_mapgen")
-NavigationRegionPath = NodePath("../NavigationRegion3D")
-PlayerPath = NodePath("../Player")
-CameraRigPath = NodePath("../IsoCameraRig")
-HudPath = NodePath("../MapRunHud")
-FoliageScatterPath = NodePath("../FoliageScatter")

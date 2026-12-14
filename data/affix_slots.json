@@ -1,0 +1,71 @@
+{
+  "defaultByMaterial": {
+	"wooden": 0,
+	"copper": 1,
+	"bronze": 1,
+	"iron": 2,
+	"steel": 3
+  },
+  "rules": [
+	{
+	  "matchTag": "TwoHanded",
+	  "slotsByMaterial": {
+		"wooden": 0,
+		"copper": 1,
+		"bronze": 2,
+		"iron": 3,
+		"steel": 4
+	  }
+	},
+	{
+	  "matchTag": "OneHanded",
+	  "slotsByMaterial": {
+		"wooden": 0,
+		"copper": 1,
+		"bronze": 1,
+		"iron": 2,
+		"steel": 3
+	  }
+	},
+	{
+	  "matchTag": "Shield",
+	  "slotsByMaterial": {
+		"wooden": 0,
+		"copper": 1,
+		"bronze": 1,
+		"iron": 2,
+		"steel": 3
+	  }
+	},
+	{
+	  "matchTag": "Chest",
+	  "slotsByMaterial": {
+		"wooden": 0,
+		"copper": 1,
+		"bronze": 2,
+		"iron": 3,
+		"steel": 4
+	  }
+	},
+	{
+	  "matchTag": "Pants",
+	  "slotsByMaterial": {
+		"wooden": 0,
+		"copper": 1,
+		"bronze": 1,
+		"iron": 2,
+		"steel": 3
+	  }
+	},
+	{
+	  "matchTag": "Armor",
+	  "slotsByMaterial": {
+		"wooden": 0,
+		"copper": 1,
+		"bronze": 1,
+		"iron": 2,
+		"steel": 3
+	  }
+	}
+  ]
+}
