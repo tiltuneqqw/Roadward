@@ -32,7 +32,7 @@
 	},
 	{
 	  "id": "onehand_gear_attack_damage",
-	  "displayName": "Gear Attack Damage",
+	  "displayName": "Physical Weapon Damage",
 	  "statType": "LocalWeaponDamageFlat",
 	  "modifierOp": "Flat",
 	  "isInteger": true,

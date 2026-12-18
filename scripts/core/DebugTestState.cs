@@ -8,6 +8,7 @@ public static class DebugTestState
     private static bool _ignoreWeaponRequirements;
     private static bool _showSkillHitboxes;
     private static bool _noCooldown;
+    private static bool _totemAuraEnabled;
     private static bool _allowedSkillsInitialized;
 
     private static readonly HashSet<string> AllowedSkillsWhenIgnoringWeapons = new(StringComparer.OrdinalIgnoreCase);
@@ -48,6 +49,17 @@ public static class DebugTestState
         {
             if (_noCooldown == value) return;
             _noCooldown = value;
+            Changed?.Invoke();
+        }
+    }
+
+    public static bool TotemAuraEnabled
+    {
+        get => _totemAuraEnabled;
+        set
+        {
+            if (_totemAuraEnabled == value) return;
+            _totemAuraEnabled = value;
             Changed?.Invoke();
         }
     }

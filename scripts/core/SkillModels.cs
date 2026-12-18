@@ -13,7 +13,9 @@ public enum SkillType
     None = 0,
     Physical = 1 << 0,
     Magical = 1 << 1,
-    Movement = 1 << 2
+    Movement = 1 << 2,
+    Summon = 1 << 3,
+    Aura = 1 << 4
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
@@ -26,7 +28,17 @@ public enum WeaponRequirement
     TwoHandAxe,
     OneHandDagger,
     OneHandNoShield,
-    Shield
+    Shield,
+    Bow,
+    OneHandStaff,
+    TwoHandStaff,
+    Spellbook,
+    TwoHandTotem,
+    Sword,
+    Dagger,
+    FireMagic,
+    LightningMagic,
+    EarthMagic
 }
 
 public sealed class SkillDatabase
@@ -45,6 +57,10 @@ public sealed class SkillDatabase
 [JsonDerivedType(typeof(ShieldAttackSkillDefinition), "shield_charge")]
 [JsonDerivedType(typeof(ShieldBashSkillDefinition), "shield_bash")]
 [JsonDerivedType(typeof(StabSkillDefinition), "stab")]
+[JsonDerivedType(typeof(RainOfArrowsSkillDefinition), "rain_of_arrows")]
+[JsonDerivedType(typeof(ChargedShotSkillDefinition), "charged_shot")]
+[JsonDerivedType(typeof(TotemAuraSkillDefinition), "totem_aura")]
+[JsonDerivedType(typeof(ElementalProcSkillDefinition), "elemental_proc")]
 public abstract class SkillDefinition
 {
     [JsonPropertyName("id")]
@@ -150,6 +166,63 @@ public sealed class StabSkillDefinition : SkillDefinition
     public float DashDuration { get; set; } = 0.5f;
 }
 
+public sealed class RainOfArrowsSkillDefinition : SkillDefinition
+{
+    [JsonPropertyName("arrowCount")]
+    public int ArrowCount { get; set; } = 10;
+
+    [JsonPropertyName("arrowImpactRadius")]
+    public float ArrowImpactRadius { get; set; } = 0.85f;
+
+    [JsonPropertyName("windupSeconds")]
+    public float WindupSeconds { get; set; } = 0.35f;
+
+    [JsonPropertyName("rainDuration")]
+    public float RainDuration { get; set; } = 0.45f;
+
+    [JsonPropertyName("dropHeight")]
+    public float DropHeight { get; set; } = 9.5f;
+}
+
+public sealed class ChargedShotSkillDefinition : SkillDefinition
+{
+    [JsonPropertyName("chargeDuration")]
+    public float ChargeDuration { get; set; } = 1.5f;
+
+    [JsonPropertyName("projectileSpeedMultiplier")]
+    public float ProjectileSpeedMultiplier { get; set; } = 2.0f;
+}
+
+public sealed class TotemAuraSkillDefinition : SkillDefinition
+{
+    [JsonPropertyName("tickIntervalSeconds")]
+    public float TickIntervalSeconds { get; set; } = 1.0f;
+
+    [JsonPropertyName("durationSeconds")]
+    public float DurationSeconds { get; set; } = 8.0f;
+
+    [JsonPropertyName("castWindupSeconds")]
+    public float CastWindupSeconds { get; set; } = 0.25f;
+}
+
+public sealed class ElementalProcSkillDefinition : SkillDefinition
+{
+    [JsonPropertyName("triggerElement")]
+    public WeaponElement TriggerElement { get; set; } = WeaponElement.Fire;
+
+    [JsonPropertyName("dropHeight")]
+    public float DropHeight { get; set; } = 0.0f;
+
+    [JsonPropertyName("fallSpeed")]
+    public float FallSpeed { get; set; } = 0.0f;
+
+    [JsonPropertyName("scaleFallSpeedWithAttackSpeed")]
+    public bool ScaleFallSpeedWithAttackSpeed { get; set; }
+
+    [JsonPropertyName("stunDurationSeconds")]
+    public float StunDurationSeconds { get; set; } = 0.0f;
+}
+
 public sealed class SkillActivationConditions
 {
     [JsonPropertyName("minRange")]
@@ -157,6 +230,10 @@ public sealed class SkillActivationConditions
 
     [JsonPropertyName("maxRange")]
     public float MaxRange { get; set; } = 3.0f;
+
+    // Optional override: null = true for non-Movement skills, false for Movement gap-closers.
+    [JsonPropertyName("scaleRangeWithAoe")]
+    public bool? ScaleRangeWithAoe { get; set; }
 
     // Weighted thresholds per rarity (e.g. Normal=3 -> 1/3 weight each; triggers when sum >= 1.0).
     [JsonPropertyName("minTargetsByRarity")]

@@ -443,7 +443,10 @@ public sealed class ForgeUpgradeView
 		if (item.Kind == EquipmentKind.Weapon)
 		{
 			EffectiveWeaponStats w = item.ComputeScaledWeaponStats(tier);
-			return w.BlockChancePercent > 0.0f ? $"Block {w.BlockChancePercent:0.#}%" : $"DMG {w.MinDamage}-{w.MaxDamage}";
+			if (w.BlockChancePercent > 0.0f) return $"Block Chance {w.BlockChancePercent:0.#}%";
+			return w.PrimaryDamageType == DamageType.Magical
+				? $"Elemental DMG {w.ElementalMinDamage}-{w.ElementalMaxDamage}"
+				: $"Physical DMG {w.MinDamage}-{w.MaxDamage}";
 		}
 
 		(int arm, int eva, int veil) = item.ComputeScaledArmorStats(tier);

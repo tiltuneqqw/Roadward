@@ -20,7 +20,8 @@ public sealed class CleaveSkillExecution : ISkillExecution
         out bool completedImmediately)
     {
         _def = def;
-        float attackSpeed = player.Inventory.GetEffectiveStats(balanceConfig).AttackSpeed;
+        var agg = player.Inventory.GetAggregatedStats(balanceConfig);
+        float attackSpeed = agg.Weapon.AttackSpeed;
 
         Vector3 facing = targetPos - player.GlobalPosition;
         facing.Y = 0.0f;
@@ -31,10 +32,12 @@ public sealed class CleaveSkillExecution : ISkillExecution
         }
         _facing = facing.Normalized();
         player.Rotation = new Vector3(0.0f, MathF.Atan2(-_facing.X, -_facing.Z), 0.0f);
-        player.PlayActionAnimation("Melee_1H_Attack_Slice_Horizontal", Mathf.Clamp(attackSpeed * 1.1f, 0.8f, 2.0f));
+        player.PlayActionAnimation("Melee_1H_Attack_Slice_Horizontal", Mathf.Clamp(attackSpeed * 1.1f, 0.8f, 3.5f));
 
         bool isMovement = (def.CombinedType & SkillType.Movement) != 0;
-        _windupTimer = isMovement ? 0.0f : balanceConfig.AttackWindupSeconds / Mathf.Max(0.1f, attackSpeed);
+        _windupTimer = (isMovement || agg.NoWindupAndCastWhileMoving)
+            ? 0.0f
+            : balanceConfig.AttackWindupSeconds / Mathf.Max(0.1f, attackSpeed);
         if (_windupTimer <= 0.005f)
         {
             ResolveImpact(player, balanceConfig, controller);

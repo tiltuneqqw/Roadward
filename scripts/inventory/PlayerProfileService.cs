@@ -11,6 +11,8 @@ public static class PlayerProfileService
     private static PlayerProfile? _activeProfile;
 
     public static event Action? ProfileChanged;
+    public static event Action<ExperienceGainResult>? ExperienceGained;
+    public static event Action<int, int, bool>? BossPassiveRewardClaimed;
 
     public static PlayerProfile Profile
     {
@@ -42,6 +44,16 @@ public static class PlayerProfileService
         }
 
         _activeProfile = CreateDefaultVerticalSliceProfile();
+        _storage.SaveProfile(_activeProfile);
+    }
+
+    public static void SaveOnly()
+    {
+        if (_activeProfile == null)
+        {
+            return;
+        }
+
         _storage.SaveProfile(_activeProfile);
     }
 
@@ -96,16 +108,97 @@ public static class PlayerProfileService
         return added;
     }
 
-    public static int GrantPassiveOrb(int amount)
+    public static ExperienceGainResult GrantExperience(long amount)
     {
-        if (amount <= 0) return 0;
-        string orbId = PassiveTreeDataLoader.Get().Config.OrbItem.Id;
-        int added = Profile.Backpack.AddPassiveOrb(orbId, amount);
-        if (added > 0)
+        ExperienceGainResult result = ProgressionService.ApplyExperience(Profile, amount);
+        if (result.LevelsGained > 0 || result.UnlockedPassiveTree)
         {
             SaveAndNotify();
         }
-        return added;
+
+        if (result.XpAdded > 0L)
+        {
+            ExperienceGained?.Invoke(result);
+        }
+
+        return result;
+    }
+
+    public static ExperienceGainResult DebugGrantLevels(int levels)
+    {
+        if (levels <= 0)
+        {
+            return new ExperienceGainResult(0L, Profile.Progression.Level, Profile.Progression.Level, 0, 0, false);
+        }
+
+        Profile.EnsureInitialized();
+        int maxLevel = ProgressionDataLoader.Get().MaxLevel;
+        int startLevel = Profile.Progression.Level;
+        long totalXp = 0L;
+        int totalLevels = 0;
+        int totalPoints = 0;
+        bool unlockedTree = false;
+
+        for (int i = 0; i < levels && Profile.Progression.Level < maxLevel; i++)
+        {
+            long req = ProgressionService.GetXpRequiredForNextLevel(Profile.Progression.Level);
+            long remaining = Math.Max(1L, req - Profile.Progression.CurrentXp);
+            ExperienceGainResult step = ProgressionService.ApplyExperience(Profile, remaining);
+            totalXp += step.XpAdded;
+            totalLevels += step.LevelsGained;
+            totalPoints += step.PassivePointsGranted;
+            unlockedTree |= step.UnlockedPassiveTree;
+        }
+
+        var aggregate = new ExperienceGainResult(
+            totalXp,
+            startLevel,
+            Profile.Progression.Level,
+            totalLevels,
+            totalPoints,
+            unlockedTree);
+
+        if (totalLevels > 0 || unlockedTree)
+        {
+            SaveAndNotify();
+        }
+
+        if (totalXp > 0L)
+        {
+            ExperienceGained?.Invoke(aggregate);
+        }
+
+        return aggregate;
+    }
+
+    public static int GrantPassivePoints(int amount)
+    {
+        if (amount <= 0) return 0;
+        Profile.EnsureInitialized();
+        Profile.PassiveTree.AvailablePoints += amount;
+        Profile.PassiveTree.IsUnlocked = true;
+        SaveAndNotify();
+        return amount;
+    }
+
+    public static bool GrantWeapon(string weaponId, string? tierId = null)
+    {
+        if (string.IsNullOrWhiteSpace(weaponId) || WeaponDataLoader.Get().FindById(weaponId) == null)
+        {
+            return false;
+        }
+
+        string resolvedTier = string.IsNullOrWhiteSpace(tierId)
+            ? MaterialDataLoader.Get().DefaultTierId
+            : tierId;
+        EquipmentInstance weapon = EquipmentInstance.Create(weaponId, EquipmentKind.Weapon, resolvedTier);
+        if (!Profile.Backpack.TryAddEquipment(weapon, out _))
+        {
+            return false;
+        }
+
+        SaveAndNotify();
+        return true;
     }
 
     public static int ClaimBossPassiveReward(int bossLevel, int amount)
@@ -117,10 +210,19 @@ public static class PlayerProfileService
             return 0;
         }
 
-        string orbId = PassiveTreeDataLoader.Get().Config.OrbItem.Id;
-        int added = Profile.Backpack.AddPassiveOrb(orbId, amount);
+        Profile.PassiveTree.AvailablePoints += amount;
+        Profile.PassiveTree.IsUnlocked = true;
+
+        int firstBossLevel = PassiveTreeDataLoader.Get().Config.BossRewards.FirstBossLevel;
+        bool showHint = !Profile.PassiveTree.BossMilestoneExplained && bossLevel >= firstBossLevel;
+        if (showHint)
+        {
+            Profile.PassiveTree.BossMilestoneExplained = true;
+        }
+
         SaveAndNotify();
-        return added;
+        BossPassiveRewardClaimed?.Invoke(bossLevel, amount, showHint);
+        return amount;
     }
 
     public static bool UnlockUpToLevel(int level)

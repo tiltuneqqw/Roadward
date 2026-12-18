@@ -42,7 +42,17 @@ public static class ItemTags
     public const string Bow = "Bow";
     public const string Quiver = "Quiver";
     public const string Staff = "Staff";
+    public const string Wand = "Wand";
+    public const string Spellbook = "Spellbook";
     public const string Quarterstaff = "Quarterstaff";
+    public const string Fire = "Fire";
+    public const string Lightning = "Lightning";
+    public const string Earth = "Earth";
+    public const string Totem = "Totem";
+    public const string Aura = "Aura";
+    public const string Summon = "Summon";
+    public const string Physical = "Physical";
+    public const string Elemental = "Elemental";
     public const string Helmet = "Helmet";
     public const string Chest = "Chest";
     public const string Pants = "Pants";
@@ -171,7 +181,20 @@ public sealed class EquipmentInstance
         {
             WeaponDefinition? def = GetWeaponDef();
             if (def == null) return "WPN";
-            return def.Type == WeaponType.Shield ? "SHD" : "SWD";
+            return def.Type switch
+            {
+                WeaponType.Shield => "SHD",
+                WeaponType.Bow => "BOW",
+                WeaponType.Quiver => "QVR",
+                WeaponType.OneHandStaff => "WND",
+                WeaponType.TwoHandStaff => "STF",
+                WeaponType.Spellbook => "BOK",
+                WeaponType.OneHandAxe or WeaponType.TwoHandAxe => "AXE",
+                WeaponType.OneHandDagger => "DGR",
+                WeaponType.TwoHandQuarterstaff => "QST",
+                WeaponType.TwoHandTotem => "TTM",
+                _ => "SWD"
+            };
         }
 
         ArmorDefinition? armor = GetArmorDef();
@@ -200,7 +223,8 @@ public sealed class EquipmentInstance
         int baseMax = def.BaseMaxDamage > 0 ? Math.Max(baseMin, Mathf.RoundToInt(def.BaseMaxDamage * dmgMult)) : 0;
         float baseAs = def.AttackSpeedBase > 0.0f ? def.AttackSpeedBase * tier.GetStatMultiplier(MaterialStatKeys.AttackSpeed) : 0.0f;
 
-        int localFlatDmg = 0;
+        int localFlatPhys = 0;
+        int localFlatElem = 0;
         float localAsPct = 0.0f;
         if (includeLocalAffixes && Affixes.Count > 0)
         {
@@ -211,7 +235,11 @@ public sealed class EquipmentInstance
                 if (affixDef == null) continue;
                 if (affixDef.StatType == StatType.LocalWeaponDamageFlat)
                 {
-                    localFlatDmg += Mathf.RoundToInt(Affixes[i].Value);
+                    localFlatPhys += Mathf.RoundToInt(Affixes[i].Value);
+                }
+                else if (affixDef.StatType == StatType.LocalWeaponElementalDamageFlat)
+                {
+                    localFlatElem += Mathf.RoundToInt(Affixes[i].Value);
                 }
                 else if (affixDef.StatType == StatType.LocalWeaponAttackSpeedPercent)
                 {
@@ -220,15 +248,23 @@ public sealed class EquipmentInstance
             }
         }
 
-        int minDmg = baseMin > 0 || localFlatDmg > 0 ? Math.Max(1, baseMin + localFlatDmg) : 0;
-        int maxDmg = baseMax > 0 || localFlatDmg > 0 ? Math.Max(minDmg, baseMax + localFlatDmg) : 0;
+        bool isMagical = def.DamageType == DamageType.Magical;
+        int physBaseMin = isMagical ? 0 : baseMin;
+        int physBaseMax = isMagical ? 0 : baseMax;
+        int elemBaseMin = isMagical ? baseMin : 0;
+        int elemBaseMax = isMagical ? baseMax : 0;
+
+        int minDmg = physBaseMin > 0 || localFlatPhys > 0 ? Math.Max(1, physBaseMin + localFlatPhys) : 0;
+        int maxDmg = physBaseMax > 0 || localFlatPhys > 0 ? Math.Max(minDmg, physBaseMax + localFlatPhys) : 0;
+        int elemMin = elemBaseMin > 0 || localFlatElem > 0 ? Math.Max(1, elemBaseMin + localFlatElem) : 0;
+        int elemMax = elemBaseMax > 0 || localFlatElem > 0 ? Math.Max(elemMin, elemBaseMax + localFlatElem) : 0;
         float attackSpeed = baseAs > 0.0f ? baseAs * (1.0f + localAsPct / 100.0f) : 0.0f;
         float critChance = def.BaseCritChance > 0.0f ? def.BaseCritChance * tier.GetStatMultiplier(MaterialStatKeys.CritChance) : 0.0f;
         float critDamage = def.BaseCritDamage > 0.0f ? def.BaseCritDamage * tier.GetStatMultiplier(MaterialStatKeys.CritDamage) : 0.0f;
         float block = def.BlockChancePercent > 0.0f ? def.BlockChancePercent * tier.GetStatMultiplier(MaterialStatKeys.BlockChance) : 0.0f;
         float backMult = def.BackAttackDamageMultiplier > 0.0f ? def.BackAttackDamageMultiplier * tier.GetStatMultiplier(MaterialStatKeys.BackAttack) : 0.0f;
 
-        return new EffectiveWeaponStats(minDmg, maxDmg, attackSpeed, critChance, critDamage, block, backMult);
+        return new EffectiveWeaponStats(minDmg, maxDmg, attackSpeed, critChance, critDamage, block, backMult, def.DamageType, elemMin, elemMax);
     }
 
     public (int Armor, int Evasion, int PhantomVeil) ComputeScaledArmorStats(MaterialTierDefinition? tierOverride = null)

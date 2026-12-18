@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using Godot;
 using LetTheDeadManTalk.Core;
+using LetTheDeadManTalk.Inventory;
+using LetTheDeadManTalk.Passives;
 using LetTheDeadManTalk.UI;
 
 namespace LetTheDeadManTalk.Hideout;
@@ -95,14 +97,15 @@ public partial class HideoutController : Node3D
         _welcomeUi = GetNode<HideoutWelcomeUi>(WelcomeUiPath);
         _hideoutHud = GetNode<HideoutHud>(HideoutHudPath);
         _expeditionUi = GetNode<ExpeditionBoardUi>(ExpeditionUiPath);
-        _inventoryUi = GetNodeOrNull<InventoryWindowUi>(InventoryUiPath);
+        InventoryWindowUi? sceneInventory = GetNodeOrNull<InventoryWindowUi>(InventoryUiPath);
+        if (sceneInventory != null) sceneInventory.QueueFree();
+        PassiveTreeWindowUi? scenePassive = GetNodeOrNull<PassiveTreeWindowUi>(PassiveTreeUiPath);
+        if (scenePassive != null) scenePassive.QueueFree();
+
+        _inventoryUi = PersistentUiRegistry.GetInventory(GetTree());
+        _passiveTreeUi = PersistentUiRegistry.GetPassiveTree(GetTree());
+        PersistentUiRegistry.GetProgressionBanner(GetTree());
         _forgeUi = GetNodeOrNull<ForgeWindowUi>(ForgeUiPath);
-        _passiveTreeUi = GetNodeOrNull<PassiveTreeWindowUi>(PassiveTreeUiPath);
-        if (_passiveTreeUi == null)
-        {
-            _passiveTreeUi = new PassiveTreeWindowUi { Name = "PassiveTreeWindowUi" };
-            AddChild(_passiveTreeUi);
-        }
 
         if (navBaker == null)
         {
@@ -244,6 +247,7 @@ public partial class HideoutController : Node3D
     private void TogglePassiveTreeWindow()
     {
         if (_flowState != HideoutFlowState.Active) return;
+        if (!PassiveTreeService.IsTreeUnlocked(PlayerProfileService.Profile)) return;
         _forgeUi?.Close();
         _inventoryUi?.Close();
         _hideoutHud.CloseStationPanel();
@@ -423,6 +427,7 @@ public partial class HideoutController : Node3D
             SavedHeroYaw = _hero.Rotation.Y;
         }
 
+        CloseModalWindows();
         ExpeditionLaunchConfig.SetPending(launchData);
         Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
 
@@ -432,7 +437,8 @@ public partial class HideoutController : Node3D
             delayBeforeFade: 0.0f,
             fadeOutDuration: 0.50f,
             holdBlackDuration: 0.08f,
-            fadeInDuration: 0.80f);
+            fadeInDuration: 0.80f,
+            overlayLayer: SceneTransitionFader.FullScreenLayer);
     }
 
     public override void _Process(double delta)

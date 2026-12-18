@@ -23,6 +23,7 @@ public sealed class EnemyCombatBrain
     private State _state = State.Idle;
     private float _stateTimer;
     private float _attackCooldown;
+    private float _stunRemaining;
     private string _currentLoopAnim = string.Empty;
 
     public EnemyCombatBrain(
@@ -80,6 +81,21 @@ public sealed class EnemyCombatBrain
         }
     }
 
+    public void ApplyStun(float durationSeconds)
+    {
+        if (_state == State.Dying || durationSeconds <= 0.0f)
+        {
+            return;
+        }
+
+        _stunRemaining = MathF.Max(_stunRemaining, durationSeconds);
+        if (_state == State.AttackWindup)
+        {
+            _state = State.Combat;
+            PlayLoopAnim("Skeletons_Idle");
+        }
+    }
+
     public void OnDied()
     {
         _state = State.Dying;
@@ -122,6 +138,14 @@ public sealed class EnemyCombatBrain
             {
                 PlayLoopAnim("Skeletons_Idle");
             }
+            return;
+        }
+
+        if (_stunRemaining > 0.0f)
+        {
+            _stunRemaining = Mathf.Max(0.0f, _stunRemaining - dt);
+            _owner.Velocity = Vector3.Zero;
+            _owner.MoveAndSlide();
             return;
         }
 

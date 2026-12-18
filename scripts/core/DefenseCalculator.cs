@@ -54,15 +54,20 @@ public static class DefenseCalculator
         EffectiveDefenseStats defense,
         int currentVeil,
         DamageType damageType = DamageType.Physical,
-        float blockChancePercent = 0.0f)
+        float blockChancePercent = 0.0f,
+        bool luckyEvasion = false,
+        float failedEvasionDrRatioPercent = 0.0f,
+        float extraLessDamagePercent = 0.0f)
     {
         if (rawDamage <= 0)
         {
             return new IncomingHitResult(false, false, 0, 0, 0);
         }
 
-        // 1. Evasion check (chance for attacker to miss).
-        if (GD.Randf() * 100.0f < defense.EvasionChancePercent)
+        // 1. Evasion check (roll twice when Lucky Evasion is active).
+        bool evaded = GD.Randf() * 100.0f < defense.EvasionChancePercent
+            || (luckyEvasion && GD.Randf() * 100.0f < defense.EvasionChancePercent);
+        if (evaded)
         {
             return new IncomingHitResult(true, false, 0, 0, 0);
         }
@@ -73,8 +78,17 @@ public static class DefenseCalculator
             return new IncomingHitResult(false, true, 0, 0, 0);
         }
 
-        // 3. Armor percentage damage reduction.
+        // 3. Armor DR + Failed-Evasion DR + Guard Less Damage taken.
         float multiplier = 1.0f - (defense.ArmorReductionPercent / 100.0f);
+        if (failedEvasionDrRatioPercent > 0.0f && defense.EvasionChancePercent > 0.0f)
+        {
+            float failedEvadeDr = Math.Clamp(defense.EvasionChancePercent * (failedEvasionDrRatioPercent / 100.0f), 0.0f, 85.0f);
+            multiplier *= 1.0f - (failedEvadeDr / 100.0f);
+        }
+        if (extraLessDamagePercent > 0.0f)
+        {
+            multiplier *= 1.0f - Math.Clamp(extraLessDamagePercent, 0.0f, 85.0f) / 100.0f;
+        }
         int mitigated = Math.Max(1, Mathf.RoundToInt(rawDamage * multiplier));
 
         // 4. Phantom Veil absorbs damage before HP.

@@ -12,8 +12,8 @@ public partial class PassiveTreeCanvas : Control
     public event Action<PassiveNodeDefinition>? NodeAllocateRequested;
     public event Action<PassiveNodeDefinition>? NodeRespecRequested;
 
-    private const float MinZoom = 0.30f;
-    private const float MaxZoom = 1.85f;
+    private const float MinZoom = 0.20f;
+    private const float MaxZoom = 2.20f;
     private const float ZoomStep = 1.12f;
     private const float DragThresholdPx = 6.0f;
 
@@ -40,7 +40,7 @@ public partial class PassiveTreeCanvas : Control
         if (size.X > 100.0f && size.Y > 100.0f)
         {
             float maxR = PassiveTreeRenderer.GetMaxTreeRadius(PassiveTreeDataLoader.Get());
-            float diameter = (maxR + 105.0f) * 2.0f;
+            float diameter = (maxR + 135.0f) * 2.0f;
             float fit = MathF.Min(size.X, size.Y) / diameter;
             _zoom = Mathf.Clamp(fit, MinZoom, 1.15f);
         }

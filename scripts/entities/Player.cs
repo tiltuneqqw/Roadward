@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Godot;
 using LetTheDeadManTalk.Core;
+using LetTheDeadManTalk.Entities.Skills;
 using LetTheDeadManTalk.Inventory;
 using LetTheDeadManTalk.Passives;
 using LetTheDeadManTalk.UI;
@@ -12,8 +13,6 @@ public partial class Player : CharacterBody3D
 {
 	public const float CollisionRadius = 0.45f;
 	private const string KnightModelPath = "res://assets/player/Knight.glb";
-	private const string StarterSwordPath = "res://assets/weapons/sword_1handed.gltf";
-	private const string StarterShieldPath = "res://assets/weapons/shield_round_color.gltf";
 	private const float EntryRunSpeedMultiplier = 2f;
 	private const float EntryRunAnimSpeedScale = 1.5f;
 	private const float MapClearRunSpeedMultiplier = 1.5f;
@@ -32,6 +31,7 @@ public partial class Player : CharacterBody3D
 	private PlayerBalanceConfig _config = new();
 	private NavigationAgent3D _navAgent = null!;
 	private Node3D? _visualRoot;
+	private Node3D? _knightModel;
 	private WorldHealthBar? _healthBar;
 	private AnimationPlayer? _animPlayer;
 	private float _actionAnimTimer;
@@ -57,6 +57,7 @@ public partial class Player : CharacterBody3D
 
 	private Enemy? _currentTarget;
 	private Enemy? _pendingAttackTarget;
+	private Vector3 _lastMoveTrackPos;
 	private float _attackWindupTimer;
 	private float _attackRecoveryTimer;
 	private float _attackTimer;
@@ -97,9 +98,17 @@ public partial class Player : CharacterBody3D
 		PlayerProfileService.ProfileChanged -= OnProfileChanged;
 	}
 
+	private bool IsBowEquipped => Inventory.MainHand?.Type == WeaponType.Bow;
+	private bool IsMagicRangedEquipped => Inventory.MainHand?.Type is WeaponType.OneHandStaff or WeaponType.TwoHandStaff;
+	private bool IsTotemEquipped => Inventory.MainHand?.Type == WeaponType.TwoHandTotem;
+	private bool IsRangedWeaponEquipped => IsBowEquipped || IsMagicRangedEquipped || IsTotemEquipped;
+	public bool HasAuraEligibleWeapon => Inventory.MainHand?.Type is WeaponType.TwoHandTotem or WeaponType.TwoHandStaff;
+	private bool IsTotemAuraActive => DebugTestState.TotemAuraEnabled && HasAuraEligibleWeapon;
+
 	private void OnProfileChanged()
 	{
 		SyncDynamicStats(healDelta: false);
+		HeroWeaponVisuals.ApplyEquippedWeapons(_knightModel);
 	}
 
 	private void SyncDynamicStats(bool healDelta)
@@ -113,7 +122,7 @@ public partial class Player : CharacterBody3D
 		{
 			CurrentHp += MaxHp - prevMaxHp;
 		}
-		CurrentHp = Mathf.Clamp(CurrentHp, 0, MaxHp);
+		CurrentHp = Mathf.Clamp(CurrentHp, 0, GetHpCap(stats));
 
 		MaxPhantomVeil = stats.Defense.MaxPhantomVeil;
 		if (healDelta && MaxPhantomVeil > prevMaxVeil && !IsDead)
@@ -133,6 +142,28 @@ public partial class Player : CharacterBody3D
 		return MathF.Max(0.25f, baseRadius * (1.0f + aoePct / 100.0f));
 	}
 
+	public float GetSqrtAoeScaledRange(float baseRange)
+	{
+		float aoePct = Inventory.GetAggregatedStats(_config).AreaOfEffectPercent;
+		float aoeMult = MathF.Sqrt(MathF.Max(0.25f, 1.0f + aoePct / 100.0f));
+		return MathF.Max(0.5f, baseRange * aoeMult);
+	}
+
+	public float GetEffectiveBowAttackRange() => GetSqrtAoeScaledRange(_config.BowAttackRange);
+
+	public float GetEffectiveProjectileRange()
+	{
+		return MathF.Max(GetEffectiveBowAttackRange(), GetSqrtAoeScaledRange(_config.ProjectileRange));
+	}
+
+	public void OnSkillUsed()
+	{
+		ApplyPassiveTrigger(PassiveTriggerType.OnSkillUse);
+	}
+
+	private int GetHpCap(AggregatedPlayerStats agg) =>
+		agg.RegenOvercapMultiplier > 1.0f ? Mathf.RoundToInt(MaxHp * agg.RegenOvercapMultiplier) : MaxHp;
+
 	public void DealDamageToEnemy(
 		Enemy target,
 		int damage,
@@ -142,7 +173,31 @@ public partial class Player : CharacterBody3D
 		bool isBasicAttack = false)
 	{
 		bool wasAlive = target.IsAlive;
-		target.TakeDamage(damage, _config.OneShotStub, isCrit, source, damageType);
+		AggregatedPlayerStats agg = Inventory.GetAggregatedStats(_config);
+		bool bypassBlock = isCrit && agg.CritBypassesBlock;
+		target.TakeDamage(damage, _config.OneShotStub, isCrit, source, damageType, bypassBlock);
+
+		if (!IsDead && wasAlive && damage > 0 && agg.LifeLeechPercent > 0.0f)
+		{
+			float healMult = MathF.Max(0.1f, 1.0f + agg.HealEffectivenessPercent / 100.0f);
+			float leechAmount = damage * (agg.LifeLeechPercent / 100.0f) * healMult;
+			int hpCap = GetHpCap(agg);
+			if (agg.InstantLeechAndBloodlust)
+			{
+				if (CurrentHp < hpCap)
+				{
+					int instantHeal = Math.Max(1, Mathf.RoundToInt(leechAmount));
+					CurrentHp = Mathf.Min(hpCap, CurrentHp + instantHeal);
+					_healthBar?.SetHealth(CurrentHp, MaxHp);
+				}
+			}
+			else
+			{
+				PassiveRuntime.AddLeechPool(leechAmount, 2.0f);
+			}
+		}
+
+		ApplyPassiveTrigger(PassiveTriggerType.OnHit);
 
 		if (isBasicAttack)
 		{
@@ -168,11 +223,24 @@ public partial class Player : CharacterBody3D
 			Skills.ReduceAllCooldowns(outcome.CooldownReductionSeconds);
 		}
 
-		if (!IsDead && outcome.RestoreHpPercent > 0.0f && CurrentHp < MaxHp)
+		if (!IsDead && outcome.SacrificeHpPercent > 0.0f && CurrentHp > 1)
 		{
-			int heal = Math.Max(1, Mathf.RoundToInt(MaxHp * (outcome.RestoreHpPercent / 100.0f)));
-			CurrentHp = Mathf.Min(MaxHp, CurrentHp + heal);
+			int cost = Math.Max(1, Mathf.RoundToInt(MaxHp * (outcome.SacrificeHpPercent / 100.0f)));
+			CurrentHp = Mathf.Max(1, CurrentHp - cost);
 			_healthBar?.SetHealth(CurrentHp, MaxHp);
+		}
+
+		if (!IsDead && outcome.RestoreHpPercent > 0.0f)
+		{
+			AggregatedPlayerStats agg = Inventory.GetAggregatedStats(_config);
+			int hpCap = GetHpCap(agg);
+			if (CurrentHp < hpCap)
+			{
+				float healMult = MathF.Max(0.1f, 1.0f + agg.HealEffectivenessPercent / 100.0f);
+				int heal = Math.Max(1, Mathf.RoundToInt(MaxHp * (outcome.RestoreHpPercent / 100.0f) * healMult));
+				CurrentHp = Mathf.Min(hpCap, CurrentHp + heal);
+				_healthBar?.SetHealth(CurrentHp, MaxHp);
+			}
 		}
 
 		if (!IsDead && outcome.RestoreVeilPercent > 0.0f && MaxPhantomVeil > 0 && _phantomVeilFloat < MaxPhantomVeil)
@@ -238,9 +306,9 @@ public partial class Player : CharacterBody3D
 		knightModel.RotationDegrees = new Vector3(0.0f, 180.0f, 0.0f);
 		knightModel.Scale = Vector3.One * 0.92f;
 		_visualRoot.AddChild(knightModel);
+		_knightModel = knightModel;
 
-		RigAnimationLoader.AttachWeaponToBone(knightModel, "handslot.r", StarterSwordPath);
-		RigAnimationLoader.AttachWeaponToBone(knightModel, "handslot.l", StarterShieldPath);
+		HeroWeaponVisuals.ApplyEquippedWeapons(_knightModel);
 
 		_animPlayer = RigAnimationLoader.AttachMediumAnimations(knightModel);
 		UpdateLocomotionAnimation(isMoving: false);
@@ -253,7 +321,9 @@ public partial class Player : CharacterBody3D
 			return;
 		}
 
-		string desired = isMoving ? "Running_A" : "Idle_A";
+		string desired = isMoving
+			? "Running_A"
+			: (IsBowEquipped && _animPlayer.HasAnimation("Ranged_Bow_Idle") ? "Ranged_Bow_Idle" : "Idle_A");
 		if (_currentLocomotionAnim == desired || !_animPlayer.HasAnimation(desired))
 		{
 			return;
@@ -271,9 +341,17 @@ public partial class Player : CharacterBody3D
 			return new IncomingHitResult(false, false, 0, 0, 0);
 		}
 
-		EffectiveDefenseStats defense = Inventory.GetEffectiveDefenseStats();
-		float blockChance = Inventory.GetEffectiveStats(_config).BlockChancePercent;
-		IncomingHitResult result = DefenseCalculator.ResolveIncomingHit(rawAmount, defense, CurrentPhantomVeil, damageType, blockChance);
+		AggregatedPlayerStats agg = Inventory.GetAggregatedStats(_config);
+		float guardLessDmg = PassiveRuntime.PeekGuardLessDamagePercent();
+		IncomingHitResult result = DefenseCalculator.ResolveIncomingHit(
+			rawAmount,
+			agg.Defense,
+			CurrentPhantomVeil,
+			damageType,
+			agg.Weapon.BlockChancePercent,
+			agg.LuckyEvasion,
+			agg.FailedEvasionDrRatioPercent,
+			guardLessDmg);
 
 		Node spawnParent = GetTree().CurrentScene ?? GetParent();
 		Vector3 popupPos = GlobalPosition + new Vector3(0.0f, 2.55f, 0.0f);
@@ -296,7 +374,17 @@ public partial class Player : CharacterBody3D
 			return result;
 		}
 
+		if (PassiveRuntime.ConsumeGuardStacks())
+		{
+			SyncDynamicStats(healDelta: false);
+		}
 		ApplyPassiveTrigger(PassiveTriggerType.OnHitTaken);
+
+		if (result.MitigatedDamage > 0 && agg.DamageTakenRecoupPercent > 0.0f)
+		{
+			float healMult = MathF.Max(0.1f, 1.0f + agg.HealEffectivenessPercent / 100.0f);
+			PassiveRuntime.AddRecoupPool(result.MitigatedDamage * (agg.DamageTakenRecoupPercent / 100.0f) * healMult, 4.0f);
+		}
 
 		_veilRechargeDelayTimer = ArmorDataLoader.Get().Formulas.VeilRechargeDelaySeconds;
 
@@ -365,6 +453,7 @@ public partial class Player : CharacterBody3D
 		_currentTarget = null;
 		_isForfeiting = false;
 		_isAdvancingToNextMap = false;
+		_lastMoveTrackPos = GlobalPosition;
 
 		_entrySpawnPosition = entrySpawnPosition ?? GlobalPosition;
 		_retreatTargetPosition = retreatTargetPosition ?? _entrySpawnPosition;
@@ -444,6 +533,13 @@ public partial class Player : CharacterBody3D
 		float dt = (float)delta;
 		UpdateTimers(dt);
 
+		float proximityRadius = PassiveTreeService.GetEffectMoveDistance(PlayerProfileService.Profile, PassiveEffectKind.MoreMoveSpeedWhenNoEnemyNearby);
+		bool noEnemyNearby = proximityRadius > 0.0f && IsNoEnemyWithinRadius(proximityRadius);
+		if (PassiveRuntime.SetNoEnemyNearby(PlayerProfileService.Profile, noEnemyNearby))
+		{
+			SyncDynamicStats(healDelta: false);
+		}
+
 		if (_isForfeiting)
 		{
 			UpdateForfeitRetreat(dt);
@@ -459,18 +555,36 @@ public partial class Player : CharacterBody3D
 		if (_isEnteringMap)
 		{
 			UpdateMapEntryRun(dt);
+			_lastMoveTrackPos = GlobalPosition;
 			if (_isEnteringMap)
 			{
 				return;
 			}
 		}
 
+		Vector3 moveDelta = GlobalPosition - _lastMoveTrackPos;
+		moveDelta.Y = 0.0f;
+		float movedMeters = moveDelta.Length();
+		_lastMoveTrackPos = GlobalPosition;
+		bool movedThisFrame = movedMeters > 0.005f && movedMeters < 15.0f;
+		bool moveStateChanged = PassiveRuntime.SetMoving(PlayerProfileService.Profile, movedThisFrame);
+		bool moveDistChanged = movedMeters > 0.001f && movedMeters < 15.0f
+			&& PassiveRuntime.RecordMovementDistance(PlayerProfileService.Profile, movedMeters);
+		if (moveStateChanged || moveDistChanged)
+		{
+			SyncDynamicStats(healDelta: false);
+		}
+
+		TotemAuraEffect.SyncForPlayer(this, _config);
+
 		Skills.Tick(dt, this, _config);
 
-		if (Skills.IsBusy)
+		if (Skills.IsBusyBlockingMovement)
 		{
 			return;
 		}
+
+		bool noWindupMoveCast = Inventory.GetAggregatedStats(_config).NoWindupAndCastWhileMoving;
 
 		if (_pendingAttackTarget != null)
 		{
@@ -478,7 +592,7 @@ public partial class Player : CharacterBody3D
 			return;
 		}
 
-		if (_attackRecoveryTimer > 0.0f)
+		if (!noWindupMoveCast && _attackRecoveryTimer > 0.0f)
 		{
 			StopMovement();
 			return;
@@ -518,15 +632,28 @@ public partial class Player : CharacterBody3D
 		// Auto-cast Leap (4-7m) or Cleave (<=3m) whenever ready.
 		if (Skills.TryAutoCast(this, _config, _currentTarget, centerDistance))
 		{
-			StopMovement();
-			return;
+			if (Skills.IsBusyBlockingMovement)
+			{
+				StopMovement();
+				return;
+			}
 		}
 
-		if (edgeDistance <= _config.AttackRange)
+		bool auraOrTotem = IsTotemEquipped || IsTotemAuraActive;
+		bool isRanged = IsRangedWeaponEquipped;
+		float effectiveRange = auraOrTotem
+			? _config.TotemAttackRange
+			: (isRanged ? GetEffectiveBowAttackRange() : _config.AttackRange);
+		float effectiveDistance = isRanged ? centerDistance : edgeDistance;
+
+		if (effectiveDistance <= effectiveRange)
 		{
 			StopMovement();
 			FacePoint(_currentTarget.GlobalPosition, dt);
-			TryAttack(_currentTarget);
+			if (!auraOrTotem)
+			{
+				TryAttack(_currentTarget);
+			}
 			return;
 		}
 
@@ -582,25 +709,33 @@ public partial class Player : CharacterBody3D
 			_attackRecoveryTimer = Mathf.Max(0.0f, _attackRecoveryTimer - dt);
 		}
 
-		if (PassiveRuntime.Tick(dt))
+		AggregatedPlayerStats agg = Inventory.GetAggregatedStats(_config);
+		float regenSpeedMult = MathF.Max(0.25f, 1.0f + agg.HpRegenSpeedPercent / 100.0f);
+		if (PassiveRuntime.Tick(dt, PlayerProfileService.Profile, out float hotHealMaxHpPct, out float leechHealFlat, regenSpeedMult, agg.CooldownRecoveryPercent))
 		{
 			SyncDynamicStats(healDelta: false);
 		}
 
-		UpdateHealthRegen(dt);
+		UpdateHealthRegen(dt, hotHealMaxHpPct, leechHealFlat);
 		UpdatePhantomVeilRecharge(dt);
 	}
 
-	private void UpdateHealthRegen(float dt)
+	private void UpdateHealthRegen(float dt, float passiveHotMaxHpPct = 0.0f, float leechHealFlat = 0.0f)
 	{
-		float hpRegenPerSec = Inventory.GetAggregatedStats(_config).HpRegenPerSecond;
-		if (IsDead || CurrentHp >= MaxHp || hpRegenPerSec <= 0.0f)
+		AggregatedPlayerStats agg = Inventory.GetAggregatedStats(_config);
+		int hpCap = GetHpCap(agg);
+		float healMult = MathF.Max(0.1f, 1.0f + agg.HealEffectivenessPercent / 100.0f);
+		float baseHeal = agg.HpRegenPerSecond * dt * healMult;
+		float hotHeal = passiveHotMaxHpPct > 0.0f ? MaxHp * (passiveHotMaxHpPct / 100.0f) * healMult : 0.0f;
+		float totalHeal = baseHeal + hotHeal + leechHealFlat;
+
+		if (IsDead || CurrentHp >= hpCap || totalHeal <= 0.0f)
 		{
 			_hpRegenRemainder = 0.0f;
 			return;
 		}
 
-		_hpRegenRemainder += hpRegenPerSec * dt;
+		_hpRegenRemainder += totalHeal;
 		int heal = Mathf.FloorToInt(_hpRegenRemainder);
 		if (heal <= 0)
 		{
@@ -608,7 +743,7 @@ public partial class Player : CharacterBody3D
 		}
 
 		_hpRegenRemainder -= heal;
-		CurrentHp = Mathf.Min(MaxHp, CurrentHp + heal);
+		CurrentHp = Mathf.Min(hpCap, CurrentHp + heal);
 		_healthBar?.SetHealth(CurrentHp, MaxHp);
 	}
 
@@ -766,16 +901,39 @@ public partial class Player : CharacterBody3D
 
 	private void TryAttack(Enemy target)
 	{
-		if (_attackTimer > 0.0f || !Skills.CanAct || _pendingAttackTarget != null)
+		if (IsTotemEquipped || IsTotemAuraActive || _attackTimer > 0.0f || !Skills.CanAct || _pendingAttackTarget != null)
 		{
 			return;
 		}
 
-		EffectiveWeaponStats stats = Inventory.GetEffectiveStats(_config);
+		AggregatedPlayerStats agg = Inventory.GetAggregatedStats(_config);
+		EffectiveWeaponStats stats = agg.Weapon;
 		float attackSpeed = Mathf.Max(0.1f, stats.AttackSpeed);
-		PlayActionAnimation("Melee_1H_Attack_Chop", Mathf.Clamp(attackSpeed, 0.8f, 1.8f));
+		if (IsMagicRangedEquipped && Inventory.MainHand?.Element == WeaponElement.Fire)
+		{
+			attackSpeed = Mathf.Max(0.1f, attackSpeed * MathF.Max(0.15f, _config.FireCastSpeedMultiplier));
+		}
 
-		float windup = _config.AttackWindupSeconds / attackSpeed;
+		float windup = agg.NoWindupAndCastWhileMoving ? 0.0f : _config.AttackWindupSeconds / attackSpeed;
+		if (!agg.NoWindupAndCastWhileMoving)
+		{
+			if (IsBowEquipped)
+			{
+				PlayBowDrawAnimation(attackSpeed, windup);
+			}
+			else if (IsMagicRangedEquipped)
+			{
+				string castAnim = _animPlayer != null && _animPlayer.HasAnimation("Ranged_Magic_Shoot")
+					? "Ranged_Magic_Shoot"
+					: "Ranged_Magic_Spellcasting";
+				PlayActionAnimation(castAnim, Mathf.Clamp(attackSpeed * 1.15f, 0.8f, 2.2f), restart: true);
+			}
+			else
+			{
+				PlayActionAnimation("Melee_1H_Attack_Chop", Mathf.Clamp(attackSpeed, 0.8f, 1.8f));
+			}
+		}
+
 		if (windup > 0.005f)
 		{
 			_pendingAttackTarget = target;
@@ -819,17 +977,141 @@ public partial class Player : CharacterBody3D
 		_attackRecoveryTimer = Mathf.Max(_attackRecoveryTimer, recovery);
 	}
 
+	private void PlayBowDrawAnimation(float attackSpeed, float windupSeconds)
+	{
+		if (_animPlayer == null)
+		{
+			return;
+		}
+
+		string drawAnim = _animPlayer.HasAnimation("Ranged_Bow_Draw")
+			? "Ranged_Bow_Draw"
+			: "Ranged_2H_Aiming";
+		Animation? clip = _animPlayer.HasAnimation(drawAnim) ? _animPlayer.GetAnimation(drawAnim) : null;
+		float speedScale = clip != null && windupSeconds > 0.05f
+			? Mathf.Clamp((float)clip.Length / windupSeconds, 0.85f, 4.0f)
+			: Mathf.Clamp(attackSpeed, 0.85f, 2.5f);
+		PlayActionAnimation(drawAnim, speedScale, restart: true);
+	}
+
+	private void PlayBowReleaseAnimation(float attackSpeed)
+	{
+		if (_animPlayer == null)
+		{
+			return;
+		}
+
+		string releaseAnim = _animPlayer.HasAnimation("Ranged_Bow_Release")
+			? "Ranged_Bow_Release"
+			: "Ranged_2H_Shoot";
+		PlayActionAnimation(releaseAnim, Mathf.Clamp(attackSpeed * 1.8f, 1.1f, 3.5f), restart: true);
+	}
+
 	private void ResolveBasicAttackHit(Enemy target, float attackSpeed)
 	{
+		if (IsTotemEquipped || IsTotemAuraActive)
+		{
+			return;
+		}
+
+		Node scene = GetTree().CurrentScene ?? GetParent();
+		AggregatedPlayerStats agg = Inventory.GetAggregatedStats(_config);
+
+		if (IsBowEquipped)
+		{
+			PlayBowReleaseAnimation(attackSpeed);
+			Vector3 toTarget = target.GlobalPosition - GlobalPosition;
+			toTarget.Y = 0.0f;
+			Vector3 aimDir = toTarget.LengthSquared() > 0.0001f
+				? toTarget.Normalized()
+				: -GlobalTransform.Basis.Z.Normalized();
+			Vector3 muzzleOrigin = GlobalPosition + aimDir * 0.45f;
+			PlayerProjectile.SpawnVolley(scene, this, _config, muzzleOrigin, target, agg);
+
+			_attackTimer = 1.0f / attackSpeed;
+			Skills.TriggerGlobalDelay(attackSpeed);
+			TriggerAttackRecovery(attackSpeed);
+			return;
+		}
+
+		if (IsMagicRangedEquipped)
+		{
+			WeaponElement element = Inventory.MainHand?.Element ?? WeaponElement.None;
+			if (element == WeaponElement.Fire)
+			{
+				attackSpeed = Mathf.Max(0.1f, attackSpeed * MathF.Max(0.15f, _config.FireCastSpeedMultiplier));
+			}
+
+			if (element == WeaponElement.Lightning)
+			{
+				MagicAttackResolver.FireLightningArc(scene, this, _config, target, agg);
+			}
+			else
+			{
+				Vector3 toTarget = target.GlobalPosition - GlobalPosition;
+				toTarget.Y = 0.0f;
+				Vector3 aimDir = toTarget.LengthSquared() > 0.0001f
+					? toTarget.Normalized()
+					: -GlobalTransform.Basis.Z.Normalized();
+				Vector3 muzzleOrigin = GlobalPosition + aimDir * 0.55f;
+				PlayerProjectile.SpawnMagicVolley(scene, this, _config, muzzleOrigin, target, agg, element);
+			}
+
+			_attackTimer = 1.0f / attackSpeed;
+			Skills.TriggerGlobalDelay(attackSpeed);
+			TriggerAttackRecovery(attackSpeed);
+			return;
+		}
+
+		DamageType primaryType = agg.Weapon.PrimaryDamageType;
 		bool isBackAttack = target.IsBackAttackFrom(GlobalPosition);
 		int damage = Inventory.RollDamage(_config, out bool isCrit, isBackAttack);
-		Node scene = GetTree().CurrentScene ?? GetParent();
 		AttackSlashVfx.SpawnBasicSlash(scene, GlobalPosition, target.GlobalPosition, isCrit);
 		string source = isBackAttack ? "Attack Back" : "Attack";
-		DealDamageToEnemy(target, damage, isCrit, source, DamageType.Physical, isBasicAttack: true);
+		DealDamageToEnemy(target, damage, isCrit, source, primaryType, isBasicAttack: true);
+
+		if (primaryType == DamageType.Physical && agg.MeleeSplashDamagePercent > 0.0f)
+		{
+			float splashRadius = GetEffectiveSkillRadius(2.2f);
+			int splashDmg = Math.Max(1, Mathf.RoundToInt(damage * (agg.MeleeSplashDamagePercent / 100.0f)));
+			Vector3 hitOrigin = target.GlobalPosition;
+			foreach (Node node in scene.GetTree().GetNodesInGroup(Enemy.GroupName))
+			{
+				if (node is not Enemy other || other == target || !IsInstanceValid(other) || !other.IsAlive)
+				{
+					continue;
+				}
+				float maxDist = splashRadius + other.CollisionRadius;
+				if (HorizontalDistance(hitOrigin, other.GlobalPosition) <= maxDist)
+				{
+					DealDamageToEnemy(other, splashDmg, isCrit: false, "Splash", DamageType.Physical, isBasicAttack: false);
+				}
+			}
+		}
+
 		_attackTimer = 1.0f / attackSpeed;
 		Skills.TriggerGlobalDelay(attackSpeed);
 		TriggerAttackRecovery(attackSpeed);
+	}
+
+	private bool IsNoEnemyWithinRadius(float radius)
+	{
+		float maxSq = radius * radius;
+		foreach (Node node in GetTree().GetNodesInGroup(Enemy.GroupName))
+		{
+			if (node is not Enemy enemy || !IsInstanceValid(enemy) || !enemy.IsAlive)
+			{
+				continue;
+			}
+
+			float dx = enemy.GlobalPosition.X - GlobalPosition.X;
+			float dz = enemy.GlobalPosition.Z - GlobalPosition.Z;
+			if (dx * dx + dz * dz <= maxSq)
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private void FacePoint(Vector3 worldPoint, float dt)

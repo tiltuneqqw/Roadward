@@ -15,6 +15,7 @@ public partial class PassiveTreeWindowUi : CanvasLayer
     private Label _orbsLabel = null!;
     private Label _goldLabel = null!;
     private Label _pointsLabel = null!;
+    private Label _coresLabel = null!;
     private Label _nodeTitleLabel = null!;
     private Label _nodeBodyLabel = null!;
     private Label _statusLabel = null!;
@@ -42,15 +43,19 @@ public partial class PassiveTreeWindowUi : CanvasLayer
 
     public void Open()
     {
+        if (!PassiveTreeService.IsTreeUnlocked(PlayerProfileService.Profile))
+        {
+            return;
+        }
         _root.Visible = true;
-        _statusLabel.Text = "Drag: Pan  |  Wheel: Zoom  |  LMB: Allocate (1 Talent Orb)  |  RMB: Remove (Gold)";
+        _statusLabel.Text = "Drag: Pan  |  Wheel: Zoom  |  LMB: Allocate (1 Point)  |  RMB: Remove (Gold)";
         Refresh();
         CallDeferred(nameof(DeferredResetView));
     }
 
     public void Close()
     {
-        if (!_root.Visible) return;
+        if (_root == null || !_root.Visible) return;
         _root.Visible = false;
         _hoveredNode = null;
         Closed?.Invoke();
@@ -129,9 +134,14 @@ public partial class PassiveTreeWindowUi : CanvasLayer
         _pointsLabel.AddThemeFontSizeOverride("font_size", 13);
         _pointsLabel.AddThemeColorOverride("font_color", InventoryUiTheme.MutedText);
 
+        _coresLabel = new Label();
+        _coresLabel.AddThemeFontSizeOverride("font_size", 13);
+        _coresLabel.AddThemeColorOverride("font_color", Color.FromHtml("#FFD166"));
+
         var zoomOutBtn = MakeHeaderButton("-", () => _canvas.AdjustZoom(0.85f));
         var zoomInBtn = MakeHeaderButton("+", () => _canvas.AdjustZoom(1.18f));
         var centerBtn = MakeHeaderButton("Center", () => _canvas.ResetView());
+        var resetBtn = MakeHeaderButton("Reset", OnResetAllPressed);
         var reloadBtn = MakeHeaderButton("Reload", OnReloadJsonPressed);
         var closeBtn = MakeHeaderButton("X", Close);
 
@@ -139,9 +149,11 @@ public partial class PassiveTreeWindowUi : CanvasLayer
         header.AddChild(_orbsLabel);
         header.AddChild(_goldLabel);
         header.AddChild(_pointsLabel);
+        header.AddChild(_coresLabel);
         header.AddChild(zoomOutBtn);
         header.AddChild(zoomInBtn);
         header.AddChild(centerBtn);
+        header.AddChild(resetBtn);
         header.AddChild(reloadBtn);
         header.AddChild(closeBtn);
         parent.AddChild(header);
@@ -177,7 +189,7 @@ public partial class PassiveTreeWindowUi : CanvasLayer
 
         _nodeBodyLabel = new Label
         {
-            Text = "Boss Lv.5 drops 3 Talent Orbs; every subsequent boss drops 1 (every 5th level drops 2).",
+            Text = "Every character level grants +1 Passive Point. Boss Lv.5 grants +3; subsequent bosses grant +1 (+2 every 5th level).",
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
             ClipText = true,
             CustomMinimumSize = new Vector2(0.0f, 40.0f),
@@ -236,6 +248,14 @@ public partial class PassiveTreeWindowUi : CanvasLayer
         Refresh();
     }
 
+    private void OnResetAllPressed()
+    {
+        PassiveActionResult res = PassiveTreeService.TryResetAll(PlayerProfileService.Profile);
+        _statusLabel.Text = res.Message;
+        _statusLabel.AddThemeColorOverride("font_color", res.Success ? Color.FromHtml("#FFD166") : Color.FromHtml("#F08A7E"));
+        Refresh();
+    }
+
     private void OnReloadJsonPressed()
     {
         PassiveTreeDatabase db = PassiveTreeDataLoader.Reload();
@@ -255,12 +275,21 @@ public partial class PassiveTreeWindowUi : CanvasLayer
         PlayerProfile profile = PlayerProfileService.Profile;
         profile.EnsureInitialized();
 
-        int orbs = PassiveTreeService.GetAvailableOrbs(profile);
-        int spent = profile.PassiveTree.GetSpentPointCount(db.Config.OriginNodeId);
+        if (!PassiveTreeService.IsTreeUnlocked(profile) && IsOpen)
+        {
+            Close();
+            return;
+        }
 
-        _orbsLabel.Text = $"{db.Config.OrbItem.DisplayName}s: {orbs}";
+        int points = PassiveTreeService.GetAvailablePoints(profile);
+        int spent = profile.PassiveTree.GetSpentPointCount(db.Config.OriginNodeId);
+        int usedCores = PassiveCoreLimitSolver.CountAllocatedCores(db, profile.PassiveTree);
+        int maxCores = PassiveCoreLimitSolver.GetMaxCoreSlots(db);
+
+        _orbsLabel.Text = $"Passive Points: {points}";
         _goldLabel.Text = $"Gold: {profile.Currency.Gold}";
         _pointsLabel.Text = $"Allocated: {spent}";
+        _coresLabel.Text = $"Cores: {usedCores}/{maxCores}";
 
         RefreshInspector();
         _canvas.QueueRedraw();
@@ -272,7 +301,7 @@ public partial class PassiveTreeWindowUi : CanvasLayer
         {
             _nodeTitleLabel.Text = "Hover any node to inspect";
             _nodeTitleLabel.AddThemeColorOverride("font_color", Color.FromHtml("#F8E5B8"));
-            _nodeBodyLabel.Text = "Boss Lv.5 drops 3 Talent Orbs (first clear); subsequent bosses drop 1 (every 5th level drops 2).";
+            _nodeBodyLabel.Text = "Every character level grants +1 Passive Point. Boss Lv.5 grants +3; subsequent bosses grant +1 (+2 every 5th level).";
             return;
         }
 
@@ -282,7 +311,7 @@ public partial class PassiveTreeWindowUi : CanvasLayer
         PassiveBranchDefinition? secondary = _hoveredNode.IsBridge ? db.FindBranch(_hoveredNode.SecondaryBranchId) : null;
 
         string branchTag = secondary != null
-            ? $"{primary?.DisplayName ?? _hoveredNode.BranchId} / {secondary.DisplayName} (Bridge)"
+            ? $"{primary?.DisplayName ?? _hoveredNode.BranchId} / {secondary.DisplayName} (Shared Core)"
             : (primary?.DisplayName ?? "Center");
         string tierTag = _hoveredNode.Tier.ToString().ToUpperInvariant();
         string placeholderTag = _hoveredNode.IsPlaceholder ? " [PLACEHOLDER]" : string.Empty;
@@ -298,13 +327,14 @@ public partial class PassiveTreeWindowUi : CanvasLayer
         else if (profile.PassiveTree.IsAllocated(_hoveredNode.Id))
         {
             int goldCost = db.Config.GetRespecGoldCost(_hoveredNode.Tier);
+            string costText = goldCost > 0 ? $"for {goldCost} Gold" : "(Free)";
             actionHint = PassiveTreeService.CanRespec(profile, _hoveredNode.Id, out _, out string respecReason)
-                ? $"ALLOCATED  |  RMB: Remove for {goldCost} Gold (refunds 1 {db.Config.OrbItem.DisplayName})."
+                ? $"ALLOCATED  |  RMB: Remove {costText} (refunds 1 Passive Point)."
                 : $"ALLOCATED  |  Cannot remove: {respecReason}";
         }
         else if (PassiveTreeService.CanAllocate(profile, _hoveredNode.Id, out string allocReason))
         {
-            actionHint = $"AVAILABLE  |  LMB: Allocate (costs 1 {db.Config.OrbItem.DisplayName}).";
+            actionHint = $"AVAILABLE  |  LMB: Allocate (costs 1 Passive Point).";
         }
         else
         {

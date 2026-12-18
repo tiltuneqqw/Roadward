@@ -33,6 +33,51 @@ public sealed class PlayerBalanceConfig
     [JsonPropertyName("attackRange")]
     public float AttackRange { get; set; } = 2.2f;
 
+    [JsonPropertyName("bowAttackRange")]
+    public float BowAttackRange { get; set; } = 8.0f;
+
+    [JsonPropertyName("totemAttackRange")]
+    public float TotemAttackRange { get; set; } = 2.5f;
+
+    [JsonPropertyName("projectileRange")]
+    public float ProjectileRange { get; set; } = 8.5f;
+
+    [JsonPropertyName("projectileSpeed")]
+    public float ProjectileSpeed { get; set; } = 18.0f;
+
+    [JsonPropertyName("bowArrowHitRadius")]
+    public float BowArrowHitRadius { get; set; } = 0.65f;
+
+    [JsonPropertyName("bowArrowChainRadius")]
+    public float BowArrowChainRadius { get; set; } = 6.5f;
+
+    [JsonPropertyName("bowArrowMaxLifetime")]
+    public float BowArrowMaxLifetime { get; set; } = 2.5f;
+
+    [JsonPropertyName("bowMultishotSpreadDegrees")]
+    public float BowMultishotSpreadDegrees { get; set; } = 14.0f;
+
+    [JsonPropertyName("lightningBaseChains")]
+    public int LightningBaseChains { get; set; } = 2;
+
+    [JsonPropertyName("lightningChainRadius")]
+    public float LightningChainRadius { get; set; } = 6.5f;
+
+    [JsonPropertyName("fireCastSpeedMultiplier")]
+    public float FireCastSpeedMultiplier { get; set; } = 0.78f;
+
+    [JsonPropertyName("fireProjectileSpeedMultiplier")]
+    public float FireProjectileSpeedMultiplier { get; set; } = 0.62f;
+
+    [JsonPropertyName("fireSplashRadius")]
+    public float FireSplashRadius { get; set; } = 1.5f;
+
+    [JsonPropertyName("fireSplashDamagePercent")]
+    public float FireSplashDamagePercent { get; set; } = 75.0f;
+
+    [JsonPropertyName("earthMicroStunSeconds")]
+    public float EarthMicroStunSeconds { get; set; } = 0.25f;
+
     [JsonPropertyName("attackDamage")]
     public int AttackDamage { get; set; } = 8;
 

@@ -1,6 +1,8 @@
 using System;
 using Godot;
 using LetTheDeadManTalk.Core;
+using LetTheDeadManTalk.Entities;
+using LetTheDeadManTalk.Inventory;
 using LetTheDeadManTalk.UI;
 
 namespace LetTheDeadManTalk.Hideout;
@@ -17,8 +19,6 @@ public partial class HideoutHero : CharacterBody3D
     }
 
     private const string KnightModelPath = "res://assets/player/Knight.glb";
-    private const string StarterSwordPath = "res://assets/weapons/sword_1handed.gltf";
-    private const string StarterShieldPath = "res://assets/weapons/shield_round_color.gltf";
     private const float ArrivalDistance = 0.42f;
 
     public HeroState State { get; private set; } = HeroState.Sitting;
@@ -28,6 +28,7 @@ public partial class HideoutHero : CharacterBody3D
     public event Action? Seated;
 
     private NavigationAgent3D _navAgent = null!;
+    private Node3D? _knightModel;
     private AnimationPlayer? _animPlayer;
     private float _moveSpeed = 5.5f;
     private float _turnSpeed = 10.0f;
@@ -49,8 +50,20 @@ public partial class HideoutHero : CharacterBody3D
         _navAgent.PathDesiredDistance = 0.55f;
         _navAgent.TargetDesiredDistance = 0.45f;
 
+        PlayerProfileService.ProfileChanged += OnProfileChanged;
+
         SetupKnightVisual();
         AddChild(ContactShadow.Create(1.35f));
+    }
+
+    public override void _ExitTree()
+    {
+        PlayerProfileService.ProfileChanged -= OnProfileChanged;
+    }
+
+    private void OnProfileChanged()
+    {
+        HeroWeaponVisuals.ApplyEquippedWeapons(_knightModel);
     }
 
     public void PlaceSeatedAtCampfire(Vector3 sitPos, Vector3 campfirePos)
@@ -353,9 +366,9 @@ public partial class HideoutHero : CharacterBody3D
         knightModel.RotationDegrees = new Vector3(0.0f, 180.0f, 0.0f);
         knightModel.Scale = Vector3.One * 0.92f;
         visualRoot.AddChild(knightModel);
+        _knightModel = knightModel;
 
-        RigAnimationLoader.AttachWeaponToBone(knightModel, "handslot.r", StarterSwordPath);
-        RigAnimationLoader.AttachWeaponToBone(knightModel, "handslot.l", StarterShieldPath);
+        HeroWeaponVisuals.ApplyEquippedWeapons(_knightModel);
         _animPlayer = RigAnimationLoader.AttachMediumAnimations(knightModel);
     }
 

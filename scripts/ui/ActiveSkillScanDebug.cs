@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Godot;
 using LetTheDeadManTalk.Core;
 using LetTheDeadManTalk.Entities;
+using LetTheDeadManTalk.Entities.Skills;
 
 namespace LetTheDeadManTalk.UI;
 
@@ -72,33 +73,63 @@ public partial class ActiveSkillScanDebug : MeshInstance3D
             Color color = PickSkillColor(def);
             color.A = isReady ? 0.90f : 0.28f;
 
+            float effectiveRadius = _player.GetEffectiveSkillRadius(def.Radius);
+            (float minRange, float maxRange) = SkillAreaHelper.GetEffectiveActivationRanges(def, _player);
+
             bool hasAreaScan = def.ActivationConditions.MinTargetsByRarity != null
                 && def.ActivationConditions.MinTargetsByRarity.Count > 0;
 
-            if (hasAreaScan)
+            if (def is RainOfArrowsSkillDefinition or ElementalProcSkillDefinition)
             {
-                DrawSectorOutline(origin, baseYaw, def.Radius, def.ActivationConeAngleDeg, color);
+                Color rangeColor = color;
+                rangeColor.A *= 0.45f;
+                DrawSectorOutline(origin, baseYaw, maxRange, 360.0f, rangeColor);
+                (Vector3 impactCenter, float impactYaw) = ResolveImpactPreview(origin, forward, baseYaw, MathF.Min(maxRange, 6.0f));
+                DrawSectorOutline(impactCenter, impactYaw, effectiveRadius, 360.0f, color);
             }
-            else if (def.ActivationConditions.MaxRange > 0.1f)
+            else if (def is ChargedShotSkillDefinition)
+            {
+                Color rangeColor = color;
+                rangeColor.A *= 0.35f;
+                DrawSectorOutline(origin, baseYaw, maxRange, 360.0f, rangeColor);
+                DrawCorridorOutline(origin, forward, def.Radius, _player.GetEffectiveProjectileRange(), color);
+            }
+            else if (hasAreaScan)
+            {
+                DrawSectorOutline(origin, baseYaw, effectiveRadius, def.ActivationConeAngleDeg, color);
+                if (maxRange > 0.1f && (def.ActivationConeAngleDeg < 359.0f || MathF.Abs(maxRange - effectiveRadius) > 0.05f))
+                {
+                    Color maxColor = color;
+                    maxColor.A *= 0.55f;
+                    DrawSectorOutline(origin, baseYaw, maxRange, 360.0f, maxColor);
+                }
+                if (minRange > 0.1f)
+                {
+                    Color inner = color;
+                    inner.A *= 0.35f;
+                    DrawSectorOutline(origin, baseYaw, minRange, 360.0f, inner);
+                }
+            }
+            else if (maxRange > 0.1f)
             {
                 // Range-based movement skills: show min..max activation ring around the player.
-                DrawSectorOutline(origin, baseYaw, def.ActivationConditions.MaxRange, 360.0f, color);
-                if (def.ActivationConditions.MinRange > 0.1f)
+                DrawSectorOutline(origin, baseYaw, maxRange, 360.0f, color);
+                if (minRange > 0.1f)
                 {
                     Color inner = color;
                     inner.A *= 0.45f;
-                    DrawSectorOutline(origin, baseYaw, def.ActivationConditions.MinRange, 360.0f, inner);
+                    DrawSectorOutline(origin, baseYaw, minRange, 360.0f, inner);
                 }
 
-                // Also show impact AoE arc/circle (Shield Charge 1.5m 180-deg from player, Leap 4m 360-deg at target).
+                // Also show AoE-scaled impact arc/circle (Shield Charge 180-deg from player, Leap 360-deg at target).
                 if (def is ShieldAttackSkillDefinition chargeDef)
                 {
-                    DrawSectorOutline(origin, baseYaw, chargeDef.Radius, chargeDef.ConeAngleDeg, color);
+                    DrawSectorOutline(origin, baseYaw, effectiveRadius, chargeDef.ConeAngleDeg, color);
                 }
-                else if (def is LeapSkillDefinition leapDef)
+                else if (def is LeapSkillDefinition)
                 {
-                    (Vector3 impactCenter, float impactYaw) = ResolveImpactPreview(origin, forward, baseYaw, def.ActivationConditions.MinRange);
-                    DrawSectorOutline(impactCenter, impactYaw, leapDef.Radius, 360.0f, color);
+                    (Vector3 impactCenter, float impactYaw) = ResolveImpactPreview(origin, forward, baseYaw, minRange);
+                    DrawSectorOutline(impactCenter, impactYaw, effectiveRadius, 360.0f, color);
                 }
             }
         }
@@ -118,6 +149,20 @@ public partial class ActiveSkillScanDebug : MeshInstance3D
         }
 
         return (playerOrigin + playerForward * fallbackDist, playerYaw);
+    }
+
+    private void DrawCorridorOutline(Vector3 origin, Vector3 forward, float halfWidth, float length, Color color)
+    {
+        Vector3 right = new(forward.Z, 0.0f, -forward.X);
+        Vector3 bl = origin - right * halfWidth;
+        Vector3 br = origin + right * halfWidth;
+        Vector3 fl = bl + forward * length;
+        Vector3 fr = br + forward * length;
+
+        AddLine(bl, br, color);
+        AddLine(br, fr, color);
+        AddLine(fr, fl, color);
+        AddLine(fl, bl, color);
     }
 
     private void DrawSectorOutline(Vector3 origin, float baseYaw, float radius, float coneAngleDeg, Color color)
@@ -164,6 +209,10 @@ public partial class ActiveSkillScanDebug : MeshInstance3D
         ShieldBashSkillDefinition => Color.FromHtml("#FFD24C"),
         ShieldAttackSkillDefinition => Color.FromHtml("#FF943B"),
         StabSkillDefinition => Color.FromHtml("#FF5CE0"),
+        RainOfArrowsSkillDefinition => Color.FromHtml("#6EF2A0"),
+        ChargedShotSkillDefinition => Color.FromHtml("#FFE066"),
+        TotemAuraSkillDefinition => Color.FromHtml("#5EEAD4"),
+        ElementalProcSkillDefinition proc => HeroWeaponVisuals.GetElementColor(proc.TriggerElement),
         _ => Color.FromHtml("#52F27A")
     };
 }

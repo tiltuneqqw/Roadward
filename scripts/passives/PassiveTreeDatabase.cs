@@ -14,20 +14,14 @@ public sealed class PassiveTreeDatabase
     [JsonPropertyName("config")]
     public PassiveTreeConfig Config { get; set; } = new();
 
-    [JsonPropertyName("branchTemplate")]
-    public BranchTemplateConfig? BranchTemplate { get; set; }
+    [JsonPropertyName("layoutPath")]
+    public string? LayoutPath { get; set; }
 
     [JsonPropertyName("branches")]
     public List<PassiveBranchDefinition> Branches { get; set; } = new();
 
-    [JsonPropertyName("bridges")]
-    public List<BridgeNodeSpec>? Bridges { get; set; }
-
-    [JsonPropertyName("nodeOverrides")]
-    public Dictionary<string, NodeOverrideSpec>? NodeOverrides { get; set; }
-
-    [JsonPropertyName("customNodes")]
-    public List<PassiveNodeDefinition>? CustomNodes { get; set; }
+    [JsonPropertyName("nodeContent")]
+    public Dictionary<string, NodeContentSpec>? NodeContent { get; set; }
 
     [JsonPropertyName("nodes")]
     public List<PassiveNodeDefinition> Nodes { get; set; } = new();
@@ -35,17 +29,29 @@ public sealed class PassiveTreeDatabase
     private Dictionary<string, PassiveNodeDefinition>? _nodeMap;
     private Dictionary<string, PassiveBranchDefinition>? _branchMap;
     private Dictionary<string, HashSet<string>>? _adjacency;
+    private readonly List<(PassiveNodeDefinition A, PassiveNodeDefinition B)> _uniqueEdges = new();
+
+    public IReadOnlyList<(PassiveNodeDefinition A, PassiveNodeDefinition B)> UniqueEdges
+    {
+        get
+        {
+            if (_adjacency == null) BuildIndex();
+            return _uniqueEdges;
+        }
+    }
 
     public void BuildIndex()
     {
-        if (BranchTemplate != null && BranchTemplate.Nodes.Count > 0)
+        List<PassiveNodeDefinition>? layoutNodes = PassiveTreeLayoutLoader.TryLoadFromLayout(this);
+        if (layoutNodes != null && layoutNodes.Count > 0)
         {
-            Nodes = PassiveTreeTemplateBuilder.BuildExpandedNodes(this);
+            Nodes = layoutNodes;
         }
 
         _nodeMap = new Dictionary<string, PassiveNodeDefinition>(Nodes.Count, StringComparer.Ordinal);
         _branchMap = new Dictionary<string, PassiveBranchDefinition>(Branches.Count, StringComparer.Ordinal);
         _adjacency = new Dictionary<string, HashSet<string>>(Nodes.Count, StringComparer.Ordinal);
+        _uniqueEdges.Clear();
 
         for (int i = 0; i < Branches.Count; i++)
         {
@@ -61,7 +67,8 @@ public sealed class PassiveTreeDatabase
             _adjacency[n.Id] = new HashSet<string>(StringComparer.Ordinal);
         }
 
-        // Normalize edges to be symmetric (undirected graph) so JSON only needs to declare a link once if desired.
+        // Normalize edges to be symmetric (undirected graph) and cache deduplicated draw edges.
+        var edgeKeys = new HashSet<string>(StringComparer.Ordinal);
         for (int i = 0; i < Nodes.Count; i++)
         {
             PassiveNodeDefinition n = Nodes[i];
@@ -73,6 +80,54 @@ public sealed class PassiveTreeDatabase
                 if (!_adjacency.TryGetValue(otherId, out HashSet<string>? otherSet)) continue;
                 set.Add(otherId);
                 otherSet.Add(n.Id);
+
+                string key = string.CompareOrdinal(n.Id, otherId) < 0 ? $"{n.Id}|{otherId}" : $"{otherId}|{n.Id}";
+                if (edgeKeys.Add(key) && _nodeMap.TryGetValue(otherId, out PassiveNodeDefinition? otherNode))
+                {
+                    _uniqueEdges.Add((n, otherNode));
+                }
+            }
+        }
+
+        DetectCoreBranches();
+    }
+
+    // Automatically detects which Core nodes are shared across two adjacent branches based on neighbor sectors.
+    private void DetectCoreBranches()
+    {
+        if (_nodeMap == null || _adjacency == null) return;
+
+        for (int i = 0; i < Nodes.Count; i++)
+        {
+            PassiveNodeDefinition n = Nodes[i];
+            n.CoreBranches.Clear();
+            if (n.Tier != PassiveNodeTier.Core) continue;
+
+            if (!string.IsNullOrWhiteSpace(n.BranchId) && !string.Equals(n.BranchId, "origin", StringComparison.OrdinalIgnoreCase))
+            {
+                n.CoreBranches.Add(n.BranchId);
+            }
+            if (!string.IsNullOrWhiteSpace(n.SecondaryBranchId) && !n.CoreBranches.Contains(n.SecondaryBranchId))
+            {
+                n.CoreBranches.Add(n.SecondaryBranchId);
+            }
+
+            if (_adjacency.TryGetValue(n.Id, out HashSet<string>? neighbors))
+            {
+                foreach (string nbId in neighbors)
+                {
+                    if (!_nodeMap.TryGetValue(nbId, out PassiveNodeDefinition? nb)) continue;
+                    if (string.IsNullOrWhiteSpace(nb.BranchId) || string.Equals(nb.BranchId, "origin", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (!n.CoreBranches.Contains(nb.BranchId))
+                    {
+                        n.CoreBranches.Add(nb.BranchId);
+                    }
+                }
+            }
+
+            if (n.CoreBranches.Count >= 2 && string.IsNullOrWhiteSpace(n.SecondaryBranchId))
+            {
+                n.SecondaryBranchId = n.CoreBranches[1];
             }
         }
     }

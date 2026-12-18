@@ -20,7 +20,8 @@ public sealed class ShieldBashSkillExecution : ISkillExecution
         out bool completedImmediately)
     {
         _def = def;
-        float attackSpeed = player.Inventory.GetEffectiveStats(balanceConfig).AttackSpeed;
+        var agg = player.Inventory.GetAggregatedStats(balanceConfig);
+        float attackSpeed = agg.Weapon.AttackSpeed;
 
         Vector3 facing = targetPos - player.GlobalPosition;
         facing.Y = 0.0f;
@@ -31,9 +32,11 @@ public sealed class ShieldBashSkillExecution : ISkillExecution
         }
         _facing = facing.Normalized();
         player.Rotation = new Vector3(0.0f, MathF.Atan2(-_facing.X, -_facing.Z), 0.0f);
-        player.PlayActionAnimation("Melee_Block_Attack", Mathf.Clamp(attackSpeed * 1.15f, 0.9f, 2.0f), restart: true);
+        player.PlayActionAnimation("Melee_Block_Attack", Mathf.Clamp(attackSpeed * 1.15f, 0.9f, 3.5f), restart: true);
 
-        _windupTimer = balanceConfig.AttackWindupSeconds / Mathf.Max(0.1f, attackSpeed);
+        _windupTimer = agg.NoWindupAndCastWhileMoving
+            ? 0.0f
+            : balanceConfig.AttackWindupSeconds / Mathf.Max(0.1f, attackSpeed);
         if (_windupTimer <= 0.005f)
         {
             ResolveImpact(player, balanceConfig, controller);

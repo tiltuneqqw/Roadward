@@ -166,6 +166,7 @@ public sealed class MapRunContext
     public bool HasRiver { get; init; }
     public int MapLevel { get; init; }
     public float Difficulty { get; init; }
+    public float RewardMultiplier { get; init; } = 1.0f;
     public float LevelHpGrowthFactor { get; init; } = 1.189f;
     public float LevelDamageGrowthFactor { get; init; } = 1.107f;
     public int TotalNormalPacks { get; init; }
@@ -173,6 +174,7 @@ public sealed class MapRunContext
     public string TimeOfDay { get; set; } = "Day";
     public Node3D? PlayerNode { get; set; }
     public Action<LootDropResult>? OnLootPickedUp { get; set; }
+    public Action<Vector3, int, MobRarity>? OnEnemyKilled { get; set; }
 }
 
 public static class MapDataLoader

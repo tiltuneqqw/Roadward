@@ -1,0 +1,5783 @@
+{
+  "schemaVersion": 3,
+  "nodes": [
+	{
+	  "id": "origin",
+	  "sector": "origin",
+	  "tier": "Origin",
+	  "angleDeg": 0,
+	  "radius": 0,
+	  "neighbors": [
+		"physical_damage_1 1",
+		"critical_hit_1 1",
+		"attack_speed_1 1",
+		"cooldown_recovery_1 1",
+		"elemental_damage_1 1",
+		"area_coverage_1 1",
+		"movement_speed_1 1",
+		"defense_global_1 1",
+        "defense_hp_1 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_1 1",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -40,
+	  "radius": 100,
+	  "neighbors": [
+		"origin",
+        "physical_damage_1 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_1 2",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -40,
+	  "radius": 150,
+	  "neighbors": [
+		"physical_damage_1 1",
+        "physical_damage_3 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_4 2",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -35,
+	  "radius": 250,
+	  "neighbors": [
+		"physical_damage_3 1",
+        "physical_damage_5 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_5 2",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -35,
+	  "radius": 300,
+	  "neighbors": [
+		"physical_damage_4 2",
+		"physical_damage_6 3",
+        "physical_damage_6 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_4 1",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -45,
+	  "radius": 250,
+	  "neighbors": [
+		"physical_damage_3 1",
+        "physical_damage_5 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_5 1",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -45,
+	  "radius": 300,
+	  "neighbors": [
+		"physical_damage_4 1",
+		"physical_damage_6 1",
+        "physical_damage_6 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_7 1",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -50,
+	  "radius": 400,
+	  "neighbors": [
+		"physical_damage_6 1",
+        "physical_damage_8 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_7 2",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -40,
+	  "radius": 400,
+	  "neighbors": [
+		"physical_damage_6 2",
+        "physical_damage_8 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_7 3",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -30,
+	  "radius": 400,
+	  "neighbors": [
+		"physical_damage_6 3",
+        "physical_damage_8 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_8 3",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -30,
+	  "radius": 450,
+	  "neighbors": [
+		"physical_damage_7 3",
+        "physical_damage_9 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_8 2",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -40,
+	  "radius": 450,
+	  "neighbors": [
+		"physical_damage_7 2",
+        "physical_damage_9 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_8 1",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -50,
+	  "radius": 450,
+	  "neighbors": [
+		"physical_damage_7 1",
+        "physical_damage_9 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_10 1",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -50,
+	  "radius": 550,
+	  "neighbors": [
+		"physical_damage_9 1",
+        "physical_damage_11 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_11 1",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -50,
+	  "radius": 600,
+	  "neighbors": [
+		"physical_damage_10 1",
+		"physical_damage_12 1",
+        "physical_damage_12 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_13 1",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -55,
+	  "radius": 700,
+	  "neighbors": [
+		"physical_damage_12 1",
+        "physical_damage_14 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_14 1",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -55,
+	  "radius": 750,
+	  "neighbors": [
+		"physical_damage_13 1",
+        "physical_damage_15 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_16 1",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -55,
+	  "radius": 850,
+	  "neighbors": [
+		"physical_damage_15 1",
+        "physical_damage_17 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_17 1",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -55,
+	  "radius": 900,
+	  "neighbors": [
+		"physical_damage_16 1",
+        "physical_damage_18 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_16 2",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -45,
+	  "radius": 850,
+	  "neighbors": [
+		"physical_damage_15 2",
+        "physical_damage_17 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_17 2",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -45,
+	  "radius": 900,
+	  "neighbors": [
+		"physical_damage_16 2",
+        "physical_damage_18 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_16 3",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -35,
+	  "radius": 850,
+	  "neighbors": [
+		"physical_damage_15 3",
+        "physical_damage_17 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_17 3",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -35,
+	  "radius": 900,
+	  "neighbors": [
+		"physical_damage_16 3",
+        "physical_damage_18 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_16 4",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -25,
+	  "radius": 850,
+	  "neighbors": [
+		"physical_damage_15 4",
+        "physical_damage_17 4"
+	  ]
+	},
+	{
+	  "id": "physical_damage_17 4",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -25,
+	  "radius": 900,
+	  "neighbors": [
+		"physical_damage_16 4",
+        "physical_damage_18 4"
+	  ]
+	},
+	{
+	  "id": "physical_damage_14 2",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -45,
+	  "radius": 750,
+	  "neighbors": [
+		"physical_damage_13 2",
+        "physical_damage_15 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_13 2",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -45,
+	  "radius": 700,
+	  "neighbors": [
+		"physical_damage_12 2",
+        "physical_damage_14 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_13 3",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -35,
+	  "radius": 700,
+	  "neighbors": [
+		"physical_damage_12 3",
+        "physical_damage_14 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_14 3",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -35,
+	  "radius": 750,
+	  "neighbors": [
+		"physical_damage_13 3",
+        "physical_damage_15 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_13 4",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -25,
+	  "radius": 700,
+	  "neighbors": [
+		"physical_damage_12 4",
+        "physical_damage_14 4"
+	  ]
+	},
+	{
+	  "id": "physical_damage_14 4",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -25,
+	  "radius": 750,
+	  "neighbors": [
+		"physical_damage_13 4",
+        "physical_damage_15 4"
+	  ]
+	},
+	{
+	  "id": "physical_damage_11 2",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -40,
+	  "radius": 600,
+	  "neighbors": [
+		"physical_damage_10 2",
+		"physical_damage_12 3",
+        "physical_damage_12 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_10 2",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -40,
+	  "radius": 550,
+	  "neighbors": [
+		"physical_damage_9 2",
+        "physical_damage_11 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_10 3",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -30,
+	  "radius": 550,
+	  "neighbors": [
+		"physical_damage_9 3",
+        "physical_damage_11 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_11 3",
+	  "sector": "physical_damage",
+	  "tier": "Minor",
+	  "angleDeg": -30,
+	  "radius": 600,
+	  "neighbors": [
+		"physical_damage_10 3",
+		"physical_damage_12 4",
+        "physical_damage_12 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_3 1",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -40,
+	  "radius": 200,
+	  "neighbors": [
+		"physical_damage_1 2",
+		"physical_damage_4 1",
+        "physical_damage_4 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_6 3",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -30,
+	  "radius": 350,
+	  "neighbors": [
+		"physical_damage_5 2",
+        "physical_damage_7 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_9 3",
+	  "sector": "physical_damage",
+	  "tier": "Crucial",
+	  "angleDeg": -30,
+	  "radius": 500,
+	  "neighbors": [
+		"physical_damage_8 3",
+        "physical_damage_10 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_15 1",
+	  "sector": "physical_damage",
+	  "tier": "Crucial",
+	  "angleDeg": -55,
+	  "radius": 800,
+	  "neighbors": [
+		"physical_damage_14 1",
+        "physical_damage_16 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_core 2",
+	  "sector": "physical_damage",
+	  "tier": "Core",
+	  "angleDeg": -50,
+	  "radius": 1050,
+	  "neighbors": [
+		"physical_damage_18 1",
+        "physical_damage_18 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_core 3",
+	  "sector": "physical_damage",
+	  "tier": "Core",
+	  "angleDeg": -40,
+	  "radius": 1050,
+	  "neighbors": [
+		"physical_damage_18 3",
+        "physical_damage_18 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_core 4",
+	  "sector": "physical_damage",
+	  "tier": "Core",
+	  "angleDeg": -30,
+	  "radius": 1050,
+	  "neighbors": [
+		"physical_damage_18 3",
+        "physical_damage_18 4"
+	  ]
+	},
+	{
+	  "id": "physical_damage_core 5",
+	  "sector": "physical_damage",
+	  "tier": "Core",
+	  "angleDeg": -20,
+	  "radius": 1050,
+	  "neighbors": [
+		"physical_damage_18 4",
+        "critical_hit_18 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_15 2",
+	  "sector": "physical_damage",
+	  "tier": "Crucial",
+	  "angleDeg": -45,
+	  "radius": 800,
+	  "neighbors": [
+		"physical_damage_14 2",
+        "physical_damage_16 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_15 3",
+	  "sector": "physical_damage",
+	  "tier": "Crucial",
+	  "angleDeg": -35,
+	  "radius": 800,
+	  "neighbors": [
+		"physical_damage_14 3",
+        "physical_damage_16 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_15 4",
+	  "sector": "physical_damage",
+	  "tier": "Crucial",
+	  "angleDeg": -25,
+	  "radius": 800,
+	  "neighbors": [
+		"physical_damage_14 4",
+        "physical_damage_16 4"
+	  ]
+	},
+	{
+	  "id": "physical_damage_6 2",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -40,
+	  "radius": 350,
+	  "neighbors": [
+		"physical_damage_5 1",
+		"physical_damage_7 2",
+        "physical_damage_5 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_9 2",
+	  "sector": "physical_damage",
+	  "tier": "Crucial",
+	  "angleDeg": -40,
+	  "radius": 500,
+	  "neighbors": [
+		"physical_damage_8 2",
+        "physical_damage_10 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_6 1",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -50,
+	  "radius": 350,
+	  "neighbors": [
+		"physical_damage_5 1",
+        "physical_damage_7 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_12 1",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -55,
+	  "radius": 650,
+	  "neighbors": [
+		"physical_damage_11 1",
+        "physical_damage_13 1"
+	  ]
+	},
+	{
+	  "id": "physical_damage_18 1",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -55,
+	  "radius": 950,
+	  "neighbors": [
+		"physical_damage_17 1",
+		"physical_damage_core 2",
+        "defense_hp_core 5"
+	  ]
+	},
+	{
+	  "id": "physical_damage_12 2",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -45,
+	  "radius": 650,
+	  "neighbors": [
+		"physical_damage_11 1",
+		"physical_damage_13 2",
+        "physical_damage_11 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_12 3",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -35,
+	  "radius": 650,
+	  "neighbors": [
+		"physical_damage_11 2",
+		"physical_damage_13 3",
+        "physical_damage_11 3"
+	  ]
+	},
+	{
+	  "id": "physical_damage_12 4",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -25,
+	  "radius": 650,
+	  "neighbors": [
+		"physical_damage_11 3",
+        "physical_damage_13 4"
+	  ]
+	},
+	{
+	  "id": "physical_damage_18 4",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -25,
+	  "radius": 950,
+	  "neighbors": [
+		"physical_damage_17 4",
+		"physical_damage_core 5",
+        "physical_damage_core 4"
+	  ]
+	},
+	{
+	  "id": "physical_damage_18 3",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -35,
+	  "radius": 950,
+	  "neighbors": [
+		"physical_damage_17 3",
+		"physical_damage_core 3",
+        "physical_damage_core 4"
+	  ]
+	},
+	{
+	  "id": "physical_damage_18 2",
+	  "sector": "physical_damage",
+	  "tier": "Major",
+	  "angleDeg": -45,
+	  "radius": 950,
+	  "neighbors": [
+		"physical_damage_17 2",
+		"physical_damage_core 3",
+        "physical_damage_core 2"
+	  ]
+	},
+	{
+	  "id": "physical_damage_9 1",
+	  "sector": "physical_damage",
+	  "tier": "Crucial",
+	  "angleDeg": -50,
+	  "radius": 500,
+	  "neighbors": [
+		"physical_damage_8 1",
+        "physical_damage_10 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_1 1",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 0,
+	  "radius": 100,
+	  "neighbors": [
+		"origin",
+        "critical_hit_1 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_1 2",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -0,
+	  "radius": 150,
+	  "neighbors": [
+		"critical_hit_1 1",
+        "critical_hit_3 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_4 2",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 5,
+	  "radius": 250,
+	  "neighbors": [
+		"critical_hit_3 1",
+        "critical_hit_5 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_5 2",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 5,
+	  "radius": 300,
+	  "neighbors": [
+		"critical_hit_4 2",
+		"critical_hit_6 3",
+        "critical_hit_6 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_4 1",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -5,
+	  "radius": 250,
+	  "neighbors": [
+		"critical_hit_3 1",
+        "critical_hit_5 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_5 1",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -5,
+	  "radius": 300,
+	  "neighbors": [
+		"critical_hit_4 1",
+		"critical_hit_6 1",
+        "critical_hit_6 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_7 1",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -10,
+	  "radius": 400,
+	  "neighbors": [
+		"critical_hit_6 1",
+        "critical_hit_8 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_7 2",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 0,
+	  "radius": 400,
+	  "neighbors": [
+		"critical_hit_6 2",
+        "critical_hit_8 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_7 3",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 10,
+	  "radius": 400,
+	  "neighbors": [
+		"critical_hit_6 3",
+        "critical_hit_8 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_8 3",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 10,
+	  "radius": 450,
+	  "neighbors": [
+		"critical_hit_7 3",
+        "critical_hit_9 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_8 2",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 0,
+	  "radius": 450,
+	  "neighbors": [
+		"critical_hit_7 2",
+        "critical_hit_9 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_8 1",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -10,
+	  "radius": 450,
+	  "neighbors": [
+		"critical_hit_7 1",
+        "critical_hit_9 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_10 1",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -10,
+	  "radius": 550,
+	  "neighbors": [
+		"critical_hit_9 1",
+        "critical_hit_11 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_11 1",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -10,
+	  "radius": 600,
+	  "neighbors": [
+		"critical_hit_10 1",
+		"critical_hit_12 1",
+        "critical_hit_12 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_13 1",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -15,
+	  "radius": 700,
+	  "neighbors": [
+		"critical_hit_12 1",
+        "critical_hit_14 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_14 1",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -15,
+	  "radius": 750,
+	  "neighbors": [
+		"critical_hit_13 1",
+        "critical_hit_15 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_16 1",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -15,
+	  "radius": 850,
+	  "neighbors": [
+		"critical_hit_15 1",
+        "critical_hit_17 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_17 1",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -15,
+	  "radius": 900,
+	  "neighbors": [
+		"critical_hit_16 1",
+        "critical_hit_18 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_16 2",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -5,
+	  "radius": 850,
+	  "neighbors": [
+		"critical_hit_15 2",
+        "critical_hit_17 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_17 2",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -5,
+	  "radius": 900,
+	  "neighbors": [
+		"critical_hit_16 2",
+        "critical_hit_18 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_16 3",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 5,
+	  "radius": 850,
+	  "neighbors": [
+		"critical_hit_15 3",
+        "critical_hit_17 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_17 3",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 5,
+	  "radius": 900,
+	  "neighbors": [
+		"critical_hit_16 3",
+        "critical_hit_18 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_16 4",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 15,
+	  "radius": 850,
+	  "neighbors": [
+		"critical_hit_15 4",
+        "critical_hit_17 4"
+	  ]
+	},
+	{
+	  "id": "critical_hit_17 4",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 15,
+	  "radius": 900,
+	  "neighbors": [
+		"critical_hit_16 4",
+        "critical_hit_18 4"
+	  ]
+	},
+	{
+	  "id": "critical_hit_14 2",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -5,
+	  "radius": 750,
+	  "neighbors": [
+		"critical_hit_13 2",
+        "critical_hit_15 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_13 2",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -5,
+	  "radius": 700,
+	  "neighbors": [
+		"critical_hit_12 2",
+        "critical_hit_14 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_13 3",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 5,
+	  "radius": 700,
+	  "neighbors": [
+		"critical_hit_12 3",
+        "critical_hit_14 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_14 3",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 5,
+	  "radius": 750,
+	  "neighbors": [
+		"critical_hit_13 3",
+        "critical_hit_15 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_13 4",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 15,
+	  "radius": 700,
+	  "neighbors": [
+		"critical_hit_12 4",
+        "critical_hit_14 4"
+	  ]
+	},
+	{
+	  "id": "critical_hit_14 4",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 15,
+	  "radius": 750,
+	  "neighbors": [
+		"critical_hit_13 4",
+        "critical_hit_15 4"
+	  ]
+	},
+	{
+	  "id": "critical_hit_11 2",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -0,
+	  "radius": 600,
+	  "neighbors": [
+		"critical_hit_10 2",
+		"critical_hit_12 3",
+        "critical_hit_12 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_10 2",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": -0,
+	  "radius": 550,
+	  "neighbors": [
+		"critical_hit_9 2",
+        "critical_hit_11 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_10 3",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 10,
+	  "radius": 550,
+	  "neighbors": [
+		"critical_hit_9 3",
+        "critical_hit_11 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_11 3",
+	  "sector": "critical_hit",
+	  "tier": "Minor",
+	  "angleDeg": 10,
+	  "radius": 600,
+	  "neighbors": [
+		"critical_hit_10 3",
+		"critical_hit_12 4",
+        "critical_hit_12 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_3 1",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": 0,
+	  "radius": 200,
+	  "neighbors": [
+		"critical_hit_1 2",
+		"critical_hit_4 1",
+        "critical_hit_4 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_6 3",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": 10,
+	  "radius": 350,
+	  "neighbors": [
+		"critical_hit_5 2",
+        "critical_hit_7 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_9 3",
+	  "sector": "critical_hit",
+	  "tier": "Crucial",
+	  "angleDeg": 10,
+	  "radius": 500,
+	  "neighbors": [
+		"critical_hit_8 3",
+        "critical_hit_10 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_15 1",
+	  "sector": "critical_hit",
+	  "tier": "Crucial",
+	  "angleDeg": -15,
+	  "radius": 800,
+	  "neighbors": [
+		"critical_hit_14 1",
+        "critical_hit_16 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_core 2",
+	  "sector": "critical_hit",
+	  "tier": "Core",
+	  "angleDeg": -10,
+	  "radius": 1050,
+	  "neighbors": [
+		"critical_hit_18 1",
+        "critical_hit_18 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_core 3",
+	  "sector": "critical_hit",
+	  "tier": "Core",
+	  "angleDeg": 0,
+	  "radius": 1050,
+	  "neighbors": [
+		"critical_hit_18 3",
+        "critical_hit_18 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_core 4",
+	  "sector": "critical_hit",
+	  "tier": "Core",
+	  "angleDeg": 10,
+	  "radius": 1050,
+	  "neighbors": [
+		"critical_hit_18 3",
+        "critical_hit_18 4"
+	  ]
+	},
+	{
+	  "id": "critical_hit_core 5",
+	  "sector": "critical_hit",
+	  "tier": "Core",
+	  "angleDeg": 20,
+	  "radius": 1050,
+	  "neighbors": [
+		"critical_hit_18 4",
+        "attack_speed_18 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_15 2",
+	  "sector": "critical_hit",
+	  "tier": "Crucial",
+	  "angleDeg": -5,
+	  "radius": 800,
+	  "neighbors": [
+		"critical_hit_14 2",
+        "critical_hit_16 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_15 3",
+	  "sector": "critical_hit",
+	  "tier": "Crucial",
+	  "angleDeg": 5,
+	  "radius": 800,
+	  "neighbors": [
+		"critical_hit_14 3",
+        "critical_hit_16 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_15 4",
+	  "sector": "critical_hit",
+	  "tier": "Crucial",
+	  "angleDeg": 15,
+	  "radius": 800,
+	  "neighbors": [
+		"critical_hit_14 4",
+        "critical_hit_16 4"
+	  ]
+	},
+	{
+	  "id": "critical_hit_6 2",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": -0,
+	  "radius": 350,
+	  "neighbors": [
+		"critical_hit_5 1",
+		"critical_hit_7 2",
+        "critical_hit_5 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_9 2",
+	  "sector": "critical_hit",
+	  "tier": "Crucial",
+	  "angleDeg": -0,
+	  "radius": 500,
+	  "neighbors": [
+		"critical_hit_8 2",
+        "critical_hit_10 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_6 1",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": -10,
+	  "radius": 350,
+	  "neighbors": [
+		"critical_hit_5 1",
+        "critical_hit_7 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_12 1",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": -15,
+	  "radius": 650,
+	  "neighbors": [
+		"critical_hit_11 1",
+        "critical_hit_13 1"
+	  ]
+	},
+	{
+	  "id": "critical_hit_18 1",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": -15,
+	  "radius": 950,
+	  "neighbors": [
+		"critical_hit_17 1",
+		"critical_hit_core 2",
+        "physical_damage_core 5"
+	  ]
+	},
+	{
+	  "id": "critical_hit_12 2",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": -5,
+	  "radius": 650,
+	  "neighbors": [
+		"critical_hit_11 1",
+		"critical_hit_13 2",
+        "critical_hit_11 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_12 3",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": 5,
+	  "radius": 650,
+	  "neighbors": [
+		"critical_hit_11 2",
+		"critical_hit_13 3",
+        "critical_hit_11 3"
+	  ]
+	},
+	{
+	  "id": "critical_hit_12 4",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": 15,
+	  "radius": 650,
+	  "neighbors": [
+		"critical_hit_11 3",
+        "critical_hit_13 4"
+	  ]
+	},
+	{
+	  "id": "critical_hit_18 4",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": 15,
+	  "radius": 950,
+	  "neighbors": [
+		"critical_hit_17 4",
+		"critical_hit_core 5",
+        "critical_hit_core 4"
+	  ]
+	},
+	{
+	  "id": "critical_hit_18 3",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": 5,
+	  "radius": 950,
+	  "neighbors": [
+		"critical_hit_17 3",
+		"critical_hit_core 3",
+        "critical_hit_core 4"
+	  ]
+	},
+	{
+	  "id": "critical_hit_18 2",
+	  "sector": "critical_hit",
+	  "tier": "Major",
+	  "angleDeg": -5,
+	  "radius": 950,
+	  "neighbors": [
+		"critical_hit_17 2",
+		"critical_hit_core 3",
+        "critical_hit_core 2"
+	  ]
+	},
+	{
+	  "id": "critical_hit_9 1",
+	  "sector": "critical_hit",
+	  "tier": "Crucial",
+	  "angleDeg": -10,
+	  "radius": 500,
+	  "neighbors": [
+		"critical_hit_8 1",
+        "critical_hit_10 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_1 1",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 40,
+	  "radius": 100,
+	  "neighbors": [
+		"origin",
+        "attack_speed_1 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_1 2",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 40,
+	  "radius": 150,
+	  "neighbors": [
+		"attack_speed_1 1",
+        "attack_speed_3 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_4 2",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 45,
+	  "radius": 250,
+	  "neighbors": [
+		"attack_speed_3 1",
+        "attack_speed_5 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_5 2",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 45,
+	  "radius": 300,
+	  "neighbors": [
+		"attack_speed_4 2",
+		"attack_speed_6 3",
+        "attack_speed_6 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_4 1",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 35,
+	  "radius": 250,
+	  "neighbors": [
+		"attack_speed_3 1",
+        "attack_speed_5 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_5 1",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 35,
+	  "radius": 300,
+	  "neighbors": [
+		"attack_speed_4 1",
+		"attack_speed_6 1",
+        "attack_speed_6 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_7 1",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 30,
+	  "radius": 400,
+	  "neighbors": [
+		"attack_speed_6 1",
+        "attack_speed_8 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_7 2",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 40,
+	  "radius": 400,
+	  "neighbors": [
+		"attack_speed_6 2",
+        "attack_speed_8 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_7 3",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 50,
+	  "radius": 400,
+	  "neighbors": [
+		"attack_speed_6 3",
+        "attack_speed_8 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_8 3",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 50,
+	  "radius": 450,
+	  "neighbors": [
+		"attack_speed_7 3",
+        "attack_speed_9 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_8 2",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 40,
+	  "radius": 450,
+	  "neighbors": [
+		"attack_speed_7 2",
+        "attack_speed_9 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_8 1",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 30,
+	  "radius": 450,
+	  "neighbors": [
+		"attack_speed_7 1",
+        "attack_speed_9 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_10 1",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 30,
+	  "radius": 550,
+	  "neighbors": [
+		"attack_speed_9 1",
+        "attack_speed_11 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_11 1",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 30,
+	  "radius": 600,
+	  "neighbors": [
+		"attack_speed_10 1",
+		"attack_speed_12 1",
+        "attack_speed_12 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_13 1",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 25,
+	  "radius": 700,
+	  "neighbors": [
+		"attack_speed_12 1",
+        "attack_speed_14 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_14 1",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 25,
+	  "radius": 750,
+	  "neighbors": [
+		"attack_speed_13 1",
+        "attack_speed_15 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_16 1",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 25,
+	  "radius": 850,
+	  "neighbors": [
+		"attack_speed_15 1",
+        "attack_speed_17 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_17 1",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 25,
+	  "radius": 900,
+	  "neighbors": [
+		"attack_speed_16 1",
+        "attack_speed_18 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_16 2",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 35,
+	  "radius": 850,
+	  "neighbors": [
+		"attack_speed_15 2",
+        "attack_speed_17 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_17 2",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 35,
+	  "radius": 900,
+	  "neighbors": [
+		"attack_speed_16 2",
+        "attack_speed_18 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_16 3",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 45,
+	  "radius": 850,
+	  "neighbors": [
+		"attack_speed_15 3",
+        "attack_speed_17 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_17 3",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 45,
+	  "radius": 900,
+	  "neighbors": [
+		"attack_speed_16 3",
+        "attack_speed_18 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_16 4",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 55,
+	  "radius": 850,
+	  "neighbors": [
+		"attack_speed_15 4",
+        "attack_speed_17 4"
+	  ]
+	},
+	{
+	  "id": "attack_speed_17 4",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 55,
+	  "radius": 900,
+	  "neighbors": [
+		"attack_speed_16 4",
+        "attack_speed_18 4"
+	  ]
+	},
+	{
+	  "id": "attack_speed_14 2",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 35,
+	  "radius": 750,
+	  "neighbors": [
+		"attack_speed_13 2",
+        "attack_speed_15 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_13 2",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 35,
+	  "radius": 700,
+	  "neighbors": [
+		"attack_speed_12 2",
+        "attack_speed_14 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_13 3",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 45,
+	  "radius": 700,
+	  "neighbors": [
+		"attack_speed_12 3",
+        "attack_speed_14 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_14 3",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 45,
+	  "radius": 750,
+	  "neighbors": [
+		"attack_speed_13 3",
+        "attack_speed_15 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_13 4",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 55,
+	  "radius": 700,
+	  "neighbors": [
+		"attack_speed_12 4",
+        "attack_speed_14 4"
+	  ]
+	},
+	{
+	  "id": "attack_speed_14 4",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 55,
+	  "radius": 750,
+	  "neighbors": [
+		"attack_speed_13 4",
+        "attack_speed_15 4"
+	  ]
+	},
+	{
+	  "id": "attack_speed_11 2",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 40,
+	  "radius": 600,
+	  "neighbors": [
+		"attack_speed_10 2",
+		"attack_speed_12 3",
+        "attack_speed_12 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_10 2",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 40,
+	  "radius": 550,
+	  "neighbors": [
+		"attack_speed_9 2",
+        "attack_speed_11 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_10 3",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 50,
+	  "radius": 550,
+	  "neighbors": [
+		"attack_speed_9 3",
+        "attack_speed_11 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_11 3",
+	  "sector": "attack_speed",
+	  "tier": "Minor",
+	  "angleDeg": 50,
+	  "radius": 600,
+	  "neighbors": [
+		"attack_speed_10 3",
+		"attack_speed_12 4",
+        "attack_speed_12 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_3 1",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 40,
+	  "radius": 200,
+	  "neighbors": [
+		"attack_speed_1 2",
+		"attack_speed_4 1",
+        "attack_speed_4 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_6 3",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 50,
+	  "radius": 350,
+	  "neighbors": [
+		"attack_speed_5 2",
+        "attack_speed_7 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_9 3",
+	  "sector": "attack_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 50,
+	  "radius": 500,
+	  "neighbors": [
+		"attack_speed_8 3",
+        "attack_speed_10 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_15 1",
+	  "sector": "attack_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 25,
+	  "radius": 800,
+	  "neighbors": [
+		"attack_speed_14 1",
+        "attack_speed_16 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_core 2",
+	  "sector": "attack_speed",
+	  "tier": "Core",
+	  "angleDeg": 30,
+	  "radius": 1050,
+	  "neighbors": [
+		"attack_speed_18 1",
+        "attack_speed_18 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_core 3",
+	  "sector": "attack_speed",
+	  "tier": "Core",
+	  "angleDeg": 40,
+	  "radius": 1050,
+	  "neighbors": [
+		"attack_speed_18 3",
+        "attack_speed_18 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_core 4",
+	  "sector": "attack_speed",
+	  "tier": "Core",
+	  "angleDeg": 50,
+	  "radius": 1050,
+	  "neighbors": [
+		"attack_speed_18 3",
+        "attack_speed_18 4"
+	  ]
+	},
+	{
+	  "id": "attack_speed_core 5",
+	  "sector": "attack_speed",
+	  "tier": "Core",
+	  "angleDeg": 60,
+	  "radius": 1050,
+	  "neighbors": [
+		"attack_speed_18 4",
+        "cooldown_recovery_18 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_15 2",
+	  "sector": "attack_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 35,
+	  "radius": 800,
+	  "neighbors": [
+		"attack_speed_14 2",
+        "attack_speed_16 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_15 3",
+	  "sector": "attack_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 45,
+	  "radius": 800,
+	  "neighbors": [
+		"attack_speed_14 3",
+        "attack_speed_16 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_15 4",
+	  "sector": "attack_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 55,
+	  "radius": 800,
+	  "neighbors": [
+		"attack_speed_14 4",
+        "attack_speed_16 4"
+	  ]
+	},
+	{
+	  "id": "attack_speed_6 2",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 40,
+	  "radius": 350,
+	  "neighbors": [
+		"attack_speed_5 1",
+		"attack_speed_7 2",
+        "attack_speed_5 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_9 2",
+	  "sector": "attack_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 40,
+	  "radius": 500,
+	  "neighbors": [
+		"attack_speed_8 2",
+        "attack_speed_10 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_6 1",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 30,
+	  "radius": 350,
+	  "neighbors": [
+		"attack_speed_5 1",
+        "attack_speed_7 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_12 1",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 25,
+	  "radius": 650,
+	  "neighbors": [
+		"attack_speed_11 1",
+        "attack_speed_13 1"
+	  ]
+	},
+	{
+	  "id": "attack_speed_18 1",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 25,
+	  "radius": 950,
+	  "neighbors": [
+		"attack_speed_17 1",
+		"attack_speed_core 2",
+        "critical_hit_core 5"
+	  ]
+	},
+	{
+	  "id": "attack_speed_12 2",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 35,
+	  "radius": 650,
+	  "neighbors": [
+		"attack_speed_11 1",
+		"attack_speed_13 2",
+        "attack_speed_11 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_12 3",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 45,
+	  "radius": 650,
+	  "neighbors": [
+		"attack_speed_11 2",
+		"attack_speed_13 3",
+        "attack_speed_11 3"
+	  ]
+	},
+	{
+	  "id": "attack_speed_12 4",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 55,
+	  "radius": 650,
+	  "neighbors": [
+		"attack_speed_11 3",
+        "attack_speed_13 4"
+	  ]
+	},
+	{
+	  "id": "attack_speed_18 4",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 55,
+	  "radius": 950,
+	  "neighbors": [
+		"attack_speed_17 4",
+		"attack_speed_core 5",
+        "attack_speed_core 4"
+	  ]
+	},
+	{
+	  "id": "attack_speed_18 3",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 45,
+	  "radius": 950,
+	  "neighbors": [
+		"attack_speed_17 3",
+		"attack_speed_core 3",
+        "attack_speed_core 4"
+	  ]
+	},
+	{
+	  "id": "attack_speed_18 2",
+	  "sector": "attack_speed",
+	  "tier": "Major",
+	  "angleDeg": 35,
+	  "radius": 950,
+	  "neighbors": [
+		"attack_speed_17 2",
+		"attack_speed_core 3",
+        "attack_speed_core 2"
+	  ]
+	},
+	{
+	  "id": "attack_speed_9 1",
+	  "sector": "attack_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 30,
+	  "radius": 500,
+	  "neighbors": [
+		"attack_speed_8 1",
+        "attack_speed_10 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_1 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 80,
+	  "radius": 100,
+	  "neighbors": [
+		"origin",
+        "cooldown_recovery_1 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_1 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 80,
+	  "radius": 150,
+	  "neighbors": [
+		"cooldown_recovery_1 1",
+        "cooldown_recovery_3 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_4 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 85,
+	  "radius": 250,
+	  "neighbors": [
+		"cooldown_recovery_3 1",
+        "cooldown_recovery_5 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_5 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 85,
+	  "radius": 300,
+	  "neighbors": [
+		"cooldown_recovery_4 2",
+		"cooldown_recovery_6 3",
+        "cooldown_recovery_6 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_4 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 75,
+	  "radius": 250,
+	  "neighbors": [
+		"cooldown_recovery_3 1",
+        "cooldown_recovery_5 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_5 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 75,
+	  "radius": 300,
+	  "neighbors": [
+		"cooldown_recovery_4 1",
+		"cooldown_recovery_6 1",
+        "cooldown_recovery_6 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_7 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 70,
+	  "radius": 400,
+	  "neighbors": [
+		"cooldown_recovery_6 1",
+        "cooldown_recovery_8 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_7 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 80,
+	  "radius": 400,
+	  "neighbors": [
+		"cooldown_recovery_6 2",
+        "cooldown_recovery_8 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_7 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 90,
+	  "radius": 400,
+	  "neighbors": [
+		"cooldown_recovery_6 3",
+        "cooldown_recovery_8 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_8 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 90,
+	  "radius": 450,
+	  "neighbors": [
+		"cooldown_recovery_7 3",
+        "cooldown_recovery_9 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_8 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 80,
+	  "radius": 450,
+	  "neighbors": [
+		"cooldown_recovery_7 2",
+        "cooldown_recovery_9 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_8 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 70,
+	  "radius": 450,
+	  "neighbors": [
+		"cooldown_recovery_7 1",
+        "cooldown_recovery_9 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_10 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 70,
+	  "radius": 550,
+	  "neighbors": [
+		"cooldown_recovery_9 1",
+        "cooldown_recovery_11 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_11 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 70,
+	  "radius": 600,
+	  "neighbors": [
+		"cooldown_recovery_10 1",
+		"cooldown_recovery_12 1",
+        "cooldown_recovery_12 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_13 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 65,
+	  "radius": 700,
+	  "neighbors": [
+		"cooldown_recovery_12 1",
+        "cooldown_recovery_14 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_14 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 65,
+	  "radius": 750,
+	  "neighbors": [
+		"cooldown_recovery_13 1",
+        "cooldown_recovery_15 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_16 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 65,
+	  "radius": 850,
+	  "neighbors": [
+		"cooldown_recovery_15 1",
+        "cooldown_recovery_17 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_17 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 65,
+	  "radius": 900,
+	  "neighbors": [
+		"cooldown_recovery_16 1",
+        "cooldown_recovery_18 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_16 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 75,
+	  "radius": 850,
+	  "neighbors": [
+		"cooldown_recovery_15 2",
+        "cooldown_recovery_17 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_17 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 75,
+	  "radius": 900,
+	  "neighbors": [
+		"cooldown_recovery_16 2",
+        "cooldown_recovery_18 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_16 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 85,
+	  "radius": 850,
+	  "neighbors": [
+		"cooldown_recovery_15 3",
+        "cooldown_recovery_17 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_17 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 85,
+	  "radius": 900,
+	  "neighbors": [
+		"cooldown_recovery_16 3",
+        "cooldown_recovery_18 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_16 4",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 95,
+	  "radius": 850,
+	  "neighbors": [
+		"cooldown_recovery_15 4",
+        "cooldown_recovery_17 4"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_17 4",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 95,
+	  "radius": 900,
+	  "neighbors": [
+		"cooldown_recovery_16 4",
+        "cooldown_recovery_18 4"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_14 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 75,
+	  "radius": 750,
+	  "neighbors": [
+		"cooldown_recovery_13 2",
+        "cooldown_recovery_15 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_13 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 75,
+	  "radius": 700,
+	  "neighbors": [
+		"cooldown_recovery_12 2",
+        "cooldown_recovery_14 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_13 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 85,
+	  "radius": 700,
+	  "neighbors": [
+		"cooldown_recovery_12 3",
+        "cooldown_recovery_14 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_14 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 85,
+	  "radius": 750,
+	  "neighbors": [
+		"cooldown_recovery_13 3",
+        "cooldown_recovery_15 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_13 4",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 95,
+	  "radius": 700,
+	  "neighbors": [
+		"cooldown_recovery_12 4",
+        "cooldown_recovery_14 4"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_14 4",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 95,
+	  "radius": 750,
+	  "neighbors": [
+		"cooldown_recovery_13 4",
+        "cooldown_recovery_15 4"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_11 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 80,
+	  "radius": 600,
+	  "neighbors": [
+		"cooldown_recovery_10 2",
+		"cooldown_recovery_12 3",
+        "cooldown_recovery_12 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_10 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 80,
+	  "radius": 550,
+	  "neighbors": [
+		"cooldown_recovery_9 2",
+        "cooldown_recovery_11 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_10 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 90,
+	  "radius": 550,
+	  "neighbors": [
+		"cooldown_recovery_9 3",
+        "cooldown_recovery_11 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_11 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Minor",
+	  "angleDeg": 90,
+	  "radius": 600,
+	  "neighbors": [
+		"cooldown_recovery_10 3",
+		"cooldown_recovery_12 4",
+        "cooldown_recovery_12 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_3 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 80,
+	  "radius": 200,
+	  "neighbors": [
+		"cooldown_recovery_1 2",
+		"cooldown_recovery_4 1",
+        "cooldown_recovery_4 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_6 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 90,
+	  "radius": 350,
+	  "neighbors": [
+		"cooldown_recovery_5 2",
+        "cooldown_recovery_7 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_9 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Crucial",
+	  "angleDeg": 90,
+	  "radius": 500,
+	  "neighbors": [
+		"cooldown_recovery_8 3",
+        "cooldown_recovery_10 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_15 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Crucial",
+	  "angleDeg": 65,
+	  "radius": 800,
+	  "neighbors": [
+		"cooldown_recovery_14 1",
+        "cooldown_recovery_16 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_core 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Core",
+	  "angleDeg": 70,
+	  "radius": 1050,
+	  "neighbors": [
+		"cooldown_recovery_18 1",
+        "cooldown_recovery_18 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_core 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Core",
+	  "angleDeg": 80,
+	  "radius": 1050,
+	  "neighbors": [
+		"cooldown_recovery_18 3",
+        "cooldown_recovery_18 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_core 4",
+	  "sector": "cooldown_recovery",
+	  "tier": "Core",
+	  "angleDeg": 90,
+	  "radius": 1050,
+	  "neighbors": [
+		"cooldown_recovery_18 3",
+        "cooldown_recovery_18 4"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_core 5",
+	  "sector": "cooldown_recovery",
+	  "tier": "Core",
+	  "angleDeg": 100,
+	  "radius": 1050,
+	  "neighbors": [
+		"cooldown_recovery_18 4",
+        "elemental_damage_18 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_15 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Crucial",
+	  "angleDeg": 75,
+	  "radius": 800,
+	  "neighbors": [
+		"cooldown_recovery_14 2",
+        "cooldown_recovery_16 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_15 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Crucial",
+	  "angleDeg": 85,
+	  "radius": 800,
+	  "neighbors": [
+		"cooldown_recovery_14 3",
+        "cooldown_recovery_16 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_15 4",
+	  "sector": "cooldown_recovery",
+	  "tier": "Crucial",
+	  "angleDeg": 95,
+	  "radius": 800,
+	  "neighbors": [
+		"cooldown_recovery_14 4",
+        "cooldown_recovery_16 4"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_6 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 80,
+	  "radius": 350,
+	  "neighbors": [
+		"cooldown_recovery_5 1",
+		"cooldown_recovery_7 2",
+        "cooldown_recovery_5 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_9 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Crucial",
+	  "angleDeg": 80,
+	  "radius": 500,
+	  "neighbors": [
+		"cooldown_recovery_8 2",
+        "cooldown_recovery_10 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_6 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 70,
+	  "radius": 350,
+	  "neighbors": [
+		"cooldown_recovery_5 1",
+        "cooldown_recovery_7 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_12 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 65,
+	  "radius": 650,
+	  "neighbors": [
+		"cooldown_recovery_11 1",
+        "cooldown_recovery_13 1"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_18 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 65,
+	  "radius": 950,
+	  "neighbors": [
+		"cooldown_recovery_17 1",
+		"cooldown_recovery_core 2",
+        "attack_speed_core 5"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_12 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 75,
+	  "radius": 650,
+	  "neighbors": [
+		"cooldown_recovery_11 1",
+		"cooldown_recovery_13 2",
+        "cooldown_recovery_11 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_12 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 85,
+	  "radius": 650,
+	  "neighbors": [
+		"cooldown_recovery_11 2",
+		"cooldown_recovery_13 3",
+        "cooldown_recovery_11 3"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_12 4",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 95,
+	  "radius": 650,
+	  "neighbors": [
+		"cooldown_recovery_11 3",
+        "cooldown_recovery_13 4"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_18 4",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 95,
+	  "radius": 950,
+	  "neighbors": [
+		"cooldown_recovery_17 4",
+		"cooldown_recovery_core 5",
+        "cooldown_recovery_core 4"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_18 3",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 85,
+	  "radius": 950,
+	  "neighbors": [
+		"cooldown_recovery_17 3",
+		"cooldown_recovery_core 3",
+        "cooldown_recovery_core 4"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_18 2",
+	  "sector": "cooldown_recovery",
+	  "tier": "Major",
+	  "angleDeg": 75,
+	  "radius": 950,
+	  "neighbors": [
+		"cooldown_recovery_17 2",
+		"cooldown_recovery_core 3",
+        "cooldown_recovery_core 2"
+	  ]
+	},
+	{
+	  "id": "cooldown_recovery_9 1",
+	  "sector": "cooldown_recovery",
+	  "tier": "Crucial",
+	  "angleDeg": 70,
+	  "radius": 500,
+	  "neighbors": [
+		"cooldown_recovery_8 1",
+        "cooldown_recovery_10 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_1 1",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 120,
+	  "radius": 100,
+	  "neighbors": [
+		"origin",
+        "elemental_damage_1 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_1 2",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 120,
+	  "radius": 150,
+	  "neighbors": [
+		"elemental_damage_1 1",
+        "elemental_damage_3 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_4 2",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 125,
+	  "radius": 250,
+	  "neighbors": [
+		"elemental_damage_3 1",
+        "elemental_damage_5 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_5 2",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 125,
+	  "radius": 300,
+	  "neighbors": [
+		"elemental_damage_4 2",
+		"elemental_damage_6 3",
+        "elemental_damage_6 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_4 1",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 115,
+	  "radius": 250,
+	  "neighbors": [
+		"elemental_damage_3 1",
+        "elemental_damage_5 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_5 1",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 115,
+	  "radius": 300,
+	  "neighbors": [
+		"elemental_damage_4 1",
+		"elemental_damage_6 1",
+        "elemental_damage_6 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_7 1",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 110,
+	  "radius": 400,
+	  "neighbors": [
+		"elemental_damage_6 1",
+        "elemental_damage_8 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_7 2",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 120,
+	  "radius": 400,
+	  "neighbors": [
+		"elemental_damage_6 2",
+        "elemental_damage_8 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_7 3",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 130,
+	  "radius": 400,
+	  "neighbors": [
+		"elemental_damage_6 3",
+        "elemental_damage_8 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_8 3",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 130,
+	  "radius": 450,
+	  "neighbors": [
+		"elemental_damage_7 3",
+        "elemental_damage_9 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_8 2",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 120,
+	  "radius": 450,
+	  "neighbors": [
+		"elemental_damage_7 2",
+        "elemental_damage_9 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_8 1",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 110,
+	  "radius": 450,
+	  "neighbors": [
+		"elemental_damage_7 1",
+        "elemental_damage_9 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_10 1",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 110,
+	  "radius": 550,
+	  "neighbors": [
+		"elemental_damage_9 1",
+        "elemental_damage_11 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_11 1",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 110,
+	  "radius": 600,
+	  "neighbors": [
+		"elemental_damage_10 1",
+		"elemental_damage_12 1",
+        "elemental_damage_12 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_13 1",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 105,
+	  "radius": 700,
+	  "neighbors": [
+		"elemental_damage_12 1",
+        "elemental_damage_14 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_14 1",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 105,
+	  "radius": 750,
+	  "neighbors": [
+		"elemental_damage_13 1",
+        "elemental_damage_15 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_16 1",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 105,
+	  "radius": 850,
+	  "neighbors": [
+		"elemental_damage_15 1",
+        "elemental_damage_17 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_17 1",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 105,
+	  "radius": 900,
+	  "neighbors": [
+		"elemental_damage_16 1",
+        "elemental_damage_18 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_16 2",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 115,
+	  "radius": 850,
+	  "neighbors": [
+		"elemental_damage_15 2",
+        "elemental_damage_17 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_17 2",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 115,
+	  "radius": 900,
+	  "neighbors": [
+		"elemental_damage_16 2",
+        "elemental_damage_18 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_16 3",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 125,
+	  "radius": 850,
+	  "neighbors": [
+		"elemental_damage_15 3",
+        "elemental_damage_17 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_17 3",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 125,
+	  "radius": 900,
+	  "neighbors": [
+		"elemental_damage_16 3",
+        "elemental_damage_18 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_16 4",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 135,
+	  "radius": 850,
+	  "neighbors": [
+		"elemental_damage_15 4",
+        "elemental_damage_17 4"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_17 4",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 135,
+	  "radius": 900,
+	  "neighbors": [
+		"elemental_damage_16 4",
+        "elemental_damage_18 4"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_14 2",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 115,
+	  "radius": 750,
+	  "neighbors": [
+		"elemental_damage_13 2",
+        "elemental_damage_15 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_13 2",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 115,
+	  "radius": 700,
+	  "neighbors": [
+		"elemental_damage_12 2",
+        "elemental_damage_14 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_13 3",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 125,
+	  "radius": 700,
+	  "neighbors": [
+		"elemental_damage_12 3",
+        "elemental_damage_14 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_14 3",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 125,
+	  "radius": 750,
+	  "neighbors": [
+		"elemental_damage_13 3",
+        "elemental_damage_15 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_13 4",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 135,
+	  "radius": 700,
+	  "neighbors": [
+		"elemental_damage_12 4",
+        "elemental_damage_14 4"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_14 4",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 135,
+	  "radius": 750,
+	  "neighbors": [
+		"elemental_damage_13 4",
+        "elemental_damage_15 4"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_11 2",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 120,
+	  "radius": 600,
+	  "neighbors": [
+		"elemental_damage_10 2",
+		"elemental_damage_12 3",
+        "elemental_damage_12 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_10 2",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 120,
+	  "radius": 550,
+	  "neighbors": [
+		"elemental_damage_9 2",
+        "elemental_damage_11 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_10 3",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 130,
+	  "radius": 550,
+	  "neighbors": [
+		"elemental_damage_9 3",
+        "elemental_damage_11 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_11 3",
+	  "sector": "elemental_damage",
+	  "tier": "Minor",
+	  "angleDeg": 130,
+	  "radius": 600,
+	  "neighbors": [
+		"elemental_damage_10 3",
+		"elemental_damage_12 4",
+        "elemental_damage_12 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_3 1",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 120,
+	  "radius": 200,
+	  "neighbors": [
+		"elemental_damage_1 2",
+		"elemental_damage_4 1",
+        "elemental_damage_4 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_6 3",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 130,
+	  "radius": 350,
+	  "neighbors": [
+		"elemental_damage_5 2",
+        "elemental_damage_7 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_9 3",
+	  "sector": "elemental_damage",
+	  "tier": "Crucial",
+	  "angleDeg": 130,
+	  "radius": 500,
+	  "neighbors": [
+		"elemental_damage_8 3",
+        "elemental_damage_10 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_15 1",
+	  "sector": "elemental_damage",
+	  "tier": "Crucial",
+	  "angleDeg": 105,
+	  "radius": 800,
+	  "neighbors": [
+		"elemental_damage_14 1",
+        "elemental_damage_16 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_core 2",
+	  "sector": "elemental_damage",
+	  "tier": "Core",
+	  "angleDeg": 110,
+	  "radius": 1050,
+	  "neighbors": [
+		"elemental_damage_18 1",
+        "elemental_damage_18 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_core 3",
+	  "sector": "elemental_damage",
+	  "tier": "Core",
+	  "angleDeg": 120,
+	  "radius": 1050,
+	  "neighbors": [
+		"elemental_damage_18 3",
+        "elemental_damage_18 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_core 4",
+	  "sector": "elemental_damage",
+	  "tier": "Core",
+	  "angleDeg": 130,
+	  "radius": 1050,
+	  "neighbors": [
+		"elemental_damage_18 3",
+        "elemental_damage_18 4"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_core 5",
+	  "sector": "elemental_damage",
+	  "tier": "Core",
+	  "angleDeg": 140,
+	  "radius": 1050,
+	  "neighbors": [
+		"elemental_damage_18 4",
+        "area_coverage_18 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_15 2",
+	  "sector": "elemental_damage",
+	  "tier": "Crucial",
+	  "angleDeg": 115,
+	  "radius": 800,
+	  "neighbors": [
+		"elemental_damage_14 2",
+        "elemental_damage_16 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_15 3",
+	  "sector": "elemental_damage",
+	  "tier": "Crucial",
+	  "angleDeg": 125,
+	  "radius": 800,
+	  "neighbors": [
+		"elemental_damage_14 3",
+        "elemental_damage_16 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_15 4",
+	  "sector": "elemental_damage",
+	  "tier": "Crucial",
+	  "angleDeg": 135,
+	  "radius": 800,
+	  "neighbors": [
+		"elemental_damage_14 4",
+        "elemental_damage_16 4"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_6 2",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 120,
+	  "radius": 350,
+	  "neighbors": [
+		"elemental_damage_5 1",
+		"elemental_damage_7 2",
+        "elemental_damage_5 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_9 2",
+	  "sector": "elemental_damage",
+	  "tier": "Crucial",
+	  "angleDeg": 120,
+	  "radius": 500,
+	  "neighbors": [
+		"elemental_damage_8 2",
+        "elemental_damage_10 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_6 1",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 110,
+	  "radius": 350,
+	  "neighbors": [
+		"elemental_damage_5 1",
+        "elemental_damage_7 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_12 1",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 105,
+	  "radius": 650,
+	  "neighbors": [
+		"elemental_damage_11 1",
+        "elemental_damage_13 1"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_18 1",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 105,
+	  "radius": 950,
+	  "neighbors": [
+		"elemental_damage_17 1",
+		"elemental_damage_core 2",
+        "cooldown_recovery_core 5"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_12 2",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 115,
+	  "radius": 650,
+	  "neighbors": [
+		"elemental_damage_11 1",
+		"elemental_damage_13 2",
+        "elemental_damage_11 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_12 3",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 125,
+	  "radius": 650,
+	  "neighbors": [
+		"elemental_damage_11 2",
+		"elemental_damage_13 3",
+        "elemental_damage_11 3"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_12 4",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 135,
+	  "radius": 650,
+	  "neighbors": [
+		"elemental_damage_11 3",
+        "elemental_damage_13 4"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_18 4",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 135,
+	  "radius": 950,
+	  "neighbors": [
+		"elemental_damage_17 4",
+		"elemental_damage_core 5",
+        "elemental_damage_core 4"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_18 3",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 125,
+	  "radius": 950,
+	  "neighbors": [
+		"elemental_damage_17 3",
+		"elemental_damage_core 3",
+        "elemental_damage_core 4"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_18 2",
+	  "sector": "elemental_damage",
+	  "tier": "Major",
+	  "angleDeg": 115,
+	  "radius": 950,
+	  "neighbors": [
+		"elemental_damage_17 2",
+		"elemental_damage_core 3",
+        "elemental_damage_core 2"
+	  ]
+	},
+	{
+	  "id": "elemental_damage_9 1",
+	  "sector": "elemental_damage",
+	  "tier": "Crucial",
+	  "angleDeg": 110,
+	  "radius": 500,
+	  "neighbors": [
+		"elemental_damage_8 1",
+        "elemental_damage_10 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_1 1",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 160,
+	  "radius": 100,
+	  "neighbors": [
+		"origin",
+        "area_coverage_1 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_1 2",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 160,
+	  "radius": 150,
+	  "neighbors": [
+		"area_coverage_1 1",
+        "area_coverage_3 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_4 2",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 165,
+	  "radius": 250,
+	  "neighbors": [
+		"area_coverage_3 1",
+        "area_coverage_5 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_5 2",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 165,
+	  "radius": 300,
+	  "neighbors": [
+		"area_coverage_4 2",
+		"area_coverage_6 3",
+        "area_coverage_6 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_4 1",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 155,
+	  "radius": 250,
+	  "neighbors": [
+		"area_coverage_3 1",
+        "area_coverage_5 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_5 1",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 155,
+	  "radius": 300,
+	  "neighbors": [
+		"area_coverage_4 1",
+		"area_coverage_6 1",
+        "area_coverage_6 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_7 1",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 150,
+	  "radius": 400,
+	  "neighbors": [
+		"area_coverage_6 1",
+        "area_coverage_8 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_7 2",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 160,
+	  "radius": 400,
+	  "neighbors": [
+		"area_coverage_6 2",
+        "area_coverage_8 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_7 3",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 170,
+	  "radius": 400,
+	  "neighbors": [
+		"area_coverage_6 3",
+        "area_coverage_8 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_8 3",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 170,
+	  "radius": 450,
+	  "neighbors": [
+		"area_coverage_7 3",
+        "area_coverage_9 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_8 2",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 160,
+	  "radius": 450,
+	  "neighbors": [
+		"area_coverage_7 2",
+        "area_coverage_9 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_8 1",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 150,
+	  "radius": 450,
+	  "neighbors": [
+		"area_coverage_7 1",
+        "area_coverage_9 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_10 1",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 150,
+	  "radius": 550,
+	  "neighbors": [
+		"area_coverage_9 1",
+        "area_coverage_11 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_11 1",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 150,
+	  "radius": 600,
+	  "neighbors": [
+		"area_coverage_10 1",
+		"area_coverage_12 1",
+        "area_coverage_12 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_13 1",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 145,
+	  "radius": 700,
+	  "neighbors": [
+		"area_coverage_12 1",
+        "area_coverage_14 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_14 1",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 145,
+	  "radius": 750,
+	  "neighbors": [
+		"area_coverage_13 1",
+        "area_coverage_15 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_16 1",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 145,
+	  "radius": 850,
+	  "neighbors": [
+		"area_coverage_15 1",
+        "area_coverage_17 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_17 1",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 145,
+	  "radius": 900,
+	  "neighbors": [
+		"area_coverage_16 1",
+        "area_coverage_18 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_16 2",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 155,
+	  "radius": 850,
+	  "neighbors": [
+		"area_coverage_15 2",
+        "area_coverage_17 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_17 2",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 155,
+	  "radius": 900,
+	  "neighbors": [
+		"area_coverage_16 2",
+        "area_coverage_18 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_16 3",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 165,
+	  "radius": 850,
+	  "neighbors": [
+		"area_coverage_15 3",
+        "area_coverage_17 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_17 3",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 165,
+	  "radius": 900,
+	  "neighbors": [
+		"area_coverage_16 3",
+        "area_coverage_18 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_16 4",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 175,
+	  "radius": 850,
+	  "neighbors": [
+		"area_coverage_15 4",
+        "area_coverage_17 4"
+	  ]
+	},
+	{
+	  "id": "area_coverage_17 4",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 175,
+	  "radius": 900,
+	  "neighbors": [
+		"area_coverage_16 4",
+        "area_coverage_18 4"
+	  ]
+	},
+	{
+	  "id": "area_coverage_14 2",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 155,
+	  "radius": 750,
+	  "neighbors": [
+		"area_coverage_13 2",
+        "area_coverage_15 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_13 2",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 155,
+	  "radius": 700,
+	  "neighbors": [
+		"area_coverage_12 2",
+        "area_coverage_14 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_13 3",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 165,
+	  "radius": 700,
+	  "neighbors": [
+		"area_coverage_12 3",
+        "area_coverage_14 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_14 3",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 165,
+	  "radius": 750,
+	  "neighbors": [
+		"area_coverage_13 3",
+        "area_coverage_15 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_13 4",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 175,
+	  "radius": 700,
+	  "neighbors": [
+		"area_coverage_12 4",
+        "area_coverage_14 4"
+	  ]
+	},
+	{
+	  "id": "area_coverage_14 4",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 175,
+	  "radius": 750,
+	  "neighbors": [
+		"area_coverage_13 4",
+        "area_coverage_15 4"
+	  ]
+	},
+	{
+	  "id": "area_coverage_11 2",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 160,
+	  "radius": 600,
+	  "neighbors": [
+		"area_coverage_10 2",
+		"area_coverage_12 3",
+        "area_coverage_12 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_10 2",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 160,
+	  "radius": 550,
+	  "neighbors": [
+		"area_coverage_9 2",
+        "area_coverage_11 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_10 3",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 170,
+	  "radius": 550,
+	  "neighbors": [
+		"area_coverage_9 3",
+        "area_coverage_11 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_11 3",
+	  "sector": "area_coverage",
+	  "tier": "Minor",
+	  "angleDeg": 170,
+	  "radius": 600,
+	  "neighbors": [
+		"area_coverage_10 3",
+		"area_coverage_12 4",
+        "area_coverage_12 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_3 1",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 160,
+	  "radius": 200,
+	  "neighbors": [
+		"area_coverage_1 2",
+		"area_coverage_4 1",
+        "area_coverage_4 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_6 3",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 170,
+	  "radius": 350,
+	  "neighbors": [
+		"area_coverage_5 2",
+        "area_coverage_7 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_9 3",
+	  "sector": "area_coverage",
+	  "tier": "Crucial",
+	  "angleDeg": 170,
+	  "radius": 500,
+	  "neighbors": [
+		"area_coverage_8 3",
+        "area_coverage_10 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_15 1",
+	  "sector": "area_coverage",
+	  "tier": "Crucial",
+	  "angleDeg": 145,
+	  "radius": 800,
+	  "neighbors": [
+		"area_coverage_14 1",
+        "area_coverage_16 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_core 2",
+	  "sector": "area_coverage",
+	  "tier": "Core",
+	  "angleDeg": 150,
+	  "radius": 1050,
+	  "neighbors": [
+		"area_coverage_18 1",
+        "area_coverage_18 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_core 3",
+	  "sector": "area_coverage",
+	  "tier": "Core",
+	  "angleDeg": 160,
+	  "radius": 1050,
+	  "neighbors": [
+		"area_coverage_18 3",
+        "area_coverage_18 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_core 4",
+	  "sector": "area_coverage",
+	  "tier": "Core",
+	  "angleDeg": 170,
+	  "radius": 1050,
+	  "neighbors": [
+		"area_coverage_18 3",
+        "area_coverage_18 4"
+	  ]
+	},
+	{
+	  "id": "area_coverage_core 5",
+	  "sector": "area_coverage",
+	  "tier": "Core",
+	  "angleDeg": 180,
+	  "radius": 1050,
+	  "neighbors": [
+		"area_coverage_18 4",
+        "movement_speed_18 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_15 2",
+	  "sector": "area_coverage",
+	  "tier": "Crucial",
+	  "angleDeg": 155,
+	  "radius": 800,
+	  "neighbors": [
+		"area_coverage_14 2",
+        "area_coverage_16 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_15 3",
+	  "sector": "area_coverage",
+	  "tier": "Crucial",
+	  "angleDeg": 165,
+	  "radius": 800,
+	  "neighbors": [
+		"area_coverage_14 3",
+        "area_coverage_16 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_15 4",
+	  "sector": "area_coverage",
+	  "tier": "Crucial",
+	  "angleDeg": 175,
+	  "radius": 800,
+	  "neighbors": [
+		"area_coverage_14 4",
+        "area_coverage_16 4"
+	  ]
+	},
+	{
+	  "id": "area_coverage_6 2",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 160,
+	  "radius": 350,
+	  "neighbors": [
+		"area_coverage_5 1",
+		"area_coverage_7 2",
+        "area_coverage_5 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_9 2",
+	  "sector": "area_coverage",
+	  "tier": "Crucial",
+	  "angleDeg": 160,
+	  "radius": 500,
+	  "neighbors": [
+		"area_coverage_8 2",
+        "area_coverage_10 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_6 1",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 150,
+	  "radius": 350,
+	  "neighbors": [
+		"area_coverage_5 1",
+        "area_coverage_7 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_12 1",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 145,
+	  "radius": 650,
+	  "neighbors": [
+		"area_coverage_11 1",
+        "area_coverage_13 1"
+	  ]
+	},
+	{
+	  "id": "area_coverage_18 1",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 145,
+	  "radius": 950,
+	  "neighbors": [
+		"area_coverage_17 1",
+		"area_coverage_core 2",
+        "elemental_damage_core 5"
+	  ]
+	},
+	{
+	  "id": "area_coverage_12 2",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 155,
+	  "radius": 650,
+	  "neighbors": [
+		"area_coverage_11 1",
+		"area_coverage_13 2",
+        "area_coverage_11 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_12 3",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 165,
+	  "radius": 650,
+	  "neighbors": [
+		"area_coverage_11 2",
+		"area_coverage_13 3",
+        "area_coverage_11 3"
+	  ]
+	},
+	{
+	  "id": "area_coverage_12 4",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 175,
+	  "radius": 650,
+	  "neighbors": [
+		"area_coverage_11 3",
+        "area_coverage_13 4"
+	  ]
+	},
+	{
+	  "id": "area_coverage_18 4",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 175,
+	  "radius": 950,
+	  "neighbors": [
+		"area_coverage_17 4",
+		"area_coverage_core 5",
+        "area_coverage_core 4"
+	  ]
+	},
+	{
+	  "id": "area_coverage_18 3",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 165,
+	  "radius": 950,
+	  "neighbors": [
+		"area_coverage_17 3",
+		"area_coverage_core 3",
+        "area_coverage_core 4"
+	  ]
+	},
+	{
+	  "id": "area_coverage_18 2",
+	  "sector": "area_coverage",
+	  "tier": "Major",
+	  "angleDeg": 155,
+	  "radius": 950,
+	  "neighbors": [
+		"area_coverage_17 2",
+		"area_coverage_core 3",
+        "area_coverage_core 2"
+	  ]
+	},
+	{
+	  "id": "area_coverage_9 1",
+	  "sector": "area_coverage",
+	  "tier": "Crucial",
+	  "angleDeg": 150,
+	  "radius": 500,
+	  "neighbors": [
+		"area_coverage_8 1",
+        "area_coverage_10 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_1 1",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 200,
+	  "radius": 100,
+	  "neighbors": [
+		"origin",
+        "movement_speed_1 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_1 2",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 200,
+	  "radius": 150,
+	  "neighbors": [
+		"movement_speed_1 1",
+        "movement_speed_3 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_4 2",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 205,
+	  "radius": 250,
+	  "neighbors": [
+		"movement_speed_3 1",
+        "movement_speed_5 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_5 2",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 205,
+	  "radius": 300,
+	  "neighbors": [
+		"movement_speed_4 2",
+		"movement_speed_6 3",
+        "movement_speed_6 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_4 1",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 195,
+	  "radius": 250,
+	  "neighbors": [
+		"movement_speed_3 1",
+        "movement_speed_5 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_5 1",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 195,
+	  "radius": 300,
+	  "neighbors": [
+		"movement_speed_4 1",
+		"movement_speed_6 1",
+        "movement_speed_6 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_7 1",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 190,
+	  "radius": 400,
+	  "neighbors": [
+		"movement_speed_6 1",
+        "movement_speed_8 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_7 2",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 200,
+	  "radius": 400,
+	  "neighbors": [
+		"movement_speed_6 2",
+        "movement_speed_8 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_7 3",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 210,
+	  "radius": 400,
+	  "neighbors": [
+		"movement_speed_6 3",
+        "movement_speed_8 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_8 3",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 210,
+	  "radius": 450,
+	  "neighbors": [
+		"movement_speed_7 3",
+        "movement_speed_9 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_8 2",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 200,
+	  "radius": 450,
+	  "neighbors": [
+		"movement_speed_7 2",
+        "movement_speed_9 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_8 1",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 190,
+	  "radius": 450,
+	  "neighbors": [
+		"movement_speed_7 1",
+        "movement_speed_9 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_10 1",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 190,
+	  "radius": 550,
+	  "neighbors": [
+		"movement_speed_9 1",
+        "movement_speed_11 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_11 1",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 190,
+	  "radius": 600,
+	  "neighbors": [
+		"movement_speed_10 1",
+		"movement_speed_12 1",
+        "movement_speed_12 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_13 1",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 185,
+	  "radius": 700,
+	  "neighbors": [
+		"movement_speed_12 1",
+        "movement_speed_14 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_14 1",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 185,
+	  "radius": 750,
+	  "neighbors": [
+		"movement_speed_13 1",
+        "movement_speed_15 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_16 1",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 185,
+	  "radius": 850,
+	  "neighbors": [
+		"movement_speed_15 1",
+        "movement_speed_17 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_17 1",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 185,
+	  "radius": 900,
+	  "neighbors": [
+		"movement_speed_16 1",
+        "movement_speed_18 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_16 2",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 195,
+	  "radius": 850,
+	  "neighbors": [
+		"movement_speed_15 2",
+        "movement_speed_17 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_17 2",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 195,
+	  "radius": 900,
+	  "neighbors": [
+		"movement_speed_16 2",
+        "movement_speed_18 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_16 3",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 205,
+	  "radius": 850,
+	  "neighbors": [
+		"movement_speed_15 3",
+        "movement_speed_17 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_17 3",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 205,
+	  "radius": 900,
+	  "neighbors": [
+		"movement_speed_16 3",
+        "movement_speed_18 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_16 4",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 215,
+	  "radius": 850,
+	  "neighbors": [
+		"movement_speed_15 4",
+        "movement_speed_17 4"
+	  ]
+	},
+	{
+	  "id": "movement_speed_17 4",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 215,
+	  "radius": 900,
+	  "neighbors": [
+		"movement_speed_16 4",
+        "movement_speed_18 4"
+	  ]
+	},
+	{
+	  "id": "movement_speed_14 2",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 195,
+	  "radius": 750,
+	  "neighbors": [
+		"movement_speed_13 2",
+        "movement_speed_15 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_13 2",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 195,
+	  "radius": 700,
+	  "neighbors": [
+		"movement_speed_12 2",
+        "movement_speed_14 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_13 3",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 205,
+	  "radius": 700,
+	  "neighbors": [
+		"movement_speed_12 3",
+        "movement_speed_14 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_14 3",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 205,
+	  "radius": 750,
+	  "neighbors": [
+		"movement_speed_13 3",
+        "movement_speed_15 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_13 4",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 215,
+	  "radius": 700,
+	  "neighbors": [
+		"movement_speed_12 4",
+        "movement_speed_14 4"
+	  ]
+	},
+	{
+	  "id": "movement_speed_14 4",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 215,
+	  "radius": 750,
+	  "neighbors": [
+		"movement_speed_13 4",
+        "movement_speed_15 4"
+	  ]
+	},
+	{
+	  "id": "movement_speed_11 2",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 200,
+	  "radius": 600,
+	  "neighbors": [
+		"movement_speed_10 2",
+		"movement_speed_12 3",
+        "movement_speed_12 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_10 2",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 200,
+	  "radius": 550,
+	  "neighbors": [
+		"movement_speed_9 2",
+        "movement_speed_11 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_10 3",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 210,
+	  "radius": 550,
+	  "neighbors": [
+		"movement_speed_9 3",
+        "movement_speed_11 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_11 3",
+	  "sector": "movement_speed",
+	  "tier": "Minor",
+	  "angleDeg": 210,
+	  "radius": 600,
+	  "neighbors": [
+		"movement_speed_10 3",
+		"movement_speed_12 4",
+        "movement_speed_12 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_3 1",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 200,
+	  "radius": 200,
+	  "neighbors": [
+		"movement_speed_1 2",
+		"movement_speed_4 1",
+        "movement_speed_4 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_6 3",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 210,
+	  "radius": 350,
+	  "neighbors": [
+		"movement_speed_5 2",
+        "movement_speed_7 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_9 3",
+	  "sector": "movement_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 210,
+	  "radius": 500,
+	  "neighbors": [
+		"movement_speed_8 3",
+        "movement_speed_10 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_15 1",
+	  "sector": "movement_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 185,
+	  "radius": 800,
+	  "neighbors": [
+		"movement_speed_14 1",
+        "movement_speed_16 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_core 2",
+	  "sector": "movement_speed",
+	  "tier": "Core",
+	  "angleDeg": 190,
+	  "radius": 1050,
+	  "neighbors": [
+		"movement_speed_18 1",
+        "movement_speed_18 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_core 3",
+	  "sector": "movement_speed",
+	  "tier": "Core",
+	  "angleDeg": 200,
+	  "radius": 1050,
+	  "neighbors": [
+		"movement_speed_18 3",
+        "movement_speed_18 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_core 4",
+	  "sector": "movement_speed",
+	  "tier": "Core",
+	  "angleDeg": 210,
+	  "radius": 1050,
+	  "neighbors": [
+		"movement_speed_18 3",
+        "movement_speed_18 4"
+	  ]
+	},
+	{
+	  "id": "movement_speed_core 5",
+	  "sector": "movement_speed",
+	  "tier": "Core",
+	  "angleDeg": 220,
+	  "radius": 1050,
+	  "neighbors": [
+		"movement_speed_18 4",
+        "defense_global_18 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_15 2",
+	  "sector": "movement_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 195,
+	  "radius": 800,
+	  "neighbors": [
+		"movement_speed_14 2",
+        "movement_speed_16 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_15 3",
+	  "sector": "movement_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 205,
+	  "radius": 800,
+	  "neighbors": [
+		"movement_speed_14 3",
+        "movement_speed_16 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_15 4",
+	  "sector": "movement_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 215,
+	  "radius": 800,
+	  "neighbors": [
+		"movement_speed_14 4",
+        "movement_speed_16 4"
+	  ]
+	},
+	{
+	  "id": "movement_speed_6 2",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 200,
+	  "radius": 350,
+	  "neighbors": [
+		"movement_speed_5 1",
+		"movement_speed_7 2",
+        "movement_speed_5 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_9 2",
+	  "sector": "movement_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 200,
+	  "radius": 500,
+	  "neighbors": [
+		"movement_speed_8 2",
+        "movement_speed_10 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_6 1",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 190,
+	  "radius": 350,
+	  "neighbors": [
+		"movement_speed_5 1",
+        "movement_speed_7 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_12 1",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 185,
+	  "radius": 650,
+	  "neighbors": [
+		"movement_speed_11 1",
+        "movement_speed_13 1"
+	  ]
+	},
+	{
+	  "id": "movement_speed_18 1",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 185,
+	  "radius": 950,
+	  "neighbors": [
+		"movement_speed_17 1",
+		"movement_speed_core 2",
+        "area_coverage_core 5"
+	  ]
+	},
+	{
+	  "id": "movement_speed_12 2",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 195,
+	  "radius": 650,
+	  "neighbors": [
+		"movement_speed_11 1",
+		"movement_speed_13 2",
+        "movement_speed_11 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_12 3",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 205,
+	  "radius": 650,
+	  "neighbors": [
+		"movement_speed_11 2",
+		"movement_speed_13 3",
+        "movement_speed_11 3"
+	  ]
+	},
+	{
+	  "id": "movement_speed_12 4",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 215,
+	  "radius": 650,
+	  "neighbors": [
+		"movement_speed_11 3",
+        "movement_speed_13 4"
+	  ]
+	},
+	{
+	  "id": "movement_speed_18 4",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 215,
+	  "radius": 950,
+	  "neighbors": [
+		"movement_speed_17 4",
+		"movement_speed_core 5",
+        "movement_speed_core 4"
+	  ]
+	},
+	{
+	  "id": "movement_speed_18 3",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 205,
+	  "radius": 950,
+	  "neighbors": [
+		"movement_speed_17 3",
+		"movement_speed_core 3",
+        "movement_speed_core 4"
+	  ]
+	},
+	{
+	  "id": "movement_speed_18 2",
+	  "sector": "movement_speed",
+	  "tier": "Major",
+	  "angleDeg": 195,
+	  "radius": 950,
+	  "neighbors": [
+		"movement_speed_17 2",
+		"movement_speed_core 3",
+        "movement_speed_core 2"
+	  ]
+	},
+	{
+	  "id": "movement_speed_9 1",
+	  "sector": "movement_speed",
+	  "tier": "Crucial",
+	  "angleDeg": 190,
+	  "radius": 500,
+	  "neighbors": [
+		"movement_speed_8 1",
+        "movement_speed_10 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_1 1",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 240,
+	  "radius": 100,
+	  "neighbors": [
+		"origin",
+        "defense_global_1 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_1 2",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 240,
+	  "radius": 150,
+	  "neighbors": [
+		"defense_global_1 1",
+        "defense_global_3 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_4 2",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 245,
+	  "radius": 250,
+	  "neighbors": [
+		"defense_global_3 1",
+        "defense_global_5 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_5 2",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 245,
+	  "radius": 300,
+	  "neighbors": [
+		"defense_global_4 2",
+		"defense_global_6 3",
+        "defense_global_6 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_4 1",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 235,
+	  "radius": 250,
+	  "neighbors": [
+		"defense_global_3 1",
+        "defense_global_5 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_5 1",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 235,
+	  "radius": 300,
+	  "neighbors": [
+		"defense_global_4 1",
+		"defense_global_6 1",
+        "defense_global_6 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_7 1",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 230,
+	  "radius": 400,
+	  "neighbors": [
+		"defense_global_6 1",
+        "defense_global_8 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_7 2",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 240,
+	  "radius": 400,
+	  "neighbors": [
+		"defense_global_6 2",
+        "defense_global_8 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_7 3",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 250,
+	  "radius": 400,
+	  "neighbors": [
+		"defense_global_6 3",
+        "defense_global_8 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_8 3",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 250,
+	  "radius": 450,
+	  "neighbors": [
+		"defense_global_7 3",
+        "defense_global_9 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_8 2",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 240,
+	  "radius": 450,
+	  "neighbors": [
+		"defense_global_7 2",
+        "defense_global_9 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_8 1",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 230,
+	  "radius": 450,
+	  "neighbors": [
+		"defense_global_7 1",
+        "defense_global_9 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_10 1",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 230,
+	  "radius": 550,
+	  "neighbors": [
+		"defense_global_9 1",
+        "defense_global_11 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_11 1",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 230,
+	  "radius": 600,
+	  "neighbors": [
+		"defense_global_10 1",
+		"defense_global_12 1",
+        "defense_global_12 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_13 1",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 225,
+	  "radius": 700,
+	  "neighbors": [
+		"defense_global_12 1",
+        "defense_global_14 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_14 1",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 225,
+	  "radius": 750,
+	  "neighbors": [
+		"defense_global_13 1",
+        "defense_global_15 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_16 1",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 225,
+	  "radius": 850,
+	  "neighbors": [
+		"defense_global_15 1",
+        "defense_global_17 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_17 1",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 225,
+	  "radius": 900,
+	  "neighbors": [
+		"defense_global_16 1",
+        "defense_global_18 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_16 2",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 235,
+	  "radius": 850,
+	  "neighbors": [
+		"defense_global_15 2",
+        "defense_global_17 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_17 2",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 235,
+	  "radius": 900,
+	  "neighbors": [
+		"defense_global_16 2",
+        "defense_global_18 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_16 3",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 245,
+	  "radius": 850,
+	  "neighbors": [
+		"defense_global_15 3",
+        "defense_global_17 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_17 3",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 245,
+	  "radius": 900,
+	  "neighbors": [
+		"defense_global_16 3",
+        "defense_global_18 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_16 4",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 255,
+	  "radius": 850,
+	  "neighbors": [
+		"defense_global_15 4",
+        "defense_global_17 4"
+	  ]
+	},
+	{
+	  "id": "defense_global_17 4",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 255,
+	  "radius": 900,
+	  "neighbors": [
+		"defense_global_16 4",
+        "defense_global_18 4"
+	  ]
+	},
+	{
+	  "id": "defense_global_14 2",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 235,
+	  "radius": 750,
+	  "neighbors": [
+		"defense_global_13 2",
+        "defense_global_15 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_13 2",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 235,
+	  "radius": 700,
+	  "neighbors": [
+		"defense_global_12 2",
+        "defense_global_14 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_13 3",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 245,
+	  "radius": 700,
+	  "neighbors": [
+		"defense_global_12 3",
+        "defense_global_14 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_14 3",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 245,
+	  "radius": 750,
+	  "neighbors": [
+		"defense_global_13 3",
+        "defense_global_15 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_13 4",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 255,
+	  "radius": 700,
+	  "neighbors": [
+		"defense_global_12 4",
+        "defense_global_14 4"
+	  ]
+	},
+	{
+	  "id": "defense_global_14 4",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 255,
+	  "radius": 750,
+	  "neighbors": [
+		"defense_global_13 4",
+        "defense_global_15 4"
+	  ]
+	},
+	{
+	  "id": "defense_global_11 2",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 240,
+	  "radius": 600,
+	  "neighbors": [
+		"defense_global_10 2",
+		"defense_global_12 3",
+        "defense_global_12 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_10 2",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 240,
+	  "radius": 550,
+	  "neighbors": [
+		"defense_global_9 2",
+        "defense_global_11 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_10 3",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 250,
+	  "radius": 550,
+	  "neighbors": [
+		"defense_global_9 3",
+        "defense_global_11 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_11 3",
+	  "sector": "defense_global",
+	  "tier": "Minor",
+	  "angleDeg": 250,
+	  "radius": 600,
+	  "neighbors": [
+		"defense_global_10 3",
+		"defense_global_12 4",
+        "defense_global_12 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_3 1",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 240,
+	  "radius": 200,
+	  "neighbors": [
+		"defense_global_1 2",
+		"defense_global_4 1",
+        "defense_global_4 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_6 3",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 250,
+	  "radius": 350,
+	  "neighbors": [
+		"defense_global_5 2",
+        "defense_global_7 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_9 3",
+	  "sector": "defense_global",
+	  "tier": "Crucial",
+	  "angleDeg": 250,
+	  "radius": 500,
+	  "neighbors": [
+		"defense_global_8 3",
+        "defense_global_10 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_15 1",
+	  "sector": "defense_global",
+	  "tier": "Crucial",
+	  "angleDeg": 225,
+	  "radius": 800,
+	  "neighbors": [
+		"defense_global_14 1",
+        "defense_global_16 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_core 2",
+	  "sector": "defense_global",
+	  "tier": "Core",
+	  "angleDeg": 230,
+	  "radius": 1050,
+	  "neighbors": [
+		"defense_global_18 1",
+        "defense_global_18 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_core 3",
+	  "sector": "defense_global",
+	  "tier": "Core",
+	  "angleDeg": 240,
+	  "radius": 1050,
+	  "neighbors": [
+		"defense_global_18 3",
+        "defense_global_18 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_core 4",
+	  "sector": "defense_global",
+	  "tier": "Core",
+	  "angleDeg": 250,
+	  "radius": 1050,
+	  "neighbors": [
+		"defense_global_18 3",
+        "defense_global_18 4"
+	  ]
+	},
+	{
+	  "id": "defense_global_core 5",
+	  "sector": "defense_global",
+	  "tier": "Core",
+	  "angleDeg": 260,
+	  "radius": 1050,
+	  "neighbors": [
+		"defense_global_18 4",
+        "defense_hp_18 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_15 2",
+	  "sector": "defense_global",
+	  "tier": "Crucial",
+	  "angleDeg": 235,
+	  "radius": 800,
+	  "neighbors": [
+		"defense_global_14 2",
+        "defense_global_16 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_15 3",
+	  "sector": "defense_global",
+	  "tier": "Crucial",
+	  "angleDeg": 245,
+	  "radius": 800,
+	  "neighbors": [
+		"defense_global_14 3",
+        "defense_global_16 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_15 4",
+	  "sector": "defense_global",
+	  "tier": "Crucial",
+	  "angleDeg": 255,
+	  "radius": 800,
+	  "neighbors": [
+		"defense_global_14 4",
+        "defense_global_16 4"
+	  ]
+	},
+	{
+	  "id": "defense_global_6 2",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 240,
+	  "radius": 350,
+	  "neighbors": [
+		"defense_global_5 1",
+		"defense_global_7 2",
+        "defense_global_5 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_9 2",
+	  "sector": "defense_global",
+	  "tier": "Crucial",
+	  "angleDeg": 240,
+	  "radius": 500,
+	  "neighbors": [
+		"defense_global_8 2",
+        "defense_global_10 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_6 1",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 230,
+	  "radius": 350,
+	  "neighbors": [
+		"defense_global_5 1",
+        "defense_global_7 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_12 1",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 225,
+	  "radius": 650,
+	  "neighbors": [
+		"defense_global_11 1",
+        "defense_global_13 1"
+	  ]
+	},
+	{
+	  "id": "defense_global_18 1",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 225,
+	  "radius": 950,
+	  "neighbors": [
+		"defense_global_17 1",
+		"defense_global_core 2",
+        "movement_speed_core 5"
+	  ]
+	},
+	{
+	  "id": "defense_global_12 2",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 235,
+	  "radius": 650,
+	  "neighbors": [
+		"defense_global_11 1",
+		"defense_global_13 2",
+        "defense_global_11 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_12 3",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 245,
+	  "radius": 650,
+	  "neighbors": [
+		"defense_global_11 2",
+		"defense_global_13 3",
+        "defense_global_11 3"
+	  ]
+	},
+	{
+	  "id": "defense_global_12 4",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 255,
+	  "radius": 650,
+	  "neighbors": [
+		"defense_global_11 3",
+        "defense_global_13 4"
+	  ]
+	},
+	{
+	  "id": "defense_global_18 4",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 255,
+	  "radius": 950,
+	  "neighbors": [
+		"defense_global_17 4",
+		"defense_global_core 5",
+        "defense_global_core 4"
+	  ]
+	},
+	{
+	  "id": "defense_global_18 3",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 245,
+	  "radius": 950,
+	  "neighbors": [
+		"defense_global_17 3",
+		"defense_global_core 3",
+        "defense_global_core 4"
+	  ]
+	},
+	{
+	  "id": "defense_global_18 2",
+	  "sector": "defense_global",
+	  "tier": "Major",
+	  "angleDeg": 235,
+	  "radius": 950,
+	  "neighbors": [
+		"defense_global_17 2",
+		"defense_global_core 3",
+        "defense_global_core 2"
+	  ]
+	},
+	{
+	  "id": "defense_global_9 1",
+	  "sector": "defense_global",
+	  "tier": "Crucial",
+	  "angleDeg": 230,
+	  "radius": 500,
+	  "neighbors": [
+		"defense_global_8 1",
+        "defense_global_10 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_1 1",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 280,
+	  "radius": 100,
+	  "neighbors": [
+		"origin",
+        "defense_hp_1 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_1 2",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 280,
+	  "radius": 150,
+	  "neighbors": [
+		"defense_hp_1 1",
+        "defense_hp_3 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_4 2",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 285,
+	  "radius": 250,
+	  "neighbors": [
+		"defense_hp_3 1",
+        "defense_hp_5 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_5 2",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 285,
+	  "radius": 300,
+	  "neighbors": [
+		"defense_hp_4 2",
+		"defense_hp_6 3",
+        "defense_hp_6 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_4 1",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 275,
+	  "radius": 250,
+	  "neighbors": [
+		"defense_hp_3 1",
+        "defense_hp_5 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_5 1",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 275,
+	  "radius": 300,
+	  "neighbors": [
+		"defense_hp_4 1",
+		"defense_hp_6 1",
+        "defense_hp_6 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_7 1",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 270,
+	  "radius": 400,
+	  "neighbors": [
+		"defense_hp_6 1",
+        "defense_hp_8 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_7 2",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 280,
+	  "radius": 400,
+	  "neighbors": [
+		"defense_hp_6 2",
+        "defense_hp_8 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_7 3",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 290,
+	  "radius": 400,
+	  "neighbors": [
+		"defense_hp_6 3",
+        "defense_hp_8 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_8 3",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 290,
+	  "radius": 450,
+	  "neighbors": [
+		"defense_hp_7 3",
+        "defense_hp_9 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_8 2",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 280,
+	  "radius": 450,
+	  "neighbors": [
+		"defense_hp_7 2",
+        "defense_hp_9 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_8 1",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 270,
+	  "radius": 450,
+	  "neighbors": [
+		"defense_hp_7 1",
+        "defense_hp_9 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_10 1",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 270,
+	  "radius": 550,
+	  "neighbors": [
+		"defense_hp_9 1",
+        "defense_hp_11 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_11 1",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 270,
+	  "radius": 600,
+	  "neighbors": [
+		"defense_hp_10 1",
+		"defense_hp_12 1",
+        "defense_hp_12 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_13 1",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 265,
+	  "radius": 700,
+	  "neighbors": [
+		"defense_hp_12 1",
+        "defense_hp_14 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_14 1",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 265,
+	  "radius": 750,
+	  "neighbors": [
+		"defense_hp_13 1",
+        "defense_hp_15 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_16 1",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 265,
+	  "radius": 850,
+	  "neighbors": [
+		"defense_hp_15 1",
+        "defense_hp_17 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_17 1",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 265,
+	  "radius": 900,
+	  "neighbors": [
+		"defense_hp_16 1",
+        "defense_hp_18 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_16 2",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 275,
+	  "radius": 850,
+	  "neighbors": [
+		"defense_hp_15 2",
+        "defense_hp_17 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_17 2",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 275,
+	  "radius": 900,
+	  "neighbors": [
+		"defense_hp_16 2",
+        "defense_hp_18 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_16 3",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 285,
+	  "radius": 850,
+	  "neighbors": [
+		"defense_hp_15 3",
+        "defense_hp_17 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_17 3",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 285,
+	  "radius": 900,
+	  "neighbors": [
+		"defense_hp_16 3",
+        "defense_hp_18 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_16 4",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 295,
+	  "radius": 850,
+	  "neighbors": [
+		"defense_hp_15 4",
+        "defense_hp_17 4"
+	  ]
+	},
+	{
+	  "id": "defense_hp_17 4",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 295,
+	  "radius": 900,
+	  "neighbors": [
+		"defense_hp_16 4",
+        "defense_hp_18 4"
+	  ]
+	},
+	{
+	  "id": "defense_hp_14 2",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 275,
+	  "radius": 750,
+	  "neighbors": [
+		"defense_hp_13 2",
+        "defense_hp_15 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_13 2",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 275,
+	  "radius": 700,
+	  "neighbors": [
+		"defense_hp_12 2",
+        "defense_hp_14 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_13 3",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 285,
+	  "radius": 700,
+	  "neighbors": [
+		"defense_hp_12 3",
+        "defense_hp_14 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_14 3",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 285,
+	  "radius": 750,
+	  "neighbors": [
+		"defense_hp_13 3",
+        "defense_hp_15 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_13 4",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 295,
+	  "radius": 700,
+	  "neighbors": [
+		"defense_hp_12 4",
+        "defense_hp_14 4"
+	  ]
+	},
+	{
+	  "id": "defense_hp_14 4",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 295,
+	  "radius": 750,
+	  "neighbors": [
+		"defense_hp_13 4",
+        "defense_hp_15 4"
+	  ]
+	},
+	{
+	  "id": "defense_hp_11 2",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 280,
+	  "radius": 600,
+	  "neighbors": [
+		"defense_hp_10 2",
+		"defense_hp_12 3",
+        "defense_hp_12 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_10 2",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 280,
+	  "radius": 550,
+	  "neighbors": [
+		"defense_hp_9 2",
+        "defense_hp_11 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_10 3",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 290,
+	  "radius": 550,
+	  "neighbors": [
+		"defense_hp_9 3",
+        "defense_hp_11 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_11 3",
+	  "sector": "defense_hp",
+	  "tier": "Minor",
+	  "angleDeg": 290,
+	  "radius": 600,
+	  "neighbors": [
+		"defense_hp_10 3",
+		"defense_hp_12 4",
+        "defense_hp_12 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_3 1",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 280,
+	  "radius": 200,
+	  "neighbors": [
+		"defense_hp_1 2",
+		"defense_hp_4 1",
+        "defense_hp_4 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_6 3",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 290,
+	  "radius": 350,
+	  "neighbors": [
+		"defense_hp_5 2",
+        "defense_hp_7 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_9 3",
+	  "sector": "defense_hp",
+	  "tier": "Crucial",
+	  "angleDeg": 290,
+	  "radius": 500,
+	  "neighbors": [
+		"defense_hp_8 3",
+        "defense_hp_10 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_15 1",
+	  "sector": "defense_hp",
+	  "tier": "Crucial",
+	  "angleDeg": 265,
+	  "radius": 800,
+	  "neighbors": [
+		"defense_hp_14 1",
+        "defense_hp_16 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_core 2",
+	  "sector": "defense_hp",
+	  "tier": "Core",
+	  "angleDeg": 270,
+	  "radius": 1050,
+	  "neighbors": [
+		"defense_hp_18 1",
+        "defense_hp_18 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_core 3",
+	  "sector": "defense_hp",
+	  "tier": "Core",
+	  "angleDeg": 280,
+	  "radius": 1050,
+	  "neighbors": [
+		"defense_hp_18 3",
+        "defense_hp_18 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_core 4",
+	  "sector": "defense_hp",
+	  "tier": "Core",
+	  "angleDeg": 290,
+	  "radius": 1050,
+	  "neighbors": [
+		"defense_hp_18 3",
+        "defense_hp_18 4"
+	  ]
+	},
+	{
+	  "id": "defense_hp_core 5",
+	  "sector": "defense_hp",
+	  "tier": "Core",
+	  "angleDeg": 300,
+	  "radius": 1050,
+	  "neighbors": [
+		"defense_hp_18 4",
+        "physical_damage_18 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_15 2",
+	  "sector": "defense_hp",
+	  "tier": "Crucial",
+	  "angleDeg": 275,
+	  "radius": 800,
+	  "neighbors": [
+		"defense_hp_14 2",
+        "defense_hp_16 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_15 3",
+	  "sector": "defense_hp",
+	  "tier": "Crucial",
+	  "angleDeg": 285,
+	  "radius": 800,
+	  "neighbors": [
+		"defense_hp_14 3",
+        "defense_hp_16 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_15 4",
+	  "sector": "defense_hp",
+	  "tier": "Crucial",
+	  "angleDeg": 295,
+	  "radius": 800,
+	  "neighbors": [
+		"defense_hp_14 4",
+        "defense_hp_16 4"
+	  ]
+	},
+	{
+	  "id": "defense_hp_6 2",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 280,
+	  "radius": 350,
+	  "neighbors": [
+		"defense_hp_5 1",
+		"defense_hp_7 2",
+        "defense_hp_5 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_9 2",
+	  "sector": "defense_hp",
+	  "tier": "Crucial",
+	  "angleDeg": 280,
+	  "radius": 500,
+	  "neighbors": [
+		"defense_hp_8 2",
+        "defense_hp_10 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_6 1",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 270,
+	  "radius": 350,
+	  "neighbors": [
+		"defense_hp_5 1",
+        "defense_hp_7 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_12 1",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 265,
+	  "radius": 650,
+	  "neighbors": [
+		"defense_hp_11 1",
+        "defense_hp_13 1"
+	  ]
+	},
+	{
+	  "id": "defense_hp_18 1",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 265,
+	  "radius": 950,
+	  "neighbors": [
+		"defense_hp_17 1",
+		"defense_hp_core 2",
+        "defense_global_core 5"
+	  ]
+	},
+	{
+	  "id": "defense_hp_12 2",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 275,
+	  "radius": 650,
+	  "neighbors": [
+		"defense_hp_11 1",
+		"defense_hp_13 2",
+        "defense_hp_11 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_12 3",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 285,
+	  "radius": 650,
+	  "neighbors": [
+		"defense_hp_11 2",
+		"defense_hp_13 3",
+        "defense_hp_11 3"
+	  ]
+	},
+	{
+	  "id": "defense_hp_12 4",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 295,
+	  "radius": 650,
+	  "neighbors": [
+		"defense_hp_11 3",
+        "defense_hp_13 4"
+	  ]
+	},
+	{
+	  "id": "defense_hp_18 4",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 295,
+	  "radius": 950,
+	  "neighbors": [
+		"defense_hp_17 4",
+		"defense_hp_core 5",
+        "defense_hp_core 4"
+	  ]
+	},
+	{
+	  "id": "defense_hp_18 3",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 285,
+	  "radius": 950,
+	  "neighbors": [
+		"defense_hp_17 3",
+		"defense_hp_core 3",
+        "defense_hp_core 4"
+	  ]
+	},
+	{
+	  "id": "defense_hp_18 2",
+	  "sector": "defense_hp",
+	  "tier": "Major",
+	  "angleDeg": 275,
+	  "radius": 950,
+	  "neighbors": [
+		"defense_hp_17 2",
+		"defense_hp_core 3",
+        "defense_hp_core 2"
+	  ]
+	},
+	{
+	  "id": "defense_hp_9 1",
+	  "sector": "defense_hp",
+	  "tier": "Crucial",
+	  "angleDeg": 270,
+	  "radius": 500,
+	  "neighbors": [
+		"defense_hp_8 1",
+        "defense_hp_10 1"
+	  ]
+	}
+  ]
+}

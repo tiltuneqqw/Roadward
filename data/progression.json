@@ -1,0 +1,22 @@
+{
+  "maxLevel": 100,
+  "baseXpToNext": 120,
+  "xpRequiredGrowthFactor": 1.35,
+  "mobXpGrowthFactor": 1.35,
+  "runsPerLevelScale": 0.45,
+  "runsPerLevelExponent": 1.65,
+  "passivePointsPerLevel": 1,
+  "passiveTreeUnlockLevel": 2,
+  "xpByRarity": {
+	"Normal": 2,
+	"Magic": 3,
+	"Rare": 7,
+	"Boss": 35
+  },
+  "statBonusesPerLevel": [
+	{ "stat": "MoveSpeedPercent", "op": "PercentAdd", "valuePerLevel": 0.25 },
+	{ "stat": "AttackSpeedPercent", "op": "PercentAdd", "valuePerLevel": 0.25 },
+	{ "stat": "CooldownRecoveryPercent", "op": "PercentAdd", "valuePerLevel": 0.25 },
+	{ "stat": "AreaOfEffectPercent", "op": "PercentAdd", "valuePerLevel": 0.20 }
+  ]
+}

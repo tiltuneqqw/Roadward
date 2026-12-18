@@ -1,6 +1,7 @@
 using System;
 using Godot;
 using LetTheDeadManTalk.Core;
+using LetTheDeadManTalk.Inventory;
 using LetTheDeadManTalk.UI;
 
 namespace LetTheDeadManTalk.Entities.Skills;
@@ -28,8 +29,12 @@ public sealed class StabSkillExecution : ISkillExecution
         _def = def;
         _target = target;
 
-        float attackSpeed = MathF.Max(0.1f, player.Inventory.GetEffectiveStats(balanceConfig).AttackSpeed);
-        _windupRemaining = MathF.Max(0.0f, def.WindupSeconds / attackSpeed);
+        AggregatedPlayerStats agg = player.Inventory.GetAggregatedStats(balanceConfig);
+        float skillSpeedMult = MathF.Max(0.25f, 1.0f + agg.MovementSkillSpeedBonusPercent / 100.0f);
+        float attackSpeed = MathF.Max(0.1f, agg.Weapon.AttackSpeed);
+        _windupRemaining = agg.NoWindupAndCastWhileMoving
+            ? 0.0f
+            : MathF.Max(0.0f, def.WindupSeconds / (attackSpeed * skillSpeedMult));
 
         FaceTarget(player);
         if (_windupRemaining > 0.01f)
@@ -100,9 +105,11 @@ public sealed class StabSkillExecution : ISkillExecution
             ? targetPos - (toTarget / dist) * stopOffset
             : targetPos;
 
-        // Very fast dash scaled by moveSpeed (at moveSpeed=5 and dashDuration=0.5 -> ~0.20s snappy lunge).
-        float speedScale = MathF.Max(0.5f, balanceConfig.MoveSpeed * 0.5f);
-        _dashDuration = MathF.Max(0.08f, _def.DashDuration / speedScale);
+        // Very fast dash scaled by effective MoveSpeed and Movement Skill Speed bonuses.
+        AggregatedPlayerStats agg = player.Inventory.GetAggregatedStats(balanceConfig);
+        float skillSpeedMult = MathF.Max(0.25f, 1.0f + agg.MovementSkillSpeedBonusPercent / 100.0f);
+        float speedScale = MathF.Max(0.5f, agg.MoveSpeed * 0.5f) * skillSpeedMult;
+        _dashDuration = MathF.Max(0.04f, _def.DashDuration / speedScale);
 
         FaceTarget(player);
         float attackSpeed = player.Inventory.GetEffectiveStats(balanceConfig).AttackSpeed;
@@ -119,7 +126,13 @@ public sealed class StabSkillExecution : ISkillExecution
         {
             DamageType dmgType = (_def.CombinedType & SkillType.Magical) != 0 ? DamageType.Magical : DamageType.Physical;
             bool isBackAttack = _target.IsBackAttackFrom(player.GlobalPosition);
-            int damage = player.Inventory.RollPhysicalDamage(balanceConfig, _def.DamageMultiplier, out bool isCrit, isBackAttack, dmgType);
+            float dmgMult = _def.DamageMultiplier;
+            AggregatedPlayerStats agg = player.Inventory.GetAggregatedStats(balanceConfig);
+            if (agg.SingleTargetAoeToMoreDmgPercent > 0.0f && agg.AreaOfEffectPercent > 0.0f)
+            {
+                dmgMult *= 1.0f + (agg.AreaOfEffectPercent * (agg.SingleTargetAoeToMoreDmgPercent / 100.0f)) / 100.0f;
+            }
+            int damage = player.Inventory.RollPhysicalDamage(balanceConfig, dmgMult, out bool isCrit, isBackAttack, dmgType, isSkill: true);
             string source = isBackAttack ? $"{_def.DisplayName} Back" : _def.DisplayName;
             player.DealDamageToEnemy(_target, damage, isCrit, source, dmgType);
 

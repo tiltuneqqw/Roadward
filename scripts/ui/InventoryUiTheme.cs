@@ -76,7 +76,10 @@ public static class InventoryUiTheme
         {
             EffectiveWeaponStats w = item.ComputeScaledWeaponStats();
             if (w.BlockChancePercent > 0.0f) sb.AppendLine($"Block Chance: {w.BlockChancePercent:0.#}%");
-            if (w.MaxDamage > 0) sb.AppendLine($"Damage: {w.MinDamage}-{w.MaxDamage} | AS: {w.AttackSpeed:0.00} | Crit: {w.CritChancePercent:0.#}%");
+            if (w.MaxDamage > 0) sb.AppendLine($"Physical Damage: {w.MinDamage}-{w.MaxDamage}");
+            if (w.ElementalMaxDamage > 0) sb.AppendLine($"Elemental Damage: {w.ElementalMinDamage}-{w.ElementalMaxDamage}");
+            if (w.AttackSpeed > 0.0f || w.CritChancePercent > 0.0f)
+                sb.AppendLine($"Attack Speed: {w.AttackSpeed:0.00} | Crit Chance: {w.CritChancePercent:0.#}% | Crit Damage: {w.CritDamagePercent:0.#}%");
         }
         else
         {

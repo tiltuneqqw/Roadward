@@ -27,7 +27,7 @@ public static class RigAnimationLoader
         "Skeletons_Idle", "Skeletons_Walking",
         "Sit_Floor_Idle",
         "Crouching",
-        "Ranged_2H_Aiming", "Ranged_1H_Aiming", "Ranged_Bow_Aiming_Idle",
+        "Ranged_2H_Aiming", "Ranged_1H_Aiming", "Ranged_Bow_Aiming_Idle", "Ranged_Bow_Idle",
         "Jump_Idle", "Melee_Blocking"
     };
 
@@ -77,7 +77,7 @@ public static class RigAnimationLoader
         return player;
     }
 
-    public static void AttachWeaponToBone(
+    public static Node3D? AttachWeaponToBone(
         Node3D modelRoot,
         string boneName,
         string weaponPath,
@@ -86,19 +86,19 @@ public static class RigAnimationLoader
     {
         if (string.IsNullOrWhiteSpace(weaponPath))
         {
-            return;
+            return null;
         }
 
         Skeleton3D? skeleton = FindChildOfType<Skeleton3D>(modelRoot);
         if (skeleton == null || skeleton.FindBone(boneName) < 0)
         {
-            return;
+            return null;
         }
 
         PackedScene? scene = ResourceLoader.Load<PackedScene>(weaponPath);
         if (scene?.Instantiate() is not Node3D weaponNode)
         {
-            return;
+            return null;
         }
 
         if (localPos.HasValue)
@@ -118,6 +118,26 @@ public static class RigAnimationLoader
         };
         attachment.AddChild(weaponNode);
         skeleton.AddChild(attachment);
+        return weaponNode;
+    }
+
+    public static void ClearAttachedWeapons(Node3D modelRoot)
+    {
+        Skeleton3D? skeleton = FindChildOfType<Skeleton3D>(modelRoot);
+        if (skeleton == null)
+        {
+            return;
+        }
+
+        for (int i = skeleton.GetChildCount() - 1; i >= 0; i--)
+        {
+            Node child = skeleton.GetChild(i);
+            if (child is BoneAttachment3D && child.Name.ToString().StartsWith("Attach_", StringComparison.Ordinal))
+            {
+                skeleton.RemoveChild(child);
+                child.QueueFree();
+            }
+        }
     }
 
     private static void EnsureClipsLoaded()

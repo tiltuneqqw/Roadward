@@ -129,6 +129,14 @@ public partial class Enemy : CharacterBody3D
         _brain?.OnPackAggroed();
     }
 
+    public void ApplyStun(float durationSeconds)
+    {
+        if (IsAlive && durationSeconds > 0.0f)
+        {
+            _brain?.ApplyStun(durationSeconds);
+        }
+    }
+
     // KayKit enemies face +Z; hitting from the rear ~150-deg sector counts as a Back Attack.
     public bool IsBackAttackFrom(Vector3 attackerWorldPos)
     {
@@ -154,7 +162,8 @@ public partial class Enemy : CharacterBody3D
         bool oneShot = false,
         bool isCrit = false,
         string? source = null,
-        DamageType damageType = DamageType.Physical)
+        DamageType damageType = DamageType.Physical,
+        bool bypassBlock = false)
     {
         if (!IsAlive)
         {
@@ -174,8 +183,8 @@ public partial class Enemy : CharacterBody3D
         Node spawnParent = GetTree().CurrentScene ?? GetParent();
         Vector3 popupPos = GlobalPosition + new Vector3(0.0f, 2.3f, 0.0f);
 
-        // Shield block: blocks Physical attacks & skills, never Magical.
-        if (!oneShot && damageType == DamageType.Physical && BlockChancePercent > 0.0f && GD.Randf() * 100.0f < BlockChancePercent)
+        // Shield block: blocks Physical attacks & skills, never Magical (unless bypassed by crit passive).
+        if (!oneShot && !bypassBlock && damageType == DamageType.Physical && BlockChancePercent > 0.0f && GD.Randf() * 100.0f < BlockChancePercent)
         {
             FloatingDamageNumber.SpawnText(spawnParent, popupPos, "Blocked!", new Color(0.86f, 0.90f, 0.98f), 40);
             _brain?.OnBlockedHit();
@@ -211,6 +220,8 @@ public partial class Enemy : CharacterBody3D
 
         if (_runContext != null)
         {
+            _runContext.OnEnemyKilled?.Invoke(GlobalPosition, Level, Rarity);
+
             List<LootDropResult> drops = LootResolver.RollDrops(_runContext, Level, Rarity);
             for (int i = 0; i < drops.Count; i++)
             {

@@ -57,6 +57,9 @@ public sealed class PlayerProfile
     [JsonPropertyName("passiveTree")]
     public PassiveTreeState PassiveTree { get; set; } = new();
 
+    [JsonPropertyName("progression")]
+    public PlayerProgressionState Progression { get; set; } = new();
+
     public void EnsureInitialized()
     {
         if (MaxUnlockedLevel < 1) MaxUnlockedLevel = 1;
@@ -72,6 +75,29 @@ public sealed class PlayerProfile
 
         PassiveTree ??= new PassiveTreeState();
         PassiveTree.EnsureInitialized(PassiveTreeDataLoader.Get().Config.OriginNodeId);
+
+        Progression ??= new PlayerProgressionState();
+        ProgressionConfig progCfg = ProgressionDataLoader.Get();
+        Progression.EnsureInitialized(progCfg.MaxLevel);
+
+        // Migrate legacy PassiveOrb stacks from backpack into the profile points counter.
+        for (int i = 0; i < Backpack.Slots.Count; i++)
+        {
+            BackpackSlotItem? slotItem = Backpack.Slots[i];
+            if (slotItem != null && slotItem.ItemType == BackpackItemType.PassiveOrb)
+            {
+                PassiveTree.AvailablePoints += Math.Max(0, slotItem.Quantity);
+                Backpack.Slots[i] = null;
+            }
+        }
+
+        if (!PassiveTree.IsUnlocked &&
+            (Progression.Level >= progCfg.PassiveTreeUnlockLevel ||
+             PassiveTree.AvailablePoints > 0 ||
+             PassiveTree.AllocatedNodeIds.Count > 1))
+        {
+            PassiveTree.IsUnlocked = true;
+        }
     }
 
     public EquipmentInstance? GetEquipped(EquipmentSlotType slot)
@@ -155,7 +181,8 @@ public sealed class PlayerProfile
                 else if (targetSlot == EquipmentSlotType.OffHand)
                 {
                     EquipmentInstance? main = Equipped[EquipmentSlotType.MainHand];
-                    if (main?.GetWeaponDef()?.IsTwoHanded == true)
+                    bool keepBowWithQuiver = weapon.Type == WeaponType.Quiver && main?.GetWeaponDef()?.Type == WeaponType.Bow;
+                    if (!keepBowWithQuiver && main?.GetWeaponDef()?.IsTwoHanded == true)
                     {
                         displacedSecondary = main;
                     }
@@ -211,22 +238,43 @@ public sealed class PlayerProfile
             return false;
         }
 
+        // Unequipping a Bow must also unequip an active Quiver so Quiver never stays equipped alone.
+        EquipmentInstance? dependentOffHand = null;
+        if (slot == EquipmentSlotType.MainHand &&
+            Equipped[EquipmentSlotType.OffHand]?.GetWeaponDef()?.Type == WeaponType.Quiver)
+        {
+            dependentOffHand = Equipped[EquipmentSlotType.OffHand];
+            if (CountFreeBackpackCells() < 2)
+            {
+                return false;
+            }
+        }
+
+        bool placedPrimary = false;
         if (preferredBackpackIndex.HasValue &&
             preferredBackpackIndex.Value >= 0 &&
             preferredBackpackIndex.Value < Backpack.Slots.Count &&
             Backpack.Slots[preferredBackpackIndex.Value] == null)
         {
             Backpack.Slots[preferredBackpackIndex.Value] = BackpackSlotItem.FromEquipment(item);
-            Equipped[slot] = null;
-            return true;
+            placedPrimary = true;
+        }
+        else if (Backpack.TryAddEquipment(item, out _))
+        {
+            placedPrimary = true;
         }
 
-        if (!Backpack.TryAddEquipment(item, out _))
+        if (!placedPrimary)
         {
             return false;
         }
 
         Equipped[slot] = null;
+        if (dependentOffHand != null)
+        {
+            Backpack.TryAddEquipment(dependentOffHand, out _);
+            Equipped[EquipmentSlotType.OffHand] = null;
+        }
         return true;
     }
 

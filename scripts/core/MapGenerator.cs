@@ -105,6 +105,7 @@ public partial class MapGenerator : Node3D
             HasRiver = hasRiver,
             MapLevel = expedition?.MapLevel ?? mapDef.MapLevel,
             Difficulty = expedition?.Difficulty ?? mapDef.Difficulty,
+            RewardMultiplier = expedition?.RewardMultiplier ?? 1.0f,
             LevelHpGrowthFactor = mapDef.LevelHpGrowthFactor,
             LevelDamageGrowthFactor = mapDef.LevelDamageGrowthFactor,
             TotalNormalPacks = mapDef.PackCount,
@@ -117,6 +118,33 @@ public partial class MapGenerator : Node3D
         {
             hud.BindRun(RunContext);
         }
+
+        RunContext.OnEnemyKilled = (deathPos, mobLevel, rarity) =>
+        {
+            long xp = ProgressionService.ComputeMobKillXp(Math.Max(RunContext.MapLevel, mobLevel), rarity, RunContext.RewardMultiplier);
+            ExperienceGainResult res = PlayerProfileService.GrantExperience(xp);
+            Node spawnParent = GetTree().CurrentScene ?? this;
+
+            if (res.XpAdded > 0L)
+            {
+                FloatingDamageNumber.SpawnText(
+                    spawnParent,
+                    deathPos + new Vector3(0.0f, 1.85f, 0.0f),
+                    $"+{ProgressionService.FormatXp(res.XpAdded)} XP",
+                    Color.FromHtml("#7CE8FF"),
+                    fontSize: 32);
+            }
+
+            if (res.LevelsGained > 0 && player != null && GodotObject.IsInstanceValid(player))
+            {
+                FloatingDamageNumber.SpawnText(
+                    spawnParent,
+                    player.GlobalPosition + new Vector3(0.0f, 2.8f, 0.0f),
+                    $"LEVEL UP! Lv.{res.NewLevel}",
+                    Color.FromHtml("#FFD85A"),
+                    fontSize: 56);
+            }
+        };
 
         RunContext.OnLootPickedUp = drop =>
         {

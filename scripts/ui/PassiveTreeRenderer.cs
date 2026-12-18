@@ -26,11 +26,11 @@ public static class PassiveTreeRenderer
 
     public static float GetNodeHitRadius(PassiveNodeTier tier) => tier switch
     {
-        PassiveNodeTier.Origin => 32.0f,
-        PassiveNodeTier.Core => 26.0f,
-        PassiveNodeTier.Crucial => 22.0f,
-        PassiveNodeTier.Major => 18.0f,
-        _ => 14.0f
+        PassiveNodeTier.Origin => 28.0f,
+        PassiveNodeTier.Core => 24.0f,
+        PassiveNodeTier.Crucial => 19.0f,
+        PassiveNodeTier.Major => 15.0f,
+        _ => 11.0f
     };
 
     public static void DrawTree(
@@ -50,20 +50,16 @@ public static class PassiveTreeRenderer
     private static void DrawBackdropGuides(Control canvas, PassiveTreeDatabase db, Func<Vector2, Vector2> toScreen, float zoom)
     {
         Vector2 origin = toScreen(Vector2.Zero);
-        Color ringCol = new(0.28f, 0.31f, 0.40f, 0.18f);
         float maxR = GetMaxTreeRadius(db);
 
-        var distinctRadii = new HashSet<int>();
-        for (int i = 0; i < db.Nodes.Count; i++)
+        for (float r = 100.0f; r <= maxR + 1.0f; r += 100.0f)
         {
-            int r = Mathf.RoundToInt(db.Nodes[i].Radius);
-            if (r > 10 && distinctRadii.Add(r))
-            {
-                canvas.DrawArc(origin, r * zoom, 0.0f, Mathf.Tau, 72, ringCol, 1.0f, antialiased: true);
-            }
+            bool major = Mathf.IsZeroApprox(r % 200.0f);
+            Color ringCol = new(0.28f, 0.31f, 0.40f, major ? 0.22f : 0.11f);
+            canvas.DrawArc(origin, r * zoom, 0.0f, Mathf.Tau, 96, ringCol, 1.0f, antialiased: true);
         }
 
-        float spokeLen = maxR + 48.0f;
+        float spokeLen = maxR + 55.0f;
         for (int i = 0; i < db.Branches.Count; i++)
         {
             PassiveBranchDefinition branch = db.Branches[i];
@@ -83,52 +79,41 @@ public static class PassiveTreeRenderer
         float zoom,
         string? hoveredNodeId)
     {
-        var drawn = new HashSet<string>(StringComparer.Ordinal);
         PassiveTreeState state = profile.PassiveTree;
+        IReadOnlyList<(PassiveNodeDefinition A, PassiveNodeDefinition B)> edges = db.UniqueEdges;
 
-        for (int i = 0; i < db.Nodes.Count; i++)
+        for (int i = 0; i < edges.Count; i++)
         {
-            PassiveNodeDefinition a = db.Nodes[i];
+            PassiveNodeDefinition a = edges[i].A;
+            PassiveNodeDefinition b = edges[i].B;
             Vector2 posA = toScreen(a.GetPosition());
+            Vector2 posB = toScreen(b.GetPosition());
             bool allocA = state.IsAllocated(a.Id);
+            bool allocB = state.IsAllocated(b.Id);
+            bool hovered = string.Equals(a.Id, hoveredNodeId, StringComparison.Ordinal)
+                || string.Equals(b.Id, hoveredNodeId, StringComparison.Ordinal);
 
-            foreach (string neighborId in db.GetNeighbors(a.Id))
+            Color edgeColor;
+            float width;
+            if (allocA && allocB)
             {
-                string edgeKey = string.CompareOrdinal(a.Id, neighborId) < 0
-                    ? $"{a.Id}|{neighborId}"
-                    : $"{neighborId}|{a.Id}";
-                if (!drawn.Add(edgeKey)) continue;
-
-                PassiveNodeDefinition? b = db.FindNode(neighborId);
-                if (b == null) continue;
-
-                Vector2 posB = toScreen(b.GetPosition());
-                bool allocB = state.IsAllocated(b.Id);
-                bool hovered = string.Equals(a.Id, hoveredNodeId, StringComparison.Ordinal)
-                    || string.Equals(b.Id, hoveredNodeId, StringComparison.Ordinal);
-
-                Color edgeColor;
-                float width;
-                if (allocA && allocB)
-                {
-                    edgeColor = AllocatedGold;
-                    width = MathF.Max(2.2f, 3.6f * zoom);
-                }
-                else if (allocA || allocB)
-                {
-                    edgeColor = hovered
-                        ? new Color(1.0f, 0.90f, 0.55f, 0.95f)
-                        : new Color(0.62f, 0.58f, 0.44f, 0.78f);
-                    width = MathF.Max(1.6f, 2.4f * zoom);
-                }
-                else
-                {
-                    edgeColor = hovered ? new Color(0.45f, 0.50f, 0.62f, 0.85f) : LockedEdge;
-                    width = MathF.Max(1.0f, 1.5f * zoom);
-                }
-
-                canvas.DrawLine(posA, posB, edgeColor, width, antialiased: true);
+                edgeColor = AllocatedGold;
+                width = MathF.Max(2.0f, 3.4f * zoom);
             }
+            else if (allocA || allocB)
+            {
+                edgeColor = hovered
+                    ? new Color(1.0f, 0.90f, 0.55f, 0.95f)
+                    : new Color(0.62f, 0.58f, 0.44f, 0.78f);
+                width = MathF.Max(1.4f, 2.2f * zoom);
+            }
+            else
+            {
+                edgeColor = hovered ? new Color(0.45f, 0.50f, 0.62f, 0.85f) : LockedEdge;
+                width = MathF.Max(0.9f, 1.4f * zoom);
+            }
+
+            canvas.DrawLine(posA, posB, edgeColor, width, antialiased: true);
         }
     }
 
@@ -141,7 +126,7 @@ public static class PassiveTreeRenderer
         string? hoveredNodeId)
     {
         PassiveTreeState state = profile.PassiveTree;
-        int orbs = PassiveTreeService.GetAvailableOrbs(profile);
+        int orbs = PassiveTreeService.GetAvailablePoints(profile);
 
         for (int i = 0; i < db.Nodes.Count; i++)
         {
@@ -150,6 +135,8 @@ public static class PassiveTreeRenderer
             float r = GetNodeHitRadius(node.Tier) * zoom;
             bool allocated = state.IsAllocated(node.Id);
             bool reachable = !allocated && PassiveTreeService.IsReachableToAllocate(profile, node.Id);
+            bool coreBlocked = !allocated && node.Tier == PassiveNodeTier.Core
+                && !PassiveCoreLimitSolver.CanAllocateCore(db, state, node, out _);
             bool hovered = string.Equals(node.Id, hoveredNodeId, StringComparison.Ordinal);
 
             Color primary = db.FindBranch(node.BranchId)?.GetColor() ?? AllocatedGold;
@@ -157,7 +144,12 @@ public static class PassiveTreeRenderer
                 ? (db.FindBranch(node.SecondaryBranchId)?.GetColor() ?? primary)
                 : primary;
 
-            if (node.IsPlaceholder && !allocated)
+            if (coreBlocked)
+            {
+                primary = new Color(0.45f, 0.28f, 0.30f);
+                secondary = primary;
+            }
+            else if (node.IsPlaceholder && !allocated)
             {
                 primary = primary.Lerp(new Color(0.45f, 0.48f, 0.52f), 0.55f);
                 secondary = secondary.Lerp(new Color(0.45f, 0.48f, 0.52f), 0.55f);
@@ -167,18 +159,18 @@ public static class PassiveTreeRenderer
             {
                 canvas.DrawCircle(center, r + 5.5f * zoom, new Color(1.0f, 0.92f, 0.65f, 0.28f));
             }
-            else if (reachable && orbs > 0)
+            else if (reachable && !coreBlocked && orbs > 0)
             {
                 canvas.DrawCircle(center, r + 4.0f * zoom, new Color(primary.R, primary.G, primary.B, 0.22f));
             }
 
             Color fill = allocated
                 ? primary.Darkened(0.32f)
-                : (reachable ? primary.Darkened(0.72f) : LockedFill);
+                : (reachable && !coreBlocked ? primary.Darkened(0.72f) : LockedFill);
             Color border = allocated
                 ? AllocatedGold
-                : (reachable ? primary : primary.Darkened(0.55f));
-            float borderWidth = MathF.Max(1.4f, (allocated ? 2.8f : 1.9f) * zoom);
+                : (reachable && !coreBlocked ? primary : primary.Darkened(0.55f));
+            float borderWidth = MathF.Max(1.2f, (allocated ? 2.8f : 1.9f) * zoom);
 
             DrawNodeShape(canvas, node, center, r, fill, border, primary, secondary, borderWidth, allocated, zoom);
         }
@@ -257,8 +249,8 @@ public static class PassiveTreeRenderer
         Font? font = ThemeDB.FallbackFont;
         if (font == null) return;
 
-        float labelRadius = GetMaxTreeRadius(db) + 68.0f;
-        int fontSize = Mathf.Clamp(Mathf.RoundToInt(14.0f * zoom), 9, 18);
+        float labelRadius = GetMaxTreeRadius(db) + 82.0f;
+        int fontSize = Mathf.Clamp(Mathf.RoundToInt(16.0f * MathF.Max(0.70f, zoom)), 11, 20);
         for (int i = 0; i < db.Branches.Count; i++)
         {
             PassiveBranchDefinition branch = db.Branches[i];

@@ -12,10 +12,20 @@ public sealed class PassiveTreeState
     [JsonPropertyName("claimedBossRewardLevels")]
     public List<int> ClaimedBossRewardLevels { get; set; } = new();
 
+    [JsonPropertyName("availablePoints")]
+    public int AvailablePoints { get; set; }
+
+    [JsonPropertyName("isUnlocked")]
+    public bool IsUnlocked { get; set; }
+
+    [JsonPropertyName("bossMilestoneExplained")]
+    public bool BossMilestoneExplained { get; set; }
+
     public void EnsureInitialized(string originNodeId)
     {
         AllocatedNodeIds ??= new List<string>();
         ClaimedBossRewardLevels ??= new List<int>();
+        if (AvailablePoints < 0) AvailablePoints = 0;
 
         if (!string.IsNullOrWhiteSpace(originNodeId) && !IsAllocated(originNodeId))
         {

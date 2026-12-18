@@ -37,6 +37,24 @@
 	  }
 	},
 	{
+	  "kind": "totem_aura",
+	  "id": "totem_aura",
+	  "displayName": "Totem Aura",
+	  "priority": 15,
+	  "types": ["Summon", "Aura"],
+	  "damageMultiplier": 1.0,
+	  "cooldown": 0.0,
+	  "radius": 3.5,
+	  "tickIntervalSeconds": 1.5,
+	  "durationSeconds": 0.0,
+	  "castWindupSeconds": 0.25,
+	  "weaponRequirements": ["TwoHandTotem", "TwoHandStaff"],
+	  "activationConditions": {
+		"minRange": 0.0,
+		"maxRange": 3.5
+	  }
+	},
+	{
 	  "kind": "stab",
 	  "id": "stab",
 	  "displayName": "Stab",
@@ -47,10 +65,59 @@
 	  "radius": 1.0,
 	  "windupSeconds": 0.5,
 	  "dashDuration": 0.5,
-	  "weaponRequirements": ["OneHandNoShield"],
+	  "weaponRequirements": ["Dagger"],
 	  "activationConditions": {
 		"minRange": 4.0,
 		"maxRange": 6.0
+	  }
+	},
+	{
+	  "kind": "charged_shot",
+	  "id": "charged_shot",
+	  "displayName": "Charged Shot",
+	  "priority": 22,
+	  "types": ["Physical"],
+	  "damageMultiplier": 3.0,
+	  "cooldown": 15.0,
+	  "radius": 1.0,
+	  "chargeDuration": 2.0,
+	  "projectileSpeedMultiplier": 2.0,
+	  "weaponRequirements": ["Bow"],
+	  "activationConditions": {
+		"minRange": 0.0,
+		"maxRange": 8.0,
+		"minTargetsByRarity": {
+		  "Normal": 2,
+		  "Magic": 2,
+		  "Rare": 1,
+		  "Boss": 1
+		}
+	  }
+	},
+	{
+	  "kind": "rain_of_arrows",
+	  "id": "rain_of_arrows",
+	  "displayName": "Rain of Arrows",
+	  "priority": 28,
+	  "types": ["Physical"],
+	  "damageMultiplier": 0.25,
+	  "cooldown": 8.0,
+	  "radius": 2.0,
+	  "arrowCount": 10,
+	  "arrowImpactRadius": 1,
+	  "windupSeconds": 0.65,
+	  "rainDuration": 0.45,
+	  "dropHeight": 9.5,
+	  "weaponRequirements": ["Bow"],
+	  "activationConditions": {
+		"minRange": 0.0,
+		"maxRange": 8.0,
+		"minTargetsByRarity": {
+		  "Normal": 3,
+		  "Magic": 2,
+		  "Rare": 1,
+		  "Boss": 1
+		}
 	  }
 	},
 	{
@@ -118,6 +185,61 @@
 		  "Rare": 1,
 		  "Boss": 1
 		}
+	  }
+	},
+	{
+	  "kind": "elemental_proc",
+	  "id": "fire_meteor",
+	  "displayName": "Meteor",
+	  "priority": 50,
+	  "types": ["Magical"],
+	  "damageMultiplier": 3.0,
+	  "cooldown": 12.0,
+	  "radius": 2.8,
+	  "triggerElement": "Fire",
+	  "dropHeight": 11.0,
+	  "fallSpeed": 7.5,
+	  "scaleFallSpeedWithAttackSpeed": true,
+	  "weaponRequirements": ["FireMagic"],
+	  "activationConditions": {
+		"minRange": 0.0,
+		"maxRange": 8.0
+	  }
+	},
+	{
+	  "kind": "elemental_proc",
+	  "id": "lightning_strike",
+	  "displayName": "Sky Bolt",
+	  "priority": 51,
+	  "types": ["Magical"],
+	  "damageMultiplier": 1.75,
+	  "cooldown": 7.0,
+	  "radius": 0.0,
+	  "triggerElement": "Lightning",
+	  "dropHeight": 14.0,
+	  "fallSpeed": 120.0,
+	  "scaleFallSpeedWithAttackSpeed": false,
+	  "weaponRequirements": ["LightningMagic"],
+	  "activationConditions": {
+		"minRange": 0.0,
+		"maxRange": 8.0
+	  }
+	},
+	{
+	  "kind": "elemental_proc",
+	  "id": "earth_eruption",
+	  "displayName": "Stone Spire",
+	  "priority": 52,
+	  "types": ["Magical"],
+	  "damageMultiplier": 1.5,
+	  "cooldown": 8.0,
+	  "radius": 2.5,
+	  "triggerElement": "Earth",
+	  "stunDurationSeconds": 2.0,
+	  "weaponRequirements": ["EarthMagic"],
+	  "activationConditions": {
+		"minRange": 0.0,
+		"maxRange": 8.0
 	  }
 	}
   ]

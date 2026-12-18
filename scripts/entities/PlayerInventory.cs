@@ -101,31 +101,68 @@ public sealed class PlayerInventory
             WeaponRequirement.OneHandDagger => main == WeaponType.OneHandDagger || off == WeaponType.OneHandDagger,
             WeaponRequirement.OneHandNoShield => MainHand != null && !MainHand.IsTwoHanded && !MainHand.IsOffHandOnly && off != WeaponType.Shield,
             WeaponRequirement.Shield => main == WeaponType.Shield || off == WeaponType.Shield,
+            WeaponRequirement.Bow => main == WeaponType.Bow,
+            WeaponRequirement.OneHandStaff => main == WeaponType.OneHandStaff || off == WeaponType.OneHandStaff,
+            WeaponRequirement.TwoHandStaff => main == WeaponType.TwoHandStaff,
+            WeaponRequirement.Spellbook => off == WeaponType.Spellbook,
+            WeaponRequirement.TwoHandTotem => main == WeaponType.TwoHandTotem,
+            WeaponRequirement.Sword => MainHand?.HasTag(ItemTags.Sword) == true || OffHand?.HasTag(ItemTags.Sword) == true,
+            WeaponRequirement.Dagger => MainHand?.HasTag(ItemTags.Dagger) == true || OffHand?.HasTag(ItemTags.Dagger) == true,
+            WeaponRequirement.FireMagic => IsMagicWeaponWithElement(WeaponElement.Fire),
+            WeaponRequirement.LightningMagic => IsMagicWeaponWithElement(WeaponElement.Lightning),
+            WeaponRequirement.EarthMagic => IsMagicWeaponWithElement(WeaponElement.Earth),
             _ => false
         };
     }
 
-    public int RollDamage(PlayerBalanceConfig fallback, out bool isCrit, bool isBackAttack = false)
+    private bool IsMagicWeaponWithElement(WeaponElement element)
     {
-        return RollPhysicalDamage(fallback, 1.0f, out isCrit, isBackAttack);
+        return MainHand != null
+            && MainHand.Type is WeaponType.OneHandStaff or WeaponType.TwoHandStaff
+            && MainHand.Element == element;
     }
 
-    // Shared damage + crit + back-attack roll for basic attacks and skills.
+    public int RollDamage(PlayerBalanceConfig fallback, out bool isCrit, bool isBackAttack = false)
+    {
+        DamageType primaryType = GetEffectiveStats(fallback).PrimaryDamageType;
+        return RollPhysicalDamage(fallback, 1.0f, out isCrit, isBackAttack, primaryType, isSkill: false);
+    }
+
+    // Shared damage + crit + back-attack roll for basic attacks and skills (Physical vs Elemental isolated).
     public int RollPhysicalDamage(
         PlayerBalanceConfig fallback,
         float damageMultiplier,
         out bool isCrit,
         bool isBackAttack = false,
-        DamageType damageType = DamageType.Physical)
+        DamageType damageType = DamageType.Physical,
+        bool isSkill = false)
     {
         AggregatedPlayerStats agg = GetAggregatedStats(fallback);
         EffectiveWeaponStats stats = agg.Weapon;
-        int baseRoll = GD.RandRange(stats.MinDamage, Math.Max(stats.MinDamage, stats.MaxDamage));
+        int rollMin = damageType == DamageType.Magical ? stats.ElementalMinDamage : stats.MinDamage;
+        int rollMax = damageType == DamageType.Magical ? stats.ElementalMaxDamage : stats.MaxDamage;
+        if (rollMax <= 0 && rollMin <= 0)
+        {
+            isCrit = false;
+            return 0;
+        }
+
+        int baseRoll = GD.RandRange(rollMin, Math.Max(rollMin, rollMax));
         float scaledDamage = baseRoll * MathF.Max(0.0f, damageMultiplier);
 
-        if (damageType == DamageType.Magical && agg.ElementalDamagePercent != 0.0f)
+        if (isSkill && damageType == DamageType.Physical)
         {
-            scaledDamage *= MathF.Max(0.1f, 1.0f + agg.ElementalDamagePercent / 100.0f);
+            if (agg.PhysicalSkillAdditivePercent != 0.0f)
+            {
+                float basePool = MathF.Max(0.1f, 1.0f + agg.PhysicalDamageAdditivePercent / 100.0f);
+                float skillPool = MathF.Max(0.1f, 1.0f + (agg.PhysicalDamageAdditivePercent + agg.PhysicalSkillAdditivePercent) / 100.0f);
+                scaledDamage *= skillPool / basePool;
+            }
+
+            if (agg.PhysicalSkillMoreDamagePercent != 0.0f)
+            {
+                scaledDamage *= MathF.Max(0.1f, 1.0f + agg.PhysicalSkillMoreDamagePercent / 100.0f);
+            }
         }
 
         if (isBackAttack && stats.BackAttackDamageMultiplier > 1.0f)
@@ -140,6 +177,6 @@ public sealed class PlayerInventory
             scaledDamage *= critMult;
         }
 
-        return Math.Max(1, Mathf.RoundToInt(scaledDamage));
+        return scaledDamage <= 0.0f ? 0 : Math.Max(1, Mathf.RoundToInt(scaledDamage));
     }
 }

@@ -10,6 +10,7 @@ public sealed class LeapSkillExecution : ISkillExecution
     private readonly LeapSkillDefinition _def;
     private readonly Vector3 _startPos;
     private readonly Vector3 _endPos;
+    private readonly float _leapDuration;
     private float _elapsed;
 
     public LeapSkillExecution(
@@ -37,16 +38,20 @@ public sealed class LeapSkillExecution : ISkillExecution
             player.Rotation = new Vector3(0.0f, MathF.Atan2(-toTarget.X, -toTarget.Z), 0.0f);
         }
 
-        player.PlayActionAnimation("Melee_1H_Attack_Jump_Chop", 1.15f);
+        var agg = player.Inventory.GetAggregatedStats(balanceConfig);
+        float skillSpeedMult = MathF.Max(0.25f, 1.0f + agg.MovementSkillSpeedBonusPercent / 100.0f);
+        float moveSpeedScale = MathF.Max(0.25f, agg.MoveSpeed / MathF.Max(0.5f, balanceConfig.MoveSpeed)) * skillSpeedMult;
+        _leapDuration = MathF.Max(0.06f, def.LeapDuration / moveSpeedScale);
+
+        player.PlayActionAnimation("Melee_1H_Attack_Jump_Chop", Mathf.Clamp(1.15f * moveSpeedScale, 0.8f, 3.5f));
         Node scene = player.GetTree().CurrentScene ?? player.GetParent();
         PhysicalSkillVfx.SpawnLeapTakeoff(scene, _startPos);
     }
 
     public bool Tick(float dt, Player player, PlayerBalanceConfig balanceConfig, SkillController controller)
     {
-        float duration = MathF.Max(0.1f, _def.LeapDuration);
         _elapsed += dt;
-        float t = Mathf.Clamp(_elapsed / duration, 0.0f, 1.0f);
+        float t = Mathf.Clamp(_elapsed / _leapDuration, 0.0f, 1.0f);
 
         Vector3 pos = _startPos.Lerp(_endPos, t);
         pos.Y = Mathf.Sin(t * Mathf.Pi) * _def.LeapArcHeight;

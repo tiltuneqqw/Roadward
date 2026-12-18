@@ -16,6 +16,7 @@ public partial class InventoryWindowUi : CanvasLayer
     private readonly List<Button> _bagButtons = new();
 
     private Control _root = null!;
+    private Label _progressionLabel = null!;
     private Label _currencyLabel = null!;
     private Label _statsLabel = null!;
     private Label _inspectorLabel = null!;
@@ -28,12 +29,22 @@ public partial class InventoryWindowUi : CanvasLayer
         Layer = 30;
         BuildUi();
         PlayerProfileService.ProfileChanged += Refresh;
+        PlayerProfileService.ExperienceGained += OnExperienceGained;
         Refresh();
     }
 
     public override void _ExitTree()
     {
         PlayerProfileService.ProfileChanged -= Refresh;
+        PlayerProfileService.ExperienceGained -= OnExperienceGained;
+    }
+
+    private void OnExperienceGained(ExperienceGainResult _)
+    {
+        if (IsOpen)
+        {
+            Refresh();
+        }
     }
 
     public void Toggle()
@@ -51,7 +62,7 @@ public partial class InventoryWindowUi : CanvasLayer
 
     public void Close()
     {
-        if (!_root.Visible) return;
+        if (_root == null || !_root.Visible) return;
         ClearSelection();
         _root.Visible = false;
         Closed?.Invoke();
@@ -93,6 +104,11 @@ public partial class InventoryWindowUi : CanvasLayer
 
         BuildHeader(mainBox);
         BuildEquipmentAndStatsSection(mainBox);
+
+        _progressionLabel = new Label { HorizontalAlignment = HorizontalAlignment.Center };
+        _progressionLabel.AddThemeFontSizeOverride("font_size", 12);
+        _progressionLabel.AddThemeColorOverride("font_color", Color.FromHtml("#98E2FF"));
+        mainBox.AddChild(_progressionLabel);
 
         _currencyLabel = new Label { HorizontalAlignment = HorizontalAlignment.Center };
         _currencyLabel.AddThemeFontSizeOverride("font_size", 13);
@@ -315,16 +331,38 @@ public partial class InventoryWindowUi : CanvasLayer
         PlayerProfile profile = PlayerProfileService.Profile;
         profile.EnsureInitialized();
 
+        int charLevel = profile.Progression.Level;
+        int maxCharLevel = ProgressionDataLoader.Get().MaxLevel;
+        string xpText = charLevel >= maxCharLevel
+            ? $"Lv.{charLevel} (MAX)"
+            : FormatProgressionLine(profile, charLevel);
+        string bonusSummary = ProgressionService.FormatLevelBonusesSummary(profile);
+        string ptsSuffix = PassiveTreeService.IsTreeUnlocked(profile)
+            ? $"  |  Passive Points: {PassiveTreeService.GetAvailablePoints(profile)}"
+            : string.Empty;
+        _progressionLabel.Text = string.IsNullOrEmpty(bonusSummary)
+            ? $"{xpText}{ptsSuffix}"
+            : $"{xpText}{ptsSuffix}\nLevel Bonuses: {bonusSummary}";
+
         _currencyLabel.Text = InventoryUiTheme.FormatCurrency(profile.Currency);
 
         AggregatedPlayerStats stats = PlayerStatsAggregator.Compute(profile, BalanceLoader.Get().Player);
+        var dmgLines = new System.Text.StringBuilder();
+        if (stats.Weapon.MaxDamage > 0 || stats.Weapon.PrimaryDamageType == DamageType.Physical)
+            dmgLines.Append($"Physical Damage: {stats.Weapon.MinDamage}-{stats.Weapon.MaxDamage}");
+        if (stats.Weapon.ElementalMaxDamage > 0 || stats.Weapon.PrimaryDamageType == DamageType.Magical)
+        {
+            if (dmgLines.Length > 0) dmgLines.Append(" | ");
+            dmgLines.Append($"Elemental Damage: {stats.Weapon.ElementalMinDamage}-{stats.Weapon.ElementalMaxDamage}");
+        }
+
         _statsLabel.Text =
-            $"HP: {stats.MaxHp} | MS: {stats.MoveSpeed:0.00}\n" +
-            $"DMG: {stats.Weapon.MinDamage}-{stats.Weapon.MaxDamage}\n" +
-            $"AS: {stats.Weapon.AttackSpeed:0.00} | Crit: {stats.Weapon.CritChancePercent:0.#}%\n" +
-            $"CDR: +{stats.CooldownRecoveryPercent:0.#}% | AoE: +{stats.AreaOfEffectPercent:0.#}%\n" +
-            $"ARM: {stats.Defense.TotalArmor} ({stats.Defense.ArmorReductionPercent:0.#}%) | Blk: {stats.Weapon.BlockChancePercent:0.#}%\n" +
-            $"EVA: {stats.Defense.TotalEvasion} | Veil: {stats.Defense.MaxPhantomVeil}";
+            $"Max Health: {stats.MaxHp} | Move Speed: {stats.MoveSpeed:0.00}\n" +
+            $"{dmgLines}\n" +
+            $"Attack Speed: {stats.Weapon.AttackSpeed:0.00} | Crit Chance: {stats.Weapon.CritChancePercent:0.#}% | Crit Damage: {stats.Weapon.CritDamagePercent:0.#}%\n" +
+            $"Cooldown Recovery: +{stats.CooldownRecoveryPercent:0.#}% | Area of Effect: +{stats.AreaOfEffectPercent:0.#}%\n" +
+            $"Armor: {stats.Defense.TotalArmor} ({stats.Defense.ArmorReductionPercent:0.#}%) | Block Chance: {stats.Weapon.BlockChancePercent:0.#}%\n" +
+            $"Evasion: {stats.Defense.TotalEvasion} | Phantom Veil: {stats.Defense.MaxPhantomVeil}";
 
         foreach (var (slot, btn) in _equipButtons)
         {
@@ -443,5 +481,13 @@ public partial class InventoryWindowUi : CanvasLayer
         btn.AddThemeStyleboxOverride("normal", InventoryUiTheme.MakeSlot(borderColor, selected, hovered: false));
         btn.AddThemeStyleboxOverride("hover", InventoryUiTheme.MakeSlot(borderColor, selected, hovered: true));
         btn.AddThemeStyleboxOverride("pressed", InventoryUiTheme.MakeSlot(borderColor, selected: true, hovered: true));
+    }
+
+    private static string FormatProgressionLine(PlayerProfile profile, int level)
+    {
+        long req = ProgressionService.GetXpRequiredForNextLevel(level);
+        long cur = profile.Progression.CurrentXp;
+        double pct = req > 0L ? Math.Clamp((double)cur * 100.0 / req, 0.0, 100.0) : 0.0;
+        return $"Lv.{level}  |  XP: {ProgressionService.FormatXp(cur)} / {ProgressionService.FormatXp(req)} ({pct:0.#}%)";
     }
 }

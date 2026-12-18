@@ -18,6 +18,9 @@ public partial class SceneTransitionFader : CanvasLayer
         FadingIn
     }
 
+    public const int FullScreenLayer = 128;
+    public const int AutoTransitionLayer = 10;
+
     private const float MaxStepDelta = 0.05f;
     private const int MinBlackHoldFrames = 2;
 
@@ -44,16 +47,19 @@ public partial class SceneTransitionFader : CanvasLayer
         float fadeOutDuration = 0.55f,
         float holdBlackDuration = 0.08f,
         float fadeInDuration = 0.80f,
-        Action? beforeSceneChange = null)
+        Action? beforeSceneChange = null,
+        int overlayLayer = FullScreenLayer)
     {
         SceneTransitionFader fader = EnsureInstance(tree);
+        fader.Layer = overlayLayer;
         fader.StartTransition(scenePath, delayBeforeFade, fadeOutDuration, holdBlackDuration, fadeInDuration, beforeSceneChange);
     }
 
     public static void FadeInFromBlackIfIdle(
         SceneTree tree,
         float holdBlackDuration = 0.08f,
-        float fadeInDuration = 0.80f)
+        float fadeInDuration = 0.80f,
+        int overlayLayer = FullScreenLayer)
     {
         SceneTransitionFader fader = EnsureInstance(tree);
         if (fader._state != FadeState.Idle)
@@ -61,6 +67,7 @@ public partial class SceneTransitionFader : CanvasLayer
             return;
         }
 
+        fader.Layer = overlayLayer;
         fader.StartFadeInOnly(holdBlackDuration, fadeInDuration);
     }
 
@@ -211,6 +218,7 @@ public partial class SceneTransitionFader : CanvasLayer
                 {
                     SetAlpha(0.0f);
                     _overlay.Visible = false;
+                    Layer = FullScreenLayer;
                     _state = FadeState.Idle;
                 }
                 break;

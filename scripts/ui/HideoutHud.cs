@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using Godot;
 using LetTheDeadManTalk.Hideout;
+using LetTheDeadManTalk.Inventory;
+using LetTheDeadManTalk.Passives;
 
 namespace LetTheDeadManTalk.UI;
 
@@ -24,6 +26,9 @@ public partial class HideoutHud : CanvasLayer
 	private Label _popupBody = null!;
 	private Button _popupCloseButton = null!;
 	private Button _popupActionButton = null!;
+	private Button _passiveButton = null!;
+	private ProgressBar _xpBar = null!;
+	private Label _xpLabel = null!;
 
 	private const float PopupFadeInDuration = 0.25f;
 	private const float PopupFadeOutDuration = 0.16f;
@@ -60,6 +65,20 @@ public partial class HideoutHud : CanvasLayer
 
 		BuildTopControls();
 		BuildStationPopup();
+		PlayerProfileService.ProfileChanged += RefreshProgressionHud;
+		PlayerProfileService.ExperienceGained += OnExperienceGained;
+		RefreshProgressionHud();
+	}
+
+	public override void _ExitTree()
+	{
+		PlayerProfileService.ProfileChanged -= RefreshProgressionHud;
+		PlayerProfileService.ExperienceGained -= OnExperienceGained;
+	}
+
+	private void OnExperienceGained(ExperienceGainResult _)
+	{
+		RefreshProgressionHud();
 	}
 
 	public void Initialize(IReadOnlyList<HideoutStation> stations, Camera3D? camera)
@@ -264,7 +283,7 @@ public partial class HideoutHud : CanvasLayer
 		inventoryButton.Pressed += () => InventoryRequested?.Invoke();
 		_root.AddChild(inventoryButton);
 
-		var passiveButton = new Button
+		_passiveButton = new Button
 		{
 			Text = "Passives (P)",
 			Position = new Vector2(302.0f, 18.0f),
@@ -272,12 +291,99 @@ public partial class HideoutHud : CanvasLayer
 			FocusMode = Control.FocusModeEnum.None,
 			MouseDefaultCursorShape = Control.CursorShape.PointingHand
 		};
-		passiveButton.AddThemeFontSizeOverride("font_size", 14);
-		passiveButton.AddThemeColorOverride("font_color", Color.FromHtml("#EFE2C4"));
-		passiveButton.AddThemeStyleboxOverride("normal", BuildBadgeStyle(new Color(0.08f, 0.09f, 0.11f, 0.76f), new Color(0.78f, 0.49f, 1.00f, 0.70f), 1));
-		passiveButton.AddThemeStyleboxOverride("hover", BuildBadgeStyle(new Color(0.16f, 0.12f, 0.20f, 0.90f), Color.FromHtml("#C77DFF"), 2));
-		passiveButton.Pressed += () => PassiveTreeRequested?.Invoke();
-		_root.AddChild(passiveButton);
+		_passiveButton.AddThemeFontSizeOverride("font_size", 14);
+		_passiveButton.AddThemeColorOverride("font_color", Color.FromHtml("#EFE2C4"));
+		_passiveButton.AddThemeStyleboxOverride("normal", BuildBadgeStyle(new Color(0.08f, 0.09f, 0.11f, 0.76f), new Color(0.78f, 0.49f, 1.00f, 0.70f), 1));
+		_passiveButton.AddThemeStyleboxOverride("hover", BuildBadgeStyle(new Color(0.16f, 0.12f, 0.20f, 0.90f), Color.FromHtml("#C77DFF"), 2));
+		_passiveButton.Pressed += () => PassiveTreeRequested?.Invoke();
+		_root.AddChild(_passiveButton);
+
+		var xpHolder = new Control
+		{
+			Position = new Vector2(18.0f, 62.0f),
+			Size = new Vector2(274.0f, 22.0f),
+			MouseFilter = Control.MouseFilterEnum.Ignore
+		};
+		_xpBar = new ProgressBar
+		{
+			MinValue = 0.0,
+			MaxValue = 100.0,
+			Value = 0.0,
+			ShowPercentage = false,
+			MouseFilter = Control.MouseFilterEnum.Ignore
+		};
+		_xpBar.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		_xpBar.AddThemeStyleboxOverride("background", new StyleBoxFlat
+		{
+			BgColor = new Color(0.08f, 0.09f, 0.11f, 0.80f),
+			BorderColor = new Color(0.38f, 0.56f, 0.72f, 0.65f),
+			BorderWidthLeft = 1,
+			BorderWidthRight = 1,
+			BorderWidthTop = 1,
+			BorderWidthBottom = 1,
+			CornerRadiusTopLeft = 6,
+			CornerRadiusTopRight = 6,
+			CornerRadiusBottomLeft = 6,
+			CornerRadiusBottomRight = 6
+		});
+		_xpBar.AddThemeStyleboxOverride("fill", new StyleBoxFlat
+		{
+			BgColor = Color.FromHtml("#4CC9F0"),
+			CornerRadiusTopLeft = 5,
+			CornerRadiusTopRight = 5,
+			CornerRadiusBottomLeft = 5,
+			CornerRadiusBottomRight = 5
+		});
+		_xpLabel = new Label
+		{
+			Text = "Lv.1  |  0 / 120 XP",
+			HorizontalAlignment = HorizontalAlignment.Center,
+			VerticalAlignment = VerticalAlignment.Center,
+			MouseFilter = Control.MouseFilterEnum.Ignore
+		};
+		_xpLabel.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		_xpLabel.AddThemeFontSizeOverride("font_size", 12);
+		_xpLabel.AddThemeColorOverride("font_color", Color.FromHtml("#F4F8FF"));
+		_xpLabel.AddThemeConstantOverride("outline_size", 4);
+		_xpLabel.AddThemeColorOverride("font_outline_color", new Color(0.04f, 0.04f, 0.06f, 0.94f));
+		xpHolder.AddChild(_xpBar);
+		xpHolder.AddChild(_xpLabel);
+		_root.AddChild(xpHolder);
+	}
+
+	private void RefreshProgressionHud()
+	{
+		if (_passiveButton == null || _xpBar == null || _xpLabel == null)
+		{
+			return;
+		}
+
+		PlayerProfile profile = PlayerProfileService.Profile;
+		profile.EnsureInitialized();
+
+		bool treeUnlocked = PassiveTreeService.IsTreeUnlocked(profile);
+		int availablePoints = PassiveTreeService.GetAvailablePoints(profile);
+		_passiveButton.Visible = treeUnlocked;
+		_passiveButton.Text = availablePoints > 0 ? $"Passives (P) [+{availablePoints}]" : "Passives (P)";
+		_passiveButton.Modulate = availablePoints > 0 ? Color.FromHtml("#E6B8FF") : Colors.White;
+
+		int level = profile.Progression.Level;
+		int maxLevel = ProgressionDataLoader.Get().MaxLevel;
+		if (level >= maxLevel)
+		{
+			_xpBar.MaxValue = 1.0;
+			_xpBar.Value = 1.0;
+			_xpLabel.Text = $"Lv.{level} (MAX)";
+		}
+		else
+		{
+			long req = ProgressionService.GetXpRequiredForNextLevel(level);
+			long cur = profile.Progression.CurrentXp;
+			double pct = req > 0 ? Math.Clamp((double)cur * 100.0 / req, 0.0, 100.0) : 0.0;
+			_xpBar.MaxValue = Math.Max(1.0, req);
+			_xpBar.Value = Math.Clamp(cur, 0L, req);
+			_xpLabel.Text = $"Lv.{level}  |  {ProgressionService.FormatXp(cur)}/{ProgressionService.FormatXp(req)} XP ({pct:0.#}%)";
+		}
 	}
 
 	private void BuildStationPopup()

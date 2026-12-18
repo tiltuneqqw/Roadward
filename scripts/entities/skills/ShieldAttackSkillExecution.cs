@@ -1,6 +1,7 @@
 using System;
 using Godot;
 using LetTheDeadManTalk.Core;
+using LetTheDeadManTalk.Inventory;
 using LetTheDeadManTalk.UI;
 
 namespace LetTheDeadManTalk.Entities.Skills;
@@ -22,7 +23,9 @@ public sealed class ShieldAttackSkillExecution : ISkillExecution
     {
         _def = def;
         _target = target;
-        _chargeSpeed = MathF.Max(4.0f, balanceConfig.MoveSpeed * MathF.Max(1.0f, def.ChargeSpeedMultiplier));
+        AggregatedPlayerStats agg = player.Inventory.GetAggregatedStats(balanceConfig);
+        float skillSpeedMult = MathF.Max(0.25f, 1.0f + agg.MovementSkillSpeedBonusPercent / 100.0f);
+        _chargeSpeed = MathF.Max(4.0f, agg.MoveSpeed * MathF.Max(1.0f, def.ChargeSpeedMultiplier) * skillSpeedMult);
         _lastTargetPos = new Vector3(target.GlobalPosition.X, 0.0f, target.GlobalPosition.Z);
 
         Vector3 start = new(player.GlobalPosition.X, 0.0f, player.GlobalPosition.Z);
@@ -88,7 +91,16 @@ public sealed class ShieldAttackSkillExecution : ISkillExecution
         if (targetValid)
         {
             bool isBackAttack = _target.IsBackAttackFrom(player.GlobalPosition);
-            int directDmg = player.Inventory.RollPhysicalDamage(balanceConfig, _def.DamageMultiplier, out bool isCrit, isBackAttack, dmgType);
+            float dmgMult = _def.DamageMultiplier;
+            if (!SkillAreaHelper.HasOtherTargetsInSector(player, _def, impactOrigin, _chargeDir, _def.ConeAngleDeg, _target))
+            {
+                AggregatedPlayerStats agg = player.Inventory.GetAggregatedStats(balanceConfig);
+                if (agg.SingleTargetAoeToMoreDmgPercent > 0.0f && agg.AreaOfEffectPercent > 0.0f)
+                {
+                    dmgMult *= 1.0f + (agg.AreaOfEffectPercent * (agg.SingleTargetAoeToMoreDmgPercent / 100.0f)) / 100.0f;
+                }
+            }
+            int directDmg = player.Inventory.RollPhysicalDamage(balanceConfig, dmgMult, out bool isCrit, isBackAttack, dmgType, isSkill: true);
             string source = isBackAttack ? $"{_def.DisplayName} Back" : _def.DisplayName;
             player.DealDamageToEnemy(_target, directDmg, isCrit, source, dmgType);
         }

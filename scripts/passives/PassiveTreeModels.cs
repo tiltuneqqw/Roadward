@@ -23,6 +23,9 @@ public enum PassiveTriggerType
     None,
     OnKill,
     OnAttack,
+    OnHit,
+    OnSkillUse,
+    OnMoveDistance,
     OnCrit,
     OnHitTaken,
     OnBlock,
@@ -37,7 +40,44 @@ public enum PassiveEffectKind
     ZoneStackStatBuff,
     ReduceCooldownSeconds,
     RestoreHpPercent,
-    RestoreVeilPercent
+    RestoreVeilPercent,
+    TimedHoTPercentMaxHp,
+    ModifyBuffMaxStacks,
+    ModifyBuffStatPerStack,
+    ModifyBuffRefreshAllTimers,
+    ModifyBuffHealSpeedPerStack,
+    ModifyBuffSacrificeCostReductionPercent,
+    ModifyBuffDurationMultiplier,
+    ModifyBuffInstantMaxStacks,
+    ModifyBuffTriggerOnHit,
+    ModifyBuffConvertToMultiplier,
+    ModifyBuffMoveDistanceOverride,
+    MeleeBasicAttackSplash,
+    SingleTargetAoeToMoreDamage,
+    LinkMoveSpeedAndAoe,
+    CritBypassesBlock,
+    LifeLeechPercent,
+    ModifyLifeLeechPercent,
+    MaxHpPercentScaling,
+    LinkDefenseAndMaxHp,
+    MaxHpPercentAsRegen,
+    RegenOvercapMaxHpMultiplier,
+    InstantLeechAndBloodlust,
+    FailedEvasionDamageReductionRatio,
+    MoreGlobalDefensesWhileMoving,
+    PeriodicGuardStacks,
+    NoHitTakenStackBuff,
+    ModifyBuffEffectPercent,
+    ArmorGearDefenseMorePercent,
+    LuckyEvasion,
+    VeilRegenAppliesToHp,
+    DamageTakenRecoupAsLifePercent,
+    MovementSkillSpeedBonusPercent,
+    ModifyBuffBaseValueOverride,
+    ModifyBuffDurationOverride,
+    MoreMoveSpeedWhenNoEnemyNearby,
+    NoWindupAndCastWhileMoving,
+    ProjectileSpeedFromMoveSpeedPercent
 }
 
 public sealed class PassiveOrbConfig
@@ -169,6 +209,69 @@ public sealed class PassiveEffectDefinition
 
     [JsonPropertyName("buffLabel")]
     public string BuffLabel { get; set; } = string.Empty;
+
+    // Optional canonical buff identifier (e.g. "carnage", "bloodlust") so other passives can modify it.
+    [JsonPropertyName("buffId")]
+    public string BuffId { get; set; } = string.Empty;
+
+    // Optional % of player Max HP sacrificed when this buff triggers (e.g. Blood Sacrifice = 10%).
+    [JsonPropertyName("sacrificeMaxHpPercent")]
+    public float SacrificeMaxHpPercent { get; set; }
+
+    // Optional distance threshold in meters for OnMoveDistance triggers.
+    [JsonPropertyName("moveDistanceMeters")]
+    public float MoveDistanceMeters { get; set; }
+
+    public PassiveEffectDefinition Clone() => new()
+    {
+        Kind = Kind,
+        Trigger = Trigger,
+        Stat = Stat,
+        Op = Op,
+        Value = Value,
+        DurationSeconds = DurationSeconds,
+        MaxStacks = MaxStacks,
+        BuffLabel = BuffLabel,
+        BuffId = BuffId,
+        SacrificeMaxHpPercent = SacrificeMaxHpPercent,
+        MoveDistanceMeters = MoveDistanceMeters
+    };
+}
+
+public sealed class BranchTierSpec
+{
+    [JsonPropertyName("name")]
+    public string Name { get; set; } = string.Empty;
+
+    [JsonPropertyName("description")]
+    public string Description { get; set; } = string.Empty;
+
+    [JsonPropertyName("effects")]
+    public List<PassiveEffectDefinition> Effects { get; set; } = new();
+}
+
+public sealed class NodeContentSpec
+{
+    [JsonPropertyName("name")]
+    public string? Name { get; set; }
+
+    [JsonPropertyName("description")]
+    public string? Description { get; set; }
+
+    [JsonPropertyName("tier")]
+    public PassiveNodeTier? Tier { get; set; }
+
+    [JsonPropertyName("isPlaceholder")]
+    public bool? IsPlaceholder { get; set; }
+
+    [JsonPropertyName("angleDeg")]
+    public float? AngleDeg { get; set; }
+
+    [JsonPropertyName("radius")]
+    public float? Radius { get; set; }
+
+    [JsonPropertyName("effects")]
+    public List<PassiveEffectDefinition>? Effects { get; set; }
 }
 
 public sealed class PassiveNodeDefinition
@@ -211,6 +314,10 @@ public sealed class PassiveNodeDefinition
 
     [JsonPropertyName("effects")]
     public List<PassiveEffectDefinition> Effects { get; set; } = new();
+
+    // Populated at index time for Core nodes: 1 branch for pure Cores, 2 branches for shared adjacent Cores.
+    [JsonIgnore]
+    public List<string> CoreBranches { get; set; } = new();
 
     public bool IsBridge => !string.IsNullOrWhiteSpace(SecondaryBranchId);
 

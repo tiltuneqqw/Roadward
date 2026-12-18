@@ -11,10 +11,13 @@ public sealed class SpinSkillExecution : ISkillExecution
     private readonly int _totalSpins;
     private readonly float _singleSpinDuration;
     private readonly float _animSpeedScale;
+    private readonly bool _allowMove;
 
     private int _currentSpinIndex;
     private float _spinElapsed;
     private bool _hitAppliedThisSpin;
+
+    public bool AllowsPlayerMovement => _allowMove;
 
     public SpinSkillExecution(
         SpinSkillDefinition def,
@@ -25,9 +28,11 @@ public sealed class SpinSkillExecution : ISkillExecution
         _def = def;
         _totalSpins = Math.Max(1, def.SpinCount);
 
-        float attackSpeed = Mathf.Clamp(player.Inventory.GetEffectiveStats(balanceConfig).AttackSpeed, 0.5f, 2.5f);
-        _singleSpinDuration = MathF.Max(0.16f, def.SpinDuration / attackSpeed);
-        _animSpeedScale = Mathf.Clamp(attackSpeed * 1.25f, 0.9f, 2.2f);
+        var agg = player.Inventory.GetAggregatedStats(balanceConfig);
+        _allowMove = agg.NoWindupAndCastWhileMoving;
+        float attackSpeed = MathF.Max(0.25f, agg.Weapon.AttackSpeed);
+        _singleSpinDuration = MathF.Max(0.08f, def.SpinDuration / attackSpeed);
+        _animSpeedScale = Mathf.Clamp(attackSpeed * 1.25f, 0.9f, 3.5f);
 
         Vector3 facing = targetPos - player.GlobalPosition;
         facing.Y = 0.0f;

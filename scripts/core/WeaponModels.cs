@@ -19,7 +19,18 @@ public enum WeaponType
     OneHandStaff,
     TwoHandStaff,
     TwoHandQuarterstaff,
-    OneHandDagger
+    OneHandDagger,
+    Spellbook,
+    TwoHandTotem
+}
+
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum WeaponElement
+{
+    None,
+    Fire,
+    Lightning,
+    Earth
 }
 
 public enum EquipmentSlot
@@ -65,6 +76,12 @@ public sealed class WeaponDefinition
     [JsonPropertyName("type")]
     public WeaponType Type { get; set; } = WeaponType.OneHandSword;
 
+    [JsonPropertyName("damageType")]
+    public DamageType DamageType { get; set; } = DamageType.Physical;
+
+    [JsonPropertyName("element")]
+    public WeaponElement Element { get; set; } = WeaponElement.None;
+
     [JsonPropertyName("tags")]
     public List<string> Tags { get; set; } = new();
 
@@ -109,9 +126,10 @@ public sealed class WeaponDefinition
         or WeaponType.TwoHandAxe
         or WeaponType.TwoHandStaff
         or WeaponType.TwoHandQuarterstaff
-        or WeaponType.Bow;
+        or WeaponType.Bow
+        or WeaponType.TwoHandTotem;
 
-    public bool IsOffHandOnly => Type is WeaponType.Shield or WeaponType.Quiver;
+    public bool IsOffHandOnly => Type is WeaponType.Shield or WeaponType.Quiver or WeaponType.Spellbook;
 }
 
 public readonly record struct EffectiveWeaponStats(
@@ -121,7 +139,10 @@ public readonly record struct EffectiveWeaponStats(
     float CritChancePercent,
     float CritDamagePercent,
     float BlockChancePercent,
-    float BackAttackDamageMultiplier
+    float BackAttackDamageMultiplier,
+    DamageType PrimaryDamageType = DamageType.Physical,
+    int ElementalMinDamage = 0,
+    int ElementalMaxDamage = 0
 );
 
 public static class WeaponDataLoader
